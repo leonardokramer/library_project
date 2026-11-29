@@ -1,0 +1,146 @@
+<title>Lotes da Main Street</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Layout: uma coluna de leitura (~72ch) com o mapa em largura total; tabelas em rolagem própria. */
+:root{
+  --bg:#f3f2ee; --surface:#fbfaf7; --fg:#23262a; --muted:#5d6268; --line:#d6d3cb; --accent:#7a2e2a; --accent-soft:#f0e2df;
+  --ok:#3f6b3a; --warn:#8a5a12; --todo:#7a2e2a;
+  --display:"Zilla Slab",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"Courier Prime","Courier New",monospace;
+  /* mapa: paleta fixa de papel, igual nos dois temas */
+  --m-paper:#e9e6dc; --m-woods:#b9c2a8; --m-clear:#d3d6c4; --m-block:#ddd8cb; --m-road:#9a9a96; --m-alley:#b4b1a9; --m-path:#c9c4b5;
+  --m-bldg:#c6b9a6; --m-key:#9c5a4b; --m-lib:#2f4d6a; --m-garage:#d0c6b5; --m-grave:#c4c8b6; --m-lot:#cfcbc0; --m-water:#9fb3bf; --m-ink:#2b2a27;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17191c; --surface:#1f2226; --fg:#e6e3dd; --muted:#a3a7ac; --line:#34383e; --accent:#d9897f; --accent-soft:#3a2523;
+  --ok:#8fbf86; --warn:#e0b060; --todo:#e5968c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17191c; --surface:#1f2226; --fg:#e6e3dd; --muted:#a3a7ac; --line:#34383e; --accent:#d9897f; --accent-soft:#3a2523;
+  --ok:#8fbf86; --warn:#e0b060; --todo:#e5968c; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+.prose{max-width:72ch}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,2.8rem)}
+h2{font-size:1.6rem;margin-bottom:12px}
+h3{font-size:1.15rem;margin-bottom:6px}
+p{margin:0 0 10px}
+.eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:1.08rem;color:var(--muted);max-width:68ch}
+section{display:grid;gap:12px;min-width:0}
+figure{margin:0;background:var(--m-paper);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.map{display:block;width:100%;min-width:640px;height:auto}
+.map text{font-family:var(--display);fill:var(--m-ink)}
+.map .paper{fill:var(--m-paper)} .map .woods{fill:var(--m-woods)} .map .clear{fill:var(--m-clear)}
+.map .block{fill:var(--m-block)} .map .road{fill:var(--m-road)} .map .alley{fill:var(--m-alley)} .map .path{fill:var(--m-path)}
+.map .shell{fill:var(--m-bldg);stroke:#8d8272;stroke-width:.4} .map .key{fill:var(--m-key);stroke:#5e3027;stroke-width:.5}
+.map .lib{fill:var(--m-lib);stroke:#16283a;stroke-width:.6} .map .garage{fill:var(--m-garage);stroke:#a99c87;stroke-width:.4;stroke-dasharray:2 1.5}
+.map .grave{fill:var(--m-grave);stroke:#8e937e;stroke-width:.4;stroke-dasharray:1 1} .map .lot{fill:var(--m-lot)}
+.map .water{fill:var(--m-water)} .map .center{stroke:#d9c36a;stroke-width:.5;stroke-dasharray:4 3}
+.map .rail{stroke:#5f5a52;stroke-width:2.2} .map .railt{stroke:var(--m-paper);stroke-width:1.2;stroke-dasharray:1 2.2}
+.map .tower{fill:#8d8272} .map .bl{font-size:3.2px;font-weight:700} .map .key+text,.map .lib+text{fill:#fff} .map .lib+text{font-size:2.3px}
+.map .sm{font-size:3.6px} .map .st{font-size:4px;font-weight:700;letter-spacing:.6px;fill:#f4f2ec} .map .st2{font-size:3.2px;fill:#3b3a36}
+.map .limit{font-size:4px;font-style:italic;fill:#4f5a43} .map .water-l{font-size:7px;letter-spacing:3px;fill:#4f6878}
+.map .exit{fill:#f2c94c;stroke:#2b2a27;stroke-width:.5} .map .exitn{font-size:3.6px;font-weight:700}
+.map .demo{fill:none;stroke:#b3261e;stroke-width:1;stroke-dasharray:3 2} .map .demol{font-size:4.4px;font-weight:700;fill:#b3261e}
+.map .nrose{fill:var(--m-ink)} .map .scale{fill:var(--m-ink)} .map .scale2{fill:var(--m-paper);stroke:var(--m-ink);stroke-width:.4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:10px;border-radius:2px;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+.pill{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:1px 7px;border-radius:99px;border:1px solid currentColor;white-space:nowrap;margin:1px 2px 1px 0}
+.p-ok{color:var(--ok)} .p-lib{color:var(--warn)} .p-gap{color:var(--todo)}
+.pk{font-family:var(--mono);font-size:.82rem}
+.exits{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.exit{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:4px;align-content:start}
+.exit b{font-family:var(--display);font-size:1.05rem}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f2c94c;color:#2b2a27;font:700 .8rem var(--mono);margin-right:6px}
+.graph{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto}
+ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 6px 6px 0}
+.q{display:grid;gap:10px;counter-reset:q}
+.q li{list-style:none;position:relative;padding-left:30px}
+.q li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--bg);font:700 .75rem/20px var(--mono);text-align:center}
+.q{padding-left:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.lots{display:block;width:100%;min-width:620px;height:auto}
+.lots .bg{fill:var(--m-woods)} .lots .road{fill:var(--m-road)} .lots .walk{fill:#cfcac0} .lots .curb{fill:#d8c25a}
+.lots .alley{fill:var(--m-alley)} .lots .center{stroke:#e4cf72;stroke-width:1.2;stroke-dasharray:10 7}
+.lots .b{fill:#9c5a4b;stroke:#5e3027} .lots .b2{fill:#a87a63;stroke:#6b4535} .lots .b3{fill:#7d4a40;stroke:#4c2a23}
+.lots .lib{fill:#2f4d6a;stroke:#16283a} .lots .lot{fill:#bdb8ad} .lots .yard{fill:#c9c2b3}
+.lots text{font-family:var(--display);fill:#fff} .lots .lb{font-size:13px;font-weight:700} .lots .sm{font-size:10px;fill:#2b2a27}
+.lots .b+text,.lots .b2+text,.lots .b3+text,.lots .lib+text{fill:#fff}
+.lots .st{font-size:13px;font-weight:700;letter-spacing:2px;fill:#f4f2ec} .lots .st2{font-size:10px;fill:#3b3a36}
+.lots .pr{fill:#f2c94c;stroke:#2b2a27;stroke-width:1.2} .lots .prn{font-size:9px;font-weight:700;fill:#2b2a27}
+.lots .front{stroke:#fff;stroke-width:2} .lots .sc{fill:#2b2a27} .lots .fl{font-size:10px;fill:#f0e6dc}
+td.n{font-family:var(--mono);font-weight:700;color:var(--accent);white-space:nowrap}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.spec figure{margin:0;overflow:visible;background:none;border:0;display:grid;gap:6px}
+.spec img{width:100%;border-radius:6px;border:1px solid var(--line)}
+.spec figcaption{font-size:.85rem;color:var(--muted)}
+</style>
+<main class="wrap">
+<header class="prose" style="display:grid;gap:10px">
+  <div class="eyebrow">Etapa 4 de 5 · mapa de lotes do recorte da demo</div>
+  <h1>Lotes da Main Street</h1>
+  <p class="lede">O trecho da demo, entre a Elm e a Church St, desenhado de cima nas coordenadas reais da cena (cm do Unreal; norte para cima, a livraria à esquerda da rua). Cada prédio tem lote, largura, altura e de que lado é a frente; cada objeto tem coordenada e motivo. Nada disso está na cena ainda.</p>
+</header>
+
+<section>
+  <h2 class="prose">O mapa</h2>
+  <figure><svg class="lots" viewBox="0 0 880 1250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de lotes do recorte da demo"><rect class="bg" x="0.0" y="0.0" width="880.0" height="1250.0" /><rect class="road" x="396.4" y="0.0" width="80.0" height="1250.0" /><rect class="road" x="0.0" y="50.0" width="880.0" height="80.0" /><rect class="road" x="0.0" y="1130.0" width="880.0" height="80.0" /><rect class="walk" x="364.8" y="130.0" width="30.1" height="1000.0" /><rect class="curb" x="394.9" y="130.0" width="1.5" height="1000.0" /><rect class="walk" x="476.4" y="130.0" width="31.6" height="1000.0" /><rect class="curb" x="474.9" y="130.0" width="1.5" height="1000.0" /><rect class="alley" x="40.0" y="130.0" width="60.0" height="1000.0" /><rect class="alley" x="810.0" y="130.0" width="40.0" height="1000.0" /><line class="center" x1="436.40000000000003" y1="0.0" x2="436.40000000000003" y2="1250.0"/><rect class="b" x="110.0" y="140.0" width="254.8" height="165.0" /><text class="lb" x="237.4" y="216.5" text-anchor="middle">W1 Correio</text><text class="fl" x="237.4" y="236.5" text-anchor="middle">2 andares</text><rect class="b2" x="110.0" y="310.0" width="254.8" height="94.0" /><text class="lb" x="237.4" y="351.0" text-anchor="middle">W2 loja vazia</text><text class="fl" x="237.4" y="371.0" text-anchor="middle">2 andares</text><rect class="lib" x="176.2" y="406.3" width="192.0" height="107.5" /><text class="lb" x="272.2" y="454.1" text-anchor="middle">LIVRARIA</text><text class="fl" x="272.2" y="474.1" text-anchor="middle">2 andares</text><rect class="b3" x="110.0" y="516.0" width="254.8" height="244.0" /><text class="lb" x="237.4" y="632.0" text-anchor="middle">W4 Hawthorne</text><text class="fl" x="237.4" y="652.0" text-anchor="middle">4 andares</text><rect class="b2" x="110.0" y="765.0" width="254.8" height="160.0" /><text class="lb" x="237.4" y="839.0" text-anchor="middle">W5 barbearia</text><text class="fl" x="237.4" y="859.0" text-anchor="middle">2 andares</text><rect class="b" x="110.0" y="930.0" width="254.8" height="195.0" /><text class="lb" x="237.4" y="1021.5" text-anchor="middle">W6 Delegacia</text><text class="fl" x="237.4" y="1041.5" text-anchor="middle">2 andares</text><rect class="b" x="650.0" y="133.0" width="145.0" height="267.0" /><text class="lb" x="722.5" y="260.5" text-anchor="middle">E1 King Wash</text><text class="fl" x="722.5" y="280.5" text-anchor="middle">1 andar</text><rect class="b3" x="508.0" y="410.0" width="252.0" height="100.0" /><text class="lb" x="634.0" y="454.0" text-anchor="middle">E2 Diner</text><text class="fl" x="634.0" y="474.0" text-anchor="middle">1 andar</text><rect class="b2" x="508.0" y="520.0" width="252.0" height="185.0" /><text class="lb" x="634.0" y="606.5" text-anchor="middle">E3 Locadora</text><text class="fl" x="634.0" y="626.5" text-anchor="middle">2 andares</text><rect class="b" x="508.0" y="710.0" width="252.0" height="175.0" /><text class="lb" x="634.0" y="791.5" text-anchor="middle">E4 Gazeta</text><text class="fl" x="634.0" y="811.5" text-anchor="middle">3 andares</text><rect class="b3" x="508.0" y="890.0" width="252.0" height="235.0" /><text class="lb" x="634.0" y="1001.5" text-anchor="middle">E5 Farmácia</text><text class="fl" x="634.0" y="1021.5" text-anchor="middle">2 andares</text><rect class="lot" x="508.0" y="133.0" width="140.0" height="267.0" /><text class="sm" x="578.0" y="270.0" text-anchor="middle">estacionamento</text><rect class="yard" x="176.2" y="400.0" width="-76.2" height="100.0" /><text class="sm" x="138.0" y="450.0" text-anchor="middle">pátio</text><line class="front" x1="364.8" y1="222.5" x2="369.8" y2="222.5"/><line class="front" x1="364.8" y1="357.0" x2="369.8" y2="357.0"/><line class="front" x1="364.8" y1="460.0" x2="369.8" y2="460.0"/><line class="front" x1="364.8" y1="638.0" x2="369.8" y2="638.0"/><line class="front" x1="364.8" y1="845.0" x2="369.8" y2="845.0"/><line class="front" x1="364.8" y1="1027.5" x2="369.8" y2="1027.5"/><circle class="pr" cx="390.0" cy="315.0" r="9"/><text class="prn" x="390.0" y="318.0" text-anchor="middle">1</text><circle class="pr" cx="389.0" cy="180.0" r="9"/><text class="prn" x="389.0" y="183.0" text-anchor="middle">2</text><circle class="pr" cx="390.0" cy="148.0" r="9"/><text class="prn" x="390.0" y="151.0" text-anchor="middle">3</text><circle class="pr" cx="370.8" cy="427.1" r="9"/><text class="prn" x="370.8" y="430.1" text-anchor="middle">4</text><circle class="pr" cx="370.9" cy="489.8" r="9"/><text class="prn" x="370.9" y="492.8" text-anchor="middle">5</text><circle class="pr" cx="392.5" cy="493.1" r="9"/><text class="prn" x="392.5" y="496.1" text-anchor="middle">6</text><circle class="pr" cx="390.0" cy="850.0" r="9"/><text class="prn" x="390.0" y="853.0" text-anchor="middle">7</text><circle class="pr" cx="390.0" cy="870.0" r="9"/><text class="prn" x="390.0" y="873.0" text-anchor="middle">8</text><circle class="pr" cx="391.0" cy="1020.0" r="9"/><text class="prn" x="391.0" y="1023.0" text-anchor="middle">9</text><circle class="pr" cx="390.0" cy="1115.0" r="9"/><text class="prn" x="390.0" y="1118.0" text-anchor="middle">10</text><circle class="pr" cx="483.0" cy="525.0" r="9"/><text class="prn" x="483.0" y="528.0" text-anchor="middle">11</text><circle class="pr" cx="484.0" cy="320.0" r="9"/><text class="prn" x="484.0" y="323.0" text-anchor="middle">12</text><circle class="pr" cx="484.0" cy="680.0" r="9"/><text class="prn" x="484.0" y="683.0" text-anchor="middle">13</text><circle class="pr" cx="483.0" cy="810.0" r="9"/><text class="prn" x="483.0" y="813.0" text-anchor="middle">14</text><circle class="pr" cx="484.0" cy="1060.0" r="9"/><text class="prn" x="484.0" y="1063.0" text-anchor="middle">15</text><circle class="pr" cx="408.0" cy="215.0" r="9"/><text class="prn" x="408.0" y="218.0" text-anchor="middle">16</text><circle class="pr" cx="465.0" cy="640.0" r="9"/><text class="prn" x="465.0" y="643.0" text-anchor="middle">17</text><circle class="pr" cx="436.4" cy="90.0" r="9"/><text class="prn" x="436.4" y="93.0" text-anchor="middle">18</text><circle class="pr" cx="430.0" cy="1165.0" r="9"/><text class="prn" x="430.0" y="1168.0" text-anchor="middle">19</text><circle class="pr" cx="290.0" cy="90.0" r="9"/><text class="prn" x="290.0" y="93.0" text-anchor="middle">20</text><circle class="pr" cx="70.0" cy="132.0" r="9"/><text class="prn" x="70.0" y="135.0" text-anchor="middle">21</text><circle class="pr" cx="85.0" cy="610.0" r="9"/><text class="prn" x="85.0" y="613.0" text-anchor="middle">22</text><circle class="pr" cx="825.0" cy="470.0" r="9"/><text class="prn" x="825.0" y="473.0" text-anchor="middle">23</text><circle class="pr" cx="396.0" cy="360.0" r="9"/><text class="prn" x="396.0" y="363.0" text-anchor="middle">24</text><circle class="pr" cx="560.0" cy="210.0" r="9"/><text class="prn" x="560.0" y="213.0" text-anchor="middle">25</text><text class="st" x="436.4" y="760.0" text-anchor="middle" transform="rotate(-90 436.4 760.0)">MAIN ST</text><text class="st" x="200.0" y="96.0" text-anchor="middle">ELM ST</text><text class="st" x="200.0" y="1176.0" text-anchor="middle">CHURCH ST</text><text class="st2" x="70.0" y="710.0" text-anchor="middle" transform="rotate(-90 70.0 710.0)">beco Lantern</text><text class="st2" x="830.0" y="710.0" text-anchor="middle" transform="rotate(-90 830.0 710.0)">beco leste</text><text class="sm" x="380.0" y="15.0" text-anchor="middle">para a Elm residencial (névoa)</text><text class="sm" x="436.4" y="1235.0" text-anchor="middle">para a escola e o lago (bloqueado)</text><text class="sm" x="855.0" y="310.0" text-anchor="end">igreja →</text><g transform="translate(20.0,1235.0)"><rect class="sc" x="0" y="-4" width="100.0" height="8"/><text class="sm" x="0" y="22">0</text><text class="sm" x="100.0" y="22" text-anchor="middle">10 m</text></g></svg></figure>
+  <p class="prose" style="color:var(--muted);font-size:.88rem">Medidas que já existem na cena: calçada da livraria X 1048–1349, meio-fio até 1364, asfalto X 1364–2164 (8 m), calçada da frente X 2164–2480, Elm St em Y 3300–4100. Os prédios do lado oeste têm a frente em X 1048 e vão até o beco Lantern (X −1600); os do lado leste têm a frente em X 2480. Os números amarelos são os objetos da tabela abaixo.</p>
+</section>
+
+<section>
+  <h2 class="prose">Os prédios</h2>
+  <div class="tbl"><table><thead><tr><th>Lote</th><th>Frente</th><th>Andares</th><th>Como é</th></tr></thead><tbody><tr><td>W1 Correio</td><td class="pk">17 m</td><td class="pk">2</td><td>Tijolo vermelho do Modular Building Set, esquina com a Elm (duas fachadas). Vitrine com balcão e caixas postais (Jobsite VOL.3) visíveis.</td></tr><tr><td>W2 Loja vazia</td><td class="pk">9,5 m</td><td class="pk">2</td><td>Tijolo bege. Vitrine com papel de jornal colado e placa "FOR LEASE" (Decals VOL.1).</td></tr><tr><td>Livraria</td><td class="pk">10,8 m</td><td class="pk">2</td><td>A fachada nova (ficha abaixo).</td></tr><tr><td>W4 Hawthorne</td><td class="pk">24,5 m</td><td class="pk">4</td><td>O prédio mais alto do quarteirão: apartamentos em cima, entrada no centro e 2 vitrines fechadas. Escada de incêndio na frente, do lado da livraria (saída 3), e nos fundos. Interior do Suburbs VOL.24.</td></tr><tr><td>W5 Barbearia</td><td class="pk">16 m</td><td class="pk">2</td><td>Tijolo escuro, vitrine com cadeira de barbeiro vista de fora, poste listrado na fachada.</td></tr><tr><td>W6 Delegacia</td><td class="pk">19,5 m</td><td class="pk">2</td><td>Tijolo com frisos de pedra (cornija e portal do City Sample), escadaria e porta dupla. Interior do 1996 Police Headquarters.</td></tr><tr><td>E1 King Wash</td><td class="pk">27 m</td><td class="pk">1</td><td>O strip mall da Meridian, recuado com estacionamento na frente; na esquina com a Elm.</td></tr><tr><td>E2 Diner</td><td class="pk">10 m</td><td class="pk">1</td><td>Interior do Double Triangle dentro de uma casca de tijolo e vidro do Modular Building Set. Neon falhando. É o que se vê da porta da livraria.</td></tr><tr><td>E3 Locadora</td><td class="pk">18,5 m</td><td class="pk">2</td><td>Vitrine com cartazes de filme e fitas (Jobsite VOL.6).</td></tr><tr><td>E4 Gazeta</td><td class="pk">17,5 m</td><td class="pk">3</td><td>Jornal da cidade: escritório nos andares de cima (Jobsite VOL.12 Office), letreiro pintado na vidraça.</td></tr><tr><td>E5 Farmácia</td><td class="pk">23,5 m</td><td class="pk">2</td><td>Esquina com a Church St. Prateleiras do Pharmacy pack vistas pela vitrine, cruz luminosa apagada.</td></tr></tbody></table></div>
+  <p class="prose" style="color:var(--muted);font-size:.88rem">Cada prédio do Modular Building Set ganha uma cor de tijolo, uma cornija e um toldo diferentes do vizinho, para a rua não parecer repetida. As laterais da livraria somem atrás do correio e do Hawthorne.</p>
+</section>
+
+<section>
+  <h2 class="prose">Os objetos, um por um</h2>
+  <div class="tbl"><table><thead><tr><th>#</th><th>Objeto</th><th>Posição (X, Y)</th><th>Por que está ali</th></tr></thead><tbody><tr><td class="n">1</td><td>Hidrante</td><td class="pk">(1300, 1450)</td><td>Na divisa entre o correio e a loja vazia, a 50 cm da guia. Um a cada ~50 m.</td></tr><tr><td class="n">2</td><td>Caixa de correio azul</td><td class="pk">(1290, 2800)</td><td>Na esquina da Elm, na frente do correio.</td></tr><tr><td class="n">3</td><td>Poste de esquina, placa ELM ST / MAIN ST, lixeira</td><td class="pk">(1300, 3120)</td><td>Esquina noroeste. A lixeira fica presa ao pé do poste.</td></tr><tr><td class="n">4</td><td>Caixa de devolução de livros</td><td class="pk">(1108, 329)</td><td>Já existe, ao lado da porta da livraria.</td></tr><tr><td class="n">5</td><td>Banco</td><td class="pk">(1109, -298)</td><td>Já existe, sob a vitrine da livraria.</td></tr><tr><td class="n">6</td><td>Poste com luminária</td><td class="pk">(1325, -331)</td><td>Já existe. Os postes seguem a cada ~35 m, alternando os lados.</td></tr><tr><td class="n">7</td><td>Poste com luminária (apagada)</td><td class="pk">(1300, -3900)</td><td>Frente da barbearia. É a luminária que não acende.</td></tr><tr><td class="n">8</td><td>Hidrante</td><td class="pk">(1300, -4100)</td><td>Divisa barbearia/delegacia.</td></tr><tr><td class="n">9</td><td>Placa &quot;NO PARKING – POLICE&quot;</td><td class="pk">(1310, -5600)</td><td>Na frente da delegacia.</td></tr><tr><td class="n">10</td><td>Poste de esquina, placa CHURCH ST</td><td class="pk">(1300, -6550)</td><td>Esquina sudoeste.</td></tr><tr><td class="n">11</td><td>2 jornaleiras</td><td class="pk">(2230, -650)</td><td>Encostadas na fachada do diner, ao lado da porta.</td></tr><tr><td class="n">12</td><td>Poste com luminária</td><td class="pk">(2240, 1400)</td><td>Na frente do estacionamento do King Wash.</td></tr><tr><td class="n">13</td><td>Poste com luminária</td><td class="pk">(2240, -2200)</td><td>Frente da locadora.</td></tr><tr><td class="n">14</td><td>Hidrante</td><td class="pk">(2230, -3500)</td><td>Frente da gazeta.</td></tr><tr><td class="n">15</td><td>Poste com luminária</td><td class="pk">(2240, -6000)</td><td>Frente da farmácia.</td></tr><tr><td class="n">16</td><td>Carro estacionado (perua)</td><td class="pk">(1480, 2450)</td><td>Junto da guia oeste, rodas no asfalto, a 25 cm da guia.</td></tr><tr><td class="n">17</td><td>Carro estacionado</td><td class="pk">(2050, -1800)</td><td>Junto da guia leste, na frente da locadora.</td></tr><tr><td class="n">18</td><td>Semáforo pendurado (âmbar piscando)</td><td class="pk">(1764, 3700)</td><td>No cabo sobre o cruzamento da Elm.</td></tr><tr><td class="n">19</td><td>Viatura atravessada e 3 cavaletes</td><td class="pk">(1700, -7050)</td><td>Bloqueia a Church St: a polícia fechou a rua (motivo do limite).</td></tr><tr><td class="n">20</td><td>Caminhão parado e cavalete</td><td class="pk">(300, 3700)</td><td>Bloqueia a Elm a oeste.</td></tr><tr><td class="n">21</td><td>Portão de corrente do beco</td><td class="pk">(-1900, 3280)</td><td>Boca do beco na Elm: o atalho do corta-vergalhão.</td></tr><tr><td class="n">22</td><td>Caçamba</td><td class="pk">(-1750, -1500)</td><td>Fundos do Hawthorne, junto da porta de serviço dos apartamentos.</td></tr><tr><td class="n">23</td><td>Caçamba e sacos</td><td class="pk">(5650, -100)</td><td>Fundos do diner, junto da porta da cozinha.</td></tr><tr><td class="n">24</td><td>Bueiro na sarjeta</td><td class="pk">(1360, 1000)</td><td>Na guia oeste; outro na leste em Y −4000.</td></tr><tr><td class="n">25</td><td>Perua no estacionamento</td><td class="pk">(3000, 2500)</td><td>Vaga do King Wash, de frente para a loja.</td></tr></tbody></table></div>
+  <p class="prose" style="color:var(--muted);font-size:.88rem">Não há nada além disto na calçada. Folhas, papel e poças entram na sarjeta e nos cantos, com decalques e não com objetos soltos.</p>
+</section>
+
+<section>
+  <h2 class="prose">Ficha da fachada da livraria</h2>
+  <div class="spec">
+    <figure><img src="img/eng_lib_now.jpg" alt="Fachada atual"><figcaption>Hoje.</figcaption></figure>
+    <figure><img src="img/eng_mk.jpg" alt="Maquete em tijolo"><figcaption>Maquete do andar de cima (etapa 2).</figcaption></figure>
+  </div>
+  <div class="tbl" style="margin-top:10px"><table><thead><tr><th>Parte</th><th>Peça</th><th>Onde</th></tr></thead><tbody>
+    <tr><td>Térreo</td><td>A vitrine de madeira e a porta da Stationer, como estão</td><td class="pk">X 1040, Z 10–310</td></tr>
+    <tr><td>Pilares do térreo</td><td>Modular Building Set <span class="pk">beam_pillar_tiles_corner_bottom</span></td><td class="pk">Y ±450</td></tr>
+    <tr><td>Faixa do letreiro</td><td>Tábua de madeira (Realistic Materials VOL.2) com as letras do Signage VOL.5: LANTERN &amp; LETTERS</td><td class="pk">Z 320–370, iluminada pelas 3 luminárias que já existem</td></tr>
+    <tr><td>Toldo</td><td>Modular Building Set <span class="pk">deco_store_awning_intact_4x1</span> (6,1 m), só sobre as vitrines; a porta fica com as 2 lanternas</td><td class="pk">Y −450…150</td></tr>
+    <tr><td>Andar de cima</td><td>3 × <span class="pk">upper_brick_wndw_a_l_2x2</span>, tijolo vermelho escuro; janelas alinhadas às do mezanino</td><td class="pk">Y −450, −150, 150; Z 320–670</td></tr>
+    <tr><td>Quinas de cima</td><td><span class="pk">deco_upper_blocks_0x2</span></td><td class="pk">Y ±450</td></tr>
+    <tr><td>Cornija e platibanda</td><td>Roof Trims + Upper Roof Trims do kit, ou a cornija com frisos do City Sample (escolher pelas fotos)</td><td class="pk">Z 670–911</td></tr>
+    <tr><td>Janela da saída 3</td><td>A janela do sul; de lá, a escada de incêndio do Hawthorne fica a 1,5 m</td><td class="pk">Y −300</td></tr>
+    <tr><td>Fundos</td><td>Porta de metal (Buildings VOL.12), luminária industrial em cima (Lighting VOL.3), medidor ao lado (VOL.2), calha e descida nos dois cantos (VOL.9)</td><td class="pk">X −838, porta em Y 200</td></tr>
+    <tr><td>Sujeira</td><td>Escorrido sob cada peitoril e nas quinas da cornija (Decals VOL.5), manchas no pé dos pilares (VOL.4)</td><td class="pk">só na fachada</td></tr>
+    <tr><td>Sai da cena</td><td>Cornija, pilastras, toldo e faixa do Blender (<span class="pk">FC_*</span>)</td><td></td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="prose">
+  <h2>Etapa 5: montar o recorte</h2>
+  <ol>
+    <li><b>Limpar o que sobrou das tentativas anteriores</b> (prédios <span class="pk">MS_</span>, <span class="pk">DR_</span>, <span class="pk">CL_</span>, carros e subníveis fora do lugar), com a sua confirmação, porque apaga coisas.</li>
+    <li><b>Fachada da livraria</b> pela ficha acima, com fotos de perto, de dia e às 19:30, antes de seguir.</li>
+    <li><b>Prédios, quarteirão por quarteirão:</b> o lado oeste primeiro (é o que se vê da porta para os lados), depois o leste. Fotos a cada prédio.</li>
+    <li><b>Objetos</b> pela tabela, um grupo por vez, com o checklist de cada objeto (não atravessa, não flutua, tem motivo, não tapa vidro).</li>
+    <li><b>Névoa fria</b> e a luz da noite, e a medição de desempenho (limite de ~17,5 ms na vista do balcão).</li>
+  </ol>
+</section>
+</main>

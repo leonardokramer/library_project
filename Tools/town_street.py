@@ -25,9 +25,9 @@ SIDE_Z = -11          # base das placas de calcada (topo = Z 10, na soleira)
 STREET_Z = -11        # superficie do asfalto
 CURB_X = 1349         # comeco do meio-fio da calcada da livraria
 STREET_X0, STREET_X1 = 1364, 2164
-Y0, Y1 = -4400, 3100  # extensao das calcadas (Main Street densa, 2026-11-27 noite)
-STREET_Y0, STREET_Y1 = -5600, 7200
-SEGS = [(Y0, Y1), (4300, 6300)]   # calcadas: antes e depois do cruzamento da Elm Street (Y 3300..4100)
+Y0, Y1 = -6700, 3300  # calcadas do recorte da demo: da Church St (Y -6700) ate a Elm (Y 3300) (replanejamento 2026-11-28)
+STREET_Y0, STREET_Y1 = -9600, 7200
+SEGS = [(Y0, Y1), (4100, 6100)]   # calcadas: antes e depois do cruzamento da Elm Street (Y 3300..4100)
 
 
 def mi(name, parent, scalars):
@@ -108,6 +108,9 @@ def run():
         cx = (STREET_X0 + STREET_X1) / 2.0
         for dx in (-9, 9):
             put(PLANE, (cx + dx, 0, STREET_Z + 0.4), 0, (0.10, (STREET_Y1 - STREET_Y0) / 100.0, 1), 'CenterLine', yellow)
+    # Church St (leste-oeste, Y -7500..-6700), placas de 8 x 8 m dos dois lados da Main Street
+    for x in list(range(-3600, STREET_X0, 800)) + list(range(STREET_X1, 7600, 800)):
+        put(PLANE, (x + 400, -7100, STREET_Z), 0, (8.0, 8.0, 1), 'ChurchRoad', m_road)
     # chao geral (estacionamento, terrenos), um pouco abaixo da rua
     put(PLANE, (6000, 0, STREET_Z - 1), 0, (90.0, 160.0, 1), 'Ground', m_ground)
     # sem gramado (Main Street densa): chao de terra/concreto a oeste, atras da livraria e dos predios

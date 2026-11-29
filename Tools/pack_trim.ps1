@@ -8,7 +8,7 @@ $keepFile = Join-Path $proj 'Saved\pack_keep.txt'
 if (Get-Process UnrealEditor -ErrorAction SilentlyContinue) { Write-Error 'Feche o Unreal antes.'; exit 1 }
 $keep = @{}
 Get-Content $keepFile | ForEach-Object { $keep[$_.Trim().ToLower()] = $true }
-$packs = 'MERIDIAN', 'BUILDINGS', 'LIGHTING', 'REALISTIC_MATERIALS', 'Vehicles'
+$packs = 'MERIDIAN', 'BUILDINGS', 'LIGHTING', 'REALISTIC_MATERIALS', 'Vehicles', 'CitySampleBuildings', 'Signage', 'IndustrialPark_Meshingun', 'DoubleTriangle', 'FENCES', 'DECALS', 'Foliage_Sets'
 $del = 0; $bytes = 0; $kept = 0
 foreach ($p in $packs) {
     $root = Join-Path $content $p

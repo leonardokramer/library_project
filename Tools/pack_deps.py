@@ -6,7 +6,10 @@ Rodar: py "<caminho>/pack_deps.py"
 """
 import unreal
 OUT = r'C:\Users\krame\OneDrive\Documentos\Unreal Projects\library_project\Saved\pack_keep.txt'
-PACKS = ('/Game/MERIDIAN/', '/Game/BUILDINGS/', '/Game/LIGHTING/', '/Game/REALISTIC_MATERIALS/', '/Game/Vehicles/')
+PACKS = ('/Game/MERIDIAN/', '/Game/BUILDINGS/', '/Game/LIGHTING/', '/Game/REALISTIC_MATERIALS/', '/Game/Vehicles/',
+         # 2026-11-29: tambem estes (todos fora do git, reinstalaveis pela Fab)
+         '/Game/CitySampleBuildings/', '/Game/Signage/', '/Game/IndustrialPark_Meshingun/', '/Game/DoubleTriangle/',
+         '/Game/FENCES/', '/Game/DECALS/', '/Game/Foliage_Sets/')
 ar = unreal.AssetRegistryHelpers.get_asset_registry()
 opts = unreal.AssetRegistryDependencyOptions(include_soft_package_references=True, include_hard_package_references=True,
                                              include_searchable_names=False, include_soft_management_references=False,

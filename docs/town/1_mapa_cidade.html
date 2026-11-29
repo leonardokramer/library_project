@@ -1,0 +1,238 @@
+<title>Mapa de Cedar Point</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Layout: uma coluna de leitura (~72ch) com o mapa em largura total; tabelas em rolagem própria. */
+:root{
+  --bg:#f3f2ee; --surface:#fbfaf7; --fg:#23262a; --muted:#5d6268; --line:#d6d3cb; --accent:#7a2e2a; --accent-soft:#f0e2df;
+  --ok:#3f6b3a; --warn:#8a5a12; --todo:#7a2e2a;
+  --display:"Zilla Slab",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"Courier Prime","Courier New",monospace;
+  /* mapa: paleta fixa de papel, igual nos dois temas */
+  --m-paper:#e9e6dc; --m-woods:#b9c2a8; --m-clear:#d3d6c4; --m-block:#ddd8cb; --m-road:#9a9a96; --m-alley:#b4b1a9; --m-path:#c9c4b5;
+  --m-bldg:#c6b9a6; --m-key:#9c5a4b; --m-lib:#2f4d6a; --m-garage:#d0c6b5; --m-grave:#c4c8b6; --m-lot:#cfcbc0; --m-water:#9fb3bf; --m-ink:#2b2a27;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17191c; --surface:#1f2226; --fg:#e6e3dd; --muted:#a3a7ac; --line:#34383e; --accent:#d9897f; --accent-soft:#3a2523;
+  --ok:#8fbf86; --warn:#e0b060; --todo:#e5968c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17191c; --surface:#1f2226; --fg:#e6e3dd; --muted:#a3a7ac; --line:#34383e; --accent:#d9897f; --accent-soft:#3a2523;
+  --ok:#8fbf86; --warn:#e0b060; --todo:#e5968c; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+.prose{max-width:72ch}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,2.8rem)}
+h2{font-size:1.6rem;margin-bottom:12px}
+h3{font-size:1.15rem;margin-bottom:6px}
+p{margin:0 0 10px}
+.eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:1.08rem;color:var(--muted);max-width:68ch}
+section{display:grid;gap:12px;min-width:0}
+figure{margin:0;background:var(--m-paper);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.map{display:block;width:100%;min-width:640px;height:auto}
+.map text{font-family:var(--display);fill:var(--m-ink)}
+.map .paper{fill:var(--m-paper)} .map .woods{fill:var(--m-woods)} .map .clear{fill:var(--m-clear)}
+.map .block{fill:var(--m-block)} .map .road{fill:var(--m-road)} .map .alley{fill:var(--m-alley)} .map .path{fill:var(--m-path)}
+.map .shell{fill:var(--m-bldg);stroke:#8d8272;stroke-width:.4} .map .key{fill:var(--m-key);stroke:#5e3027;stroke-width:.5}
+.map .lib{fill:var(--m-lib);stroke:#16283a;stroke-width:.6} .map .garage{fill:var(--m-garage);stroke:#a99c87;stroke-width:.4;stroke-dasharray:2 1.5}
+.map .grave{fill:var(--m-grave);stroke:#8e937e;stroke-width:.4;stroke-dasharray:1 1} .map .lot{fill:var(--m-lot)}
+.map .water{fill:var(--m-water)} .map .center{stroke:#d9c36a;stroke-width:.5;stroke-dasharray:4 3}
+.map .rail{stroke:#5f5a52;stroke-width:2.2} .map .railt{stroke:var(--m-paper);stroke-width:1.2;stroke-dasharray:1 2.2}
+.map .tower{fill:#8d8272} .map .bl{font-size:3.2px;font-weight:700} .map .key+text,.map .lib+text{fill:#fff} .map .lib+text{font-size:2.3px}
+.map .sm{font-size:3.6px} .map .st{font-size:4px;font-weight:700;letter-spacing:.6px;fill:#f4f2ec} .map .st2{font-size:3.2px;fill:#3b3a36}
+.map .limit{font-size:4px;font-style:italic;fill:#4f5a43} .map .water-l{font-size:7px;letter-spacing:3px;fill:#4f6878}
+.map .exit{fill:#f2c94c;stroke:#2b2a27;stroke-width:.5} .map .exitn{font-size:3.6px;font-weight:700}
+.map .demo{fill:none;stroke:#b3261e;stroke-width:1;stroke-dasharray:3 2} .map .demol{font-size:4.4px;font-weight:700;fill:#b3261e}
+.map .nrose{fill:var(--m-ink)} .map .scale{fill:var(--m-ink)} .map .scale2{fill:var(--m-paper);stroke:var(--m-ink);stroke-width:.4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:10px;border-radius:2px;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+.pill{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:1px 7px;border-radius:99px;border:1px solid currentColor;white-space:nowrap;margin:1px 2px 1px 0}
+.p-ok{color:var(--ok)} .p-lib{color:var(--warn)} .p-gap{color:var(--todo)}
+.pk{font-family:var(--mono);font-size:.82rem}
+.exits{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.exit{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:4px;align-content:start}
+.exit b{font-family:var(--display);font-size:1.05rem}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f2c94c;color:#2b2a27;font:700 .8rem var(--mono);margin-right:6px}
+.graph{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto}
+ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 6px 6px 0}
+.q{display:grid;gap:10px;counter-reset:q}
+.q li{list-style:none;position:relative;padding-left:30px}
+.q li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--bg);font:700 .75rem/20px var(--mono);text-align:center}
+.q{padding-left:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main class="wrap">
+<header class="prose" style="display:grid;gap:10px">
+  <div class="eyebrow">Etapa 1 de 5 · plano da cidade inteira · versão 2</div>
+  <h1>Mapa de Cedar Point</h1>
+  <p style="margin:0;color:var(--muted);font-size:.9rem">"Cedar Point" é provisório, até você escolher o nome.</p>
+  <p class="lede">A cidade do jogo completo, desenhada antes de qualquer objeto ir para a cena. A demo vai montar só o pedaço marcado em vermelho, já no lugar definitivo. Os detalhes dos puzzles ficam para depois: aqui está a geografia, quem mora onde e como uma área abre a outra.</p>
+</header>
+
+<section class="prose">
+  <h2>Como a cidade funciona</h2>
+  <ul>
+    <li>O jogador resolve um puzzle na livraria e ganha uma <b>saída de uso único</b>. Cada saída leva a uma parte diferente da cidade.</li>
+    <li>Lá fora ele foge dos monstros, entra em prédios, pega itens e abre caminhos. Um item de um lugar abre outro lugar, às vezes do outro lado da cidade (o vai e vem do Silent Hill e do Resident Evil).</li>
+    <li><b>Morreu, volta para a livraria.</b> Tudo o que ele abriu continua aberto: portões, portas, grades, escadas baixadas. Na próxima saída, a cidade já está "liberada" até onde ele chegou.</li>
+    <li>A escala segue o mapa do SH1: poucas ruas com nome, quarteirões fechados, limites com motivo (lago, mata, ferrovia bloqueada). A versão 2 é <b>menor e mais cheia</b>: cerca de <b>230 × 250 m</b>, sem terreno vazio, com tudo colado em quarteirões. São 6 áreas, e cada uma vira um subnível carregado por distância.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="prose">O mapa</h2>
+  <figure><svg class="map" viewBox="-118 -112 246 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa da cidade"><rect class="paper" x="-118" y="-112" width="246" height="272"/><rect class="woods" x="-118" y="-112" width="35" height="272"/><rect class="woods" x="98" y="-112" width="30" height="272"/><rect class="woods" x="-118" y="-112" width="246" height="14"/><rect class="water" x="-118" y="138" width="246" height="22"/><line class="rail" x1="-118" y1="-95" x2="128" y2="-95"/><line class="railt" x1="-118" y1="-95" x2="128" y2="-95"/><rect class="block" x="-75" y="-33" width="53" height="100"/><rect class="block" x="-16" y="-33" width="29.6" height="100"/><rect class="block" x="25" y="-33" width="65" height="100"/><rect class="block" x="-75" y="-92" width="88.6" height="51"/><rect class="block" x="25" y="-92" width="65" height="51"/><rect class="block" x="-75" y="75" width="88.6" height="47"/><rect class="block" x="25" y="75" width="65" height="47"/><rect class="road" x="13.6" y="-98" width="11.4" height="228"/><rect class="road" x="-83" y="-41" width="181" height="8"/><rect class="road" x="-83" y="67" width="181" height="8"/><rect class="road" x="-83" y="-92" width="8" height="222"/><rect class="road" x="90" y="-92" width="8" height="222"/><rect class="road" x="-83" y="122" width="181" height="8"/><rect class="alley" x="-22" y="-33" width="6" height="100"/><rect class="alley" x="55" y="-33" width="4" height="100"/><rect class="alley" x="-75" y="-65" width="88.6" height="3"/><line class="center" x1="19.3" y1="-98" x2="19.3" y2="130"/><rect class="lib" x="-8.4" y="-5.4" width="19.200000000000003" height="10.8"/><text class="bl" x="1.2000000000000002" y="1.1" text-anchor="middle">LIVRARIA</text><rect class="key" x="-8" y="-32" width="20" height="16"/><text class="bl" x="2.0" y="-22.9" text-anchor="middle">Correio</text><rect class="shell" x="-8" y="-15" width="20" height="9"/><text class="bl" x="2.0" y="-9.4" text-anchor="middle">loja vazia</text><rect class="key" x="-8" y="6" width="20" height="24"/><text class="bl" x="2.0" y="19.1" text-anchor="middle">Hawthorne</text><rect class="shell" x="-8" y="31" width="20" height="15"/><text class="bl" x="2.0" y="39.6" text-anchor="middle">barbearia</text><rect class="key" x="-8" y="47" width="20" height="19"/><text class="bl" x="2.0" y="57.6" text-anchor="middle">Delegacia</text><rect class="shell" x="-74" y="-25" width="18" height="85"/><text class="bl" x="-63.9" y="17.5" text-anchor="middle" transform="rotate(-90 -63.9 17.5)">casas da Widow St</text><rect class="garage" x="-52" y="30" width="26" height="28"/><text class="bl" x="-39.0" y="45.1" text-anchor="middle">garagens</text><rect class="garage" x="-52" y="-6" width="26" height="30"/><text class="bl" x="-39.0" y="10.1" text-anchor="middle">garagens</text><rect class="garage" x="-52" y="-30" width="26" height="18"/><text class="bl" x="-39.0" y="-19.9" text-anchor="middle">garagens</text><rect class="key" x="26" y="-5" width="24" height="10"/><text class="bl" x="38.0" y="1.1" text-anchor="middle">Diner</text><rect class="key" x="39" y="-32.7" width="14.5" height="26.700000000000003"/><text class="bl" x="47.35" y="-19.35" text-anchor="middle" transform="rotate(-90 47.35 -19.35)">King Wash</text><rect class="key" x="26" y="6" width="19" height="18"/><text class="bl" x="35.5" y="16.1" text-anchor="middle">Locadora</text><rect class="shell" x="26" y="25" width="19" height="17"/><text class="bl" x="35.5" y="34.6" text-anchor="middle">Gazeta</text><rect class="key" x="26" y="43" width="20" height="23"/><text class="bl" x="36.0" y="55.6" text-anchor="middle">Farmácia</text><rect class="key" x="62" y="27" width="11" height="31"/><text class="bl" x="68.6" y="42.5" text-anchor="middle" transform="rotate(-90 68.6 42.5)">Igreja</text><rect class="grave" x="62" y="-30" width="26" height="50"/><text class="bl" x="75.0" y="-3.9" text-anchor="middle">cemitério</text><rect class="shell" x="76" y="27" width="12" height="37"/><text class="bl" x="83.1" y="45.5" text-anchor="middle" transform="rotate(-90 83.1 45.5)">casa paroquial</text><rect class="key" x="-14" y="-61" width="26" height="17"/><text class="bl" x="-1.0" y="-51.4" text-anchor="middle">Hotel</text><rect class="shell" x="-30" y="-59.5" width="10" height="15.5"/><text class="bl" x="-25.0" y="-50.65" text-anchor="middle">casa</text><rect class="key" x="-48" y="-59.5" width="10" height="15.5"/><text class="bl" x="-41.9" y="-51.75" text-anchor="middle" transform="rotate(-90 -41.9 -51.75)">55 Elm</text><rect class="shell" x="-72" y="-60" width="16" height="16"/><text class="bl" x="-64.0" y="-50.9" text-anchor="middle">casa</text><rect class="garage" x="-72" y="-90" width="42" height="22"/><text class="bl" x="-51.0" y="-77.9" text-anchor="middle">quintais</text><rect class="shell" x="-24" y="-90" width="36" height="22"/><text class="bl" x="-6.0" y="-77.9" text-anchor="middle">depósito</text><rect class="key" x="26" y="-70" width="24" height="26"/><text class="bl" x="38.0" y="-55.9" text-anchor="middle">Cinema</text><rect class="shell" x="54" y="-62" width="34" height="18"/><text class="bl" x="71.0" y="-51.9" text-anchor="middle">casas</text><rect class="key" x="28" y="-90" width="30" height="18"/><text class="bl" x="43.0" y="-79.9" text-anchor="middle">Posto</text><rect class="garage" x="62" y="-90" width="26" height="24"/><text class="bl" x="75.0" y="-76.9" text-anchor="middle">quintais</text><rect class="key" x="-12" y="77" width="24" height="23"/><text class="bl" x="0.0" y="89.6" text-anchor="middle">Bicicletaria</text><rect class="grave" x="-72" y="78" width="52" height="40"/><text class="bl" x="-46.0" y="99.1" text-anchor="middle">trailers</text><rect class="key" x="26" y="78" width="63" height="40"/><text class="bl" x="57.5" y="99.1" text-anchor="middle">Escola Cedar Point</text><rect class="key" x="8" y="140" width="22" height="10"/><text class="bl" x="19.0" y="146.1" text-anchor="middle">Doca</text><rect class="shell" x="-60" y="141" width="22" height="9"/><text class="bl" x="-49.0" y="146.6" text-anchor="middle">casa do pescador</text><rect class="lot" x="26" y="-32" width="12" height="24"/><circle class="tower" cx="-78" cy="-80" r="3"/><text class="sm" x="-78" y="-74" text-anchor="middle">caixa-d'água</text><text class="limit" x="19" y="-104" text-anchor="middle">Route 9: passagem de nível bloqueada</text><text class="limit" x="-100" y="-40" text-anchor="middle">mata</text><text class="limit" x="113" y="-40" text-anchor="middle">mata</text><text class="limit" x="-100" y="60" text-anchor="middle">mata</text><text class="limit" x="113" y="60" text-anchor="middle">mata</text><text class="water-l" x="-40" y="152" text-anchor="middle">LAGO</text><text class="st" x="19.3" y="-72" text-anchor="middle" transform="rotate(-90 19.3 -72)">MAIN ST</text><text class="st" x="19.3" y="100" text-anchor="middle" transform="rotate(-90 19.3 100)">MAIN ST</text><text class="st" x="-50" y="-36.3" text-anchor="middle">ELM ST</text><text class="st" x="70" y="-36.3" text-anchor="middle">ELM ST</text><text class="st" x="-50" y="72" text-anchor="middle">CHURCH ST</text><text class="st" x="70" y="72" text-anchor="middle">CHURCH ST</text><text class="st" x="-79" y="20" text-anchor="middle" transform="rotate(-90 -79 20)">WIDOW ST</text><text class="st" x="94" y="20" text-anchor="middle" transform="rotate(-90 94 20)">PINE AVE</text><text class="st" x="-50" y="127" text-anchor="middle">SHORE DR</text><text class="st" x="60" y="127" text-anchor="middle">SHORE DR</text><text class="st2" x="-19" y="45" text-anchor="middle" transform="rotate(-90 -19 45)">beco Lantern</text><text class="sm" x="-100" y="-96" text-anchor="middle">ferrovia</text><circle class="exit" cx="11.6" cy="0" r="2.7"/><text class="exitn" x="11.6" y="1.1" text-anchor="middle">1</text><circle class="exit" cx="-10.2" cy="0" r="2.7"/><text class="exitn" x="-10.2" y="1.1" text-anchor="middle">2</text><circle class="exit" cx="5" cy="8.2" r="2.7"/><text class="exitn" x="5" y="9.299999999999999" text-anchor="middle">3</text><circle class="exit" cx="-5.5" cy="3.4" r="2.7"/><text class="exitn" x="-5.5" y="4.5" text-anchor="middle">4</text><rect class="demo" x="-12" y="-40" width="66" height="112"/><text class="demol" x="-11" y="-41.6" text-anchor="start">recorte da demo</text><g transform="translate(116,-80)"><path class="nrose" d="M0,-8 L3,2.5 L0,0 L-3,2.5 Z"/><text class="bl" x="0" y="-10" text-anchor="middle">N</text></g><g transform="translate(-112,155)"><rect class="scale" x="0" y="-1" width="50" height="2"/><rect class="scale2" x="0" y="-1" width="25" height="2"/><text class="sm" x="0" y="5.5">0</text><text class="sm" x="25" y="5.5" text-anchor="middle">25</text><text class="sm" x="50" y="5.5" text-anchor="middle">50 m</text></g></svg></figure>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--m-lib)"></i>livraria</span>
+    <span><i class="sw" style="background:var(--m-key)"></i>prédio com interior e puzzle</span>
+    <span><i class="sw" style="background:var(--m-bldg)"></i>só fachada (de fora)</span>
+    <span><i class="sw" style="background:var(--m-garage)"></i>quintais, garagens, galpões</span>
+    <span><i class="sw" style="background:var(--m-grave)"></i>cemitério, trailers</span>
+    <span><i class="sw" style="background:#f2c94c;border-radius:50%"></i>saídas da livraria</span>
+    <span><i class="sw" style="background:transparent;border:1.5px dashed #b3261e"></i>recorte da demo</span>
+  </div>
+  <p class="prose" style="color:var(--muted);font-size:.88rem">Norte para cima, igual ao projeto (+Y do Unreal). A Main Street é a rua que hoje passa na frente da porta. Medidas reais dos prédios que já medimos: livraria 19 × 11 m, King Wash 27 × 15 m, casa do 55 Elm 10 × 16 m, igreja 11 × 31 m, escola 63 × 40 m.</p>
+</section>
+
+<section>
+  <h2 class="prose">As 4 saídas da livraria</h2>
+  <div class="exits">
+    <div class="exit"><b><span class="num">1</span>Porta da frente</b><span>Main Street, no meio do centrinho. É a saída da demo.</span></div>
+    <div class="exit"><b><span class="num">2</span>Porta dos fundos</b><span>Beco Lantern: lixeiras, portas de serviço, garagens. O portão para a Main Street está acorrentado.</span></div>
+    <div class="exit"><b><span class="num">3</span>Janela do mezanino</b><span>Escada de incêndio do prédio Hawthorne, ao lado. Desce pelos telhados até o beco.</span></div>
+    <div class="exit"><b><span class="num">4</span>Alçapão do porão</b><span>Galeria pluvial sob a Main Street. Sai numa grade junto ao lago.</span></div>
+  </div>
+  <p class="prose" style="color:var(--muted);font-size:.88rem">A livraria ainda não tem porta dos fundos nem porão: entram no design da livraria mais tarde. A janela 3 precisa ficar numa parede do mezanino que dê para o vizinho.</p>
+</section>
+<section class="prose">
+  <h2>O que mudou na versão 2</h2>
+  <ul>
+    <li><b>Menor e mais cheia:</b> a área caiu de ~390 × 400 m para ~230 × 250 m. A Mill Rd, a serraria e os "depósitos / pátios" vazios saíram.</li>
+    <li><b>Quarteirões cheios:</b> cada quarteirão agora é prédio colado em prédio, ou casa com garagem e quintal. Não sobrou lote sem função.</li>
+    <li><b>Igreja mais perto:</b> ficou dentro do quarteirão leste, atrás das lojas. A torre aparece por cima dos telhados da Main Street, e o cemitério vai até a Pine Ave e a mata.</li>
+    <li><b>Norte junto da Elm:</b> o hotel, o cinema e o posto fecham as pontas da Elm, com a ferrovia bloqueada logo atrás.</li>
+    <li><b>Sul na beira do lago:</b> a escola, a bicicletaria e os trailers ficam colados na Shore Dr e no lago.</li>
+    <li><b>Hospital e mansão saíram</b> (recomendação logo abaixo).</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="prose">As áreas e os pacotes da sua biblioteca</h2>
+  <p class="prose">Li a sua biblioteca da Fab inteira (416 itens). Entra o que combina; o que não combina fica de fora, sem obrigação de usar tudo. Ainda não abri os pacotes que não estão instalados: o que cada um tem de verdade se confirma na etapa 2, com fotos.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Área</th><th>O que é e papel no jogo</th><th>Pacotes</th><th>Situação</th></tr></thead>
+    <tbody>
+      <tr><td>Main Street</td><td>O centrinho: prédios comerciais de tijolo de 2 a 4 andares, colados, com lojas embaixo e apartamentos em cima. É o eixo da cidade e a área da demo.</td>
+        <td class="pk">Double Triangle Diner · Meridian King Wash · 1996 Police Headquarters · Jobsite VOL.3 Postal (correio) · Jobsite VOL.6 Movies &amp; Rental (locadora) · Pharmacy/Drugstore Environment · Suburbs VOL.24 Apartment · Stores VOL.1 · Signage VOL.3/4/5 · Decals VOL.1/2/4/5 · Buildings VOL.2/3/9/10/12/13/15</td>
+        <td><span class="pill p-ok">interiores prontos</span><span class="pill p-gap">falta fachada de tijolo</span></td></tr>
+      <tr><td>Beco e Widow St</td><td>O beco de serviço atrás da livraria, com as garagens de madeira nos fundos das casas da Widow St (como na sua imagem 5). É a saída 2 e o primeiro atalho.</td>
+        <td class="pk">Buildings VOL.2/9/10 (canos, dutos e elétrica, só em parede de serviço) · Lighting VOL.3/5 · TRASH VOL.2 · Suburbs VOL.22 Shed · Fences and Gates VOL.3 · Meridian 55 Elm (casas)</td>
+        <td><span class="pill p-lib">na biblioteca</span></td></tr>
+      <tr><td>Elm Street e norte</td><td>As casas de madeira da Elm, com varanda, quintal e cerca; uma tem interior (55 Elm). Nas pontas, o hotel de 4 andares, o cinema com marquise e o posto junto à ferrovia bloqueada.</td>
+        <td class="pk">Meridian 55 Elm Street · American Suburban House (Barrel &amp; Bark) · Hotel Lobby Environment · Movie Theater Scene with Foyer (Barrel &amp; Bark) · Abandoned Gas Station · Suburbs VOL.22/23/27 · Fences VOL.4 · Foliage VOL.19/26/28/34 · Train pack</td>
+        <td><span class="pill p-ok">55 Elm instalado</span><span class="pill p-lib">resto na biblioteca</span></td></tr>
+      <tr><td>Igreja e cemitério</td><td>No quarteirão leste, atrás das lojas. A torre serve de bússola na névoa.</td>
+        <td class="pk">Meridian Sacred Pines Church · Cemetery VOL.1–5 · Church VOL.1/2 · Memorial VOL.3 · Scans VOL.4 Cemetery</td>
+        <td><span class="pill p-ok">igreja instalada</span><span class="pill p-lib">cemitério na biblioteca</span></td></tr>
+      <tr><td>Sul e lago</td><td>A escola (a área grande do fim do jogo), a bicicletaria, os trailers e a doca com a casa do pescador.</td>
+        <td class="pk">Meridian Cedar Point School · School VOL.1–3 · High School Science Lab (anos 90) · Bicycle Repair Shop (Barrel &amp; Bark) · Meridian 14 Widow Street · Meridian Moose's Dock House · DOCKS VOL.1–5 · Seaside Docks VOL.1/2</td>
+        <td><span class="pill p-ok">escola e trailer instalados</span><span class="pill p-lib">doca na biblioteca</span></td></tr>
+      <tr><td>Galeria pluvial</td><td>Os túneis sob a Main Street, da livraria até o lago.</td>
+        <td class="pk">Modular Sewers &amp; Tunnels · City Subway Tunnel</td>
+        <td><span class="pill p-lib">na biblioteca</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="prose">
+  <h2>Hospital e mansão: minha recomendação</h2>
+  <p><b>Tirar os dois.</b> Uma cidade pequena e cheia não comporta duas áreas grandes isoladas no morro, ligadas por estrada de mata: seria justamente o espaço vazio que você não quer. E a <b>escola</b> já faz o papel de "prédio grande do fim do jogo": tem 63 × 40 m e dois andares, os interiores (School VOL.1–3 e o laboratório dos anos 90) já estão na biblioteca e ela está instalada.</p>
+  <p>Se um dia o jogo crescer, a candidata é a <b>Anemoia Manor</b>, da Dekogon (a mesma família de assets da Meridian), como a "casa do fundador" ligada à história da livraria. Ela ficaria fora do mapa, acessível pela ferrovia, sem esticar a cidade. Antes de decidir, eu a fotografaria na etapa 2.</p>
+</section>
+
+<section class="prose">
+  <h2>Dá para trocar o nome da cidade depois?</h2>
+  <p><b>Sim.</b> O nome vai ficar num lugar só, e toda placa o lê dali. Trocar o nome depois é rodar um script e conferir as fotos.</p>
+  <ul>
+    <li><b>Placas nossas</b> (boas-vindas, correio, delegacia, caixa-d'água, jornal, portas das viaturas): o texto sai de uma textura gerada com a fonte certa, como já fazemos com a pele do monstro, ou de letras 3D do Signage VOL.5.</li>
+    <li><b>Placas que já vêm com texto no pacote</b> (o letreiro do King Wash, o Double Triangle, a placa da Sacred Pines, a escola Cedar Point): duplico o material para <span class="pk">/Game/Library</span> e troco a textura. O pacote original fica intocado. Na etapa 2, anoto quais placas de cada pacote têm texto e como trocar.</li>
+    <li><b>Onde o nome aparece</b> vai virar uma lista no doc da cidade, para nenhuma placa ficar esquecida.</li>
+  </ul>
+</section>
+
+<section class="prose">
+  <h2>Quando não houver prédio pronto</h2>
+  <p>Sem comprar nada, a ordem de preferência é esta:</p>
+  <ol>
+    <li><b>Adaptar um prédio pronto:</b> recortar, juntar ou repintar um prédio de pacote para virar outro.</li>
+    <li><b>Montar com peças de kit:</b> paredes, janelas, portas, cornijas e escadas de incêndio de pacotes, encaixadas como blocos.</li>
+    <li><b>Modelar no Blender só o volume:</b> a parede com espessura e os vãos de janela no tamanho das peças de verdade. O que dá vida ao prédio vem dos pacotes: janelas e portas da Meridian e do Buildings VOL.12, calhas do VOL.9, texturas do Realistic Materials VOL.2/3/9 e decalques de sujeira.</li>
+  </ol>
+  <p>As tentativas anteriores pularam direto para a 3 e tentaram fazer tudo no Blender, até as janelas e o desgaste. Desta vez, cada fachada modelada passa por uma ficha aprovada por você antes: o volume, as peças e de onde cada uma vem.</p>
+</section>
+
+<section>
+  <h2 class="prose">O vai e vem</h2>
+  <p class="prose">Isto é um esqueleto, não os puzzles finais. As setas tracejadas são itens que abrem um lugar; as setas grossas, atalhos que ficam abertos para sempre. Os itens são exemplos para mostrar a estrutura, e a história decide os definitivos.</p>
+  <div class="graph"><pre class="mermaid">
+flowchart TD
+  L[Livraria] -- saída 1 --> MS[Main Street]
+  L -- saída 2 --> AL[Beco Lantern]
+  L -- saída 3 --> AP[Hawthorne, escada de incêndio]
+  L -- saída 4 --> SW[Galeria pluvial]
+  MS --> D[Diner]
+  D -. chave da lavanderia .-> KW[King Wash]
+  KW -. corta-vergalhão .-> G1{{Portão do beco}}
+  G1 == atalho fixo ==> AL
+  KW -. corta-vergalhão .-> G2{{Corrente do portão da igreja}}
+  AL --> AP
+  AP -. chave da caixa postal .-> PO[Correio]
+  PO -. chave da casa .-> E[55 Elm St]
+  MS --> VR[Locadora]
+  VR -. fita com a senha do cofre .-> PD[Delegacia]
+  E -. chave da delegacia .-> PD
+  PD -. mapa das galerias .-> SW
+  PD -. chave do portão .-> SC[Escola]
+  SW == grade aberta por dentro ==> LK[Lago]
+  G2 --> CH[Igreja e cemitério]
+  CH -. manivela da comporta .-> DK[Doca, barco]
+  MS --> GS[Posto e cinema]
+  GS -. galão de gasolina .-> DK
+  SC -. chave do barco .-> DK
+  LK --> DK
+  DK --> F((Sair da cidade))
+</pre></div>
+</section>
+
+<section class="prose">
+  <h2>O que sobrevive à morte</h2>
+  <ul>
+    <li><b>Fica para sempre:</b> portas destrancadas, portões abertos, grades, escadas baixadas, luz religada (fusível) e atalhos.</li>
+    <li><b>Itens já usados:</b> continuam usados (a chave fica na porta).</li>
+    <li><b>Itens na mão ao morrer</b> (para decidir mais tarde): voltam para onde estavam, ou o que o jogador deixou no <b>balcão da livraria</b> fica guardado. O balcão já é uma área de guardar livros (<span class="pk">Zone_Counter</span>), então seria o "baú" do jogo.</li>
+    <li><b>As saídas acabam:</b> 4 saídas, 4 tentativas. Gastou todas, pior final.</li>
+  </ul>
+</section>
+
+<section class="prose">
+  <h2>O recorte da demo</h2>
+  <p>Só a saída 1: a Main Street entre a Elm e a Church St, cerca de 110 m de rua, com os dois lados completos e no lugar definitivo.</p>
+  <ul>
+    <li><b>Da porta se vê:</b> o diner do outro lado, a locadora e o King Wash ao lado dele, e o correio e o Hawthorne colados na livraria.</li>
+    <li><b>Ao fundo, na névoa:</b> o hotel e a marquise do cinema ao norte, e a torre da igreja por cima dos telhados a leste.</li>
+    <li><b>Fechado, com motivo:</b> a boca do beco acorrentada, a Elm e a Church St bloqueadas (cavalete, carro batido) e a névoa engolindo o resto.</li>
+    <li><b>Dá para entrar:</b> no diner e no King Wash, que já têm interior pronto.</li>
+    <li><b>Como fecha os ângulos:</b> a rua é estreita e os prédios são altos e colados, como na foto do SH2 sem névoa que você mandou. A visão bate em prédio a 30–60 m; a névoa só come o que está atrás.</li>
+  </ul>
+  <p style="margin-top:14px"><b>Próximo passo (etapa 2):</b> o inventário visual. Vou instalar e fotografar os candidatos, a começar pelas fachadas de tijolo (City Sample Buildings, Brooke Industrial Town, Railway Street, Modular Building Set, Amsterdam City Street). Cada um ganha uma ficha com foto, medidas, o lugar do mapa onde entra e as placas com texto que precisam de troca.</p>
+</section>
+</main>

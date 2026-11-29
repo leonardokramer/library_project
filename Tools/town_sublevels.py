@@ -7,12 +7,13 @@ import unreal, traceback
 LOG = r'C:\Users\krame\OneDrive\Documentos\Unreal Projects\library_project\Saved\town_sublevels.log'
 TOWN = '/Game/Library/Maps/Town/'
 PLACE = {   # nome: (x, y, yaw) ; None = fora do mundo
-    'L_Town_StripMall': (6500, 5400, 180),
+    'L_Town_StripMall': (4083, 2302, 90),   # 2026-11-28: lote E1 da Main Street, frente para a rua (-X), estacionamento na frente
+    'L_Town_Church': (8500, -2400, 0),     # 2026-11-29: 12 m mais para leste e 6 m para o sul, atras da fileira leste (validador)
     'L_Town_House_A': (-2700, 5750, 0),
     'L_Town_House_B': (-4700, 5750, 0),
-    'L_Town_House_C': None,
-    'L_Town_House_D': None,
-    'L_Town_Trailer': None,
+    'L_Town_House_C': (3900, 5750, 0),     # 2026-11-29: Elm St a leste da Main (fecha a ponta norte)
+    'L_Town_House_D': (5900, 5750, 0),
+    'L_Town_Trailer': (-600, -9400, 0),     # 2026-11-29: ponta sul, alem da Church St (na nevoa)
 }
 
 def log(*a):

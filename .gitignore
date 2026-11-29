@@ -95,3 +95,14 @@ RawAudio/**/src/
 /Content/FOLIAGE/
 /Content/Signage/
 /Content/FENCES/
+# Instalados em 2026-11-28 para a 6a tentativa da rua (diner da esquina e betulas secas)
+/Content/DoubleTriangle/
+/Content/Foliage_Sets/
+# Pacotes da cidade nova (2026-11-28, etapa 2 do replanejamento): fora do git como os outros
+/Content/ModularBuildingSet/
+/Content/IndustrialPark_Meshingun/
+/Content/__ExternalActors__/IndustrialPark_Meshingun/
+/Content/__ExternalObjects__/IndustrialPark_Meshingun/
+/Content/CitySampleBuildings/
+/Content/DECALS/
+/Content/Signage/

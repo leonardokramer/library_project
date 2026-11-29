@@ -56,3 +56,30 @@ Brief completo (com fontes e links de imagens para conferir) em `C:\Users\krame\
 - **Crítica às cegas (2 rodadas, subagente sem contexto):** gostou da névoa, das luminárias de braço com fios, dos neons e dos detalhes de 1996. Corrigido depois: manchas no céu (o skybox do Stationer aparecia dentro da cúpula grande), prédios baixos (as esquinas da Elm Street foram para 4 andares), térreos pretos (45% das lojas têm o fundo fracamente aceso), vitrine do diner chapada, poste na frente da porta, marquise do cinema acesa e uma luminária queimada.
 - **Fotos:** `Saved/NightPhotos/20_mainstreet_dia.jpg` e `21_mainstreet_noite.jpg` (12 vistas cada).
 - **Falta / ideias:** a caixa-d'água e a torre da igreja quase não aparecem na névoa (só de perto); dá para afinar a altura da névoa ou trazê-las mais perto. Também ficaram de fora: bueiros com vapor, poças, um poste piscando (precisa de BP), vitrines com silhuetas de prateleiras e a variedade das calçadas e do asfalto. Falta o teste do usuário andando lá fora.
+
+## 5º pedido do usuário (2026-11-27, noite): "texturas chapadas, parece low poly / PS1"
+O usuário quer o nível dos assets comprados, porque os personagens são MetaHumans: manter a estrutura, mas usar mais Fab e deixar tudo menos chapado. Também pediu para ser coeso e plausível. O que foi feito:
+- **Prédios do Blender com volume:** chanfro de 1,2 cm em toda quina, janelas de guilhotina (caixilho, travessa, folha da frente), aduela funda (20 cm), peitoril e verga de concreto com pedra-chave, cintas entre andares, dentículos e gotas na cornija, bandeira quadriculada e rodapé com almofadas na vitrine. UV por metro (`cube_size` 1).
+- **Materiais da Dekogon em vez de pintura lisa** (`town_mainstreet.py`, `dk()`): molduras em `MI_Church_Wood_Trim`, faixa do letreiro em `MI_Church_Wood_Panel_Vertical`, pedra e verga em `MI_Church_Concrete_Wall`, toldo em `MI_Tarp_01a`, tábuas em `MI_Dry_Wood_Planks_01a`, telhado em `MI_Roof_Tin_01b`. São cópias nossas tingidas (`MI_MS_*`). A sujeira por ruído do `M_Town_Paint` parecia camuflagem e saiu.
+- **Peças da Fab nas fachadas** (`Tools/town_dress.py`, `DR_`):
+  - ar-condicionado de janela, caixas elétricas e medidores, dutos, antenas e parabólicas no telhado (Meridian);
+  - eletrodutos, cabos e caixas de passagem do **Buildings VOL.15** (`SM_Building_Addons_12*`, instalado agora);
+  - escorridos sob a cornija e os peitoris (`MI_MS_DecalLeak`/`Dirt`: cópias dos decalques da Dekogon com `Opacity Multi` 0,38–0,45, porque os originais saem pretos);
+  - manchas no asfalto e na calçada.
+- **Escola Cedar Point** (Meridian VOL57, instalada agora): subnível `L_Town_School` (`Tools/town_school.py`), transform (2112, −7324, yaw −90). Fecha a ponta sul no lugar do cinema do Blender; a fachada fica em Y −7166, com o gramado e o mastro na frente; tem duas luminárias industriais acesas.
+- **DINER na frente da porta:** vidro translúcido limpo (`M_MS_GlassClear`, só nessa vitrine), salão com azulejo (`MI_LM_Tile_Ceramic_Wall_01a`), mesas com cadeiras, prateleiras, máquina de refrigerante e ventilador de teto com luz (220). O neon ganhou um brilho fraco na parede (`DR_NeonGlow`, PointLight 40; a luminária é o próprio letreiro).
+- **Mais 4 carros** parados junto ao meio-fio (`town_cars.py`).
+- **Ordem dos scripts:** `town_mainstreet.py` → `town_dress.py`. O dress refaz a vitrine do diner, que o mainstreet volta ao padrão.
+- **Não deu:**
+  - a igreja como ponta: ela é pequena (11 × 31 m), vem com carvalho e estacionamento, e a "torre de 29 m" era um carvalho;
+  - os pacotes VOL.3, VOL.9, VOL.10 e VOL.12 ficaram presos em "Downloading" no editor;
+  - `SM_DinerTable`/`SM_DinerChair` só existem em `LP`;
+  - os decalques `MI_Road_Decals`/`MI_Street_Decals` são de superfície (malha), não projetam (saem quadrados verdes).
+- **Desempenho:** 16,7–17,3 ms na vista do balcão (antes desta rodada, 15,5–16).
+- **Crítica às cegas desta rodada:** 5,5/10 antes do diner. Pontos fortes: névoa, postes, carros e calçada. Pontos fracos: vitrines chapadas (o diner foi corrigido) e fachadas escuras à noite.
+- **Fotos:** `Saved/NightPhotos/22_mainstreet_realismo_noite.jpg` e `23_mainstreet_realismo_dia.jpg`.
+- **Próximos passos:**
+  - interior com vidro e móveis nas outras 2 vitrines acesas (farmácia e hotel);
+  - os pacotes que travaram (portas da cidade, canos e calhas);
+  - mais anexos nas paredes laterais;
+  - variar o asfalto (marcas repetidas).

@@ -6,12 +6,16 @@ import unreal, random, math, traceback
 LOG = r'C:\Users\krame\OneDrive\Documentos\Unreal Projects\library_project\Saved\town_treeline.log'
 TREES = ('SM_Spruce_Tree_NN_01d', 'SM_Spruce_Tree_NN_01f', 'SM_Spruce_Tree_NN_01g', 'SM_Spruce_Tree_NN_01i')
 # faixas (x0, x1, y0, y1, quantidade): fora das ruas e das casas, dentro da caixa (X -4100..9100, Y +-9200)
-BANDS = [
+BANDS = [   # 2026-11-29: refeito para a quadra nova (igreja em X 5230..11113, Y -4827..3; trailer em X <-500, Y <-8667)
     (-3800, 8800, 7300, 8800, 26),     # norte, atras das casas da Elm Street
-    (-3800, 8800, -8800, -6200, 24),   # sul
-    # (oeste fica fora do volume de nevoa, que nao pode entrar na livraria: arvores ali sairiam nitidas)
-    (6800, 8900, -6000, 7000, 16),     # leste, atras do King Wash
+    (-300, 8800, -9800, -7700, 26),    # sul, alem da Church St (fecha a ponta sul da Main)
+    (-3800, -2600, -9800, -7000, 6),   # sudoeste, ao lado do trailer
+    (6800, 8900, 300, 7000, 8),        # leste, ao norte da igreja (atras do King Wash)
+    (5500, 8900, -6200, -5100, 6),     # leste, ao sul da igreja
+    (-1800, 1100, 4500, 7200, 9),      # canto noroeste da Elm com a Main (entre a Main e a casa A)
+    (2350, 3050, 4500, 7000, 4),       # canto nordeste (entre a Main e a casa C)
 ]
+ROADS = [(1250, 2300)]   # a Main St continua na nevoa: nada de arvore no leito da rua
 
 def log(*a):
     with open(LOG, 'a') as f:
@@ -35,6 +39,8 @@ def run():
             sm = random.choice(meshes); b = sm.get_bounding_box()
             s = random.uniform(1.0, 1.6)
             x = random.uniform(x0, x1); y = random.uniform(y0, y1)
+            if any(r0 < x < r1 for r0, r1 in ROADS):
+                continue
             a = eas.spawn_actor_from_object(sm, unreal.Vector(x, y, -11 - b.min.z * s), unreal.Rotator(roll=0, pitch=0, yaw=random.uniform(0, 360)))
             a.set_actor_scale3d(unreal.Vector(s, s, s))
             a.set_actor_label('TL_Spruce'); a.set_folder_path('Town/Treeline')

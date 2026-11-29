@@ -1,0 +1,182 @@
+<title>Moodboard de Cedar Point</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Layout: uma coluna de leitura (~72ch) com o mapa em largura total; tabelas em rolagem própria. */
+:root{
+  --bg:#f3f2ee; --surface:#fbfaf7; --fg:#23262a; --muted:#5d6268; --line:#d6d3cb; --accent:#7a2e2a; --accent-soft:#f0e2df;
+  --ok:#3f6b3a; --warn:#8a5a12; --todo:#7a2e2a;
+  --display:"Zilla Slab",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"Courier Prime","Courier New",monospace;
+  /* mapa: paleta fixa de papel, igual nos dois temas */
+  --m-paper:#e9e6dc; --m-woods:#b9c2a8; --m-clear:#d3d6c4; --m-block:#ddd8cb; --m-road:#9a9a96; --m-alley:#b4b1a9; --m-path:#c9c4b5;
+  --m-bldg:#c6b9a6; --m-key:#9c5a4b; --m-lib:#2f4d6a; --m-garage:#d0c6b5; --m-grave:#c4c8b6; --m-lot:#cfcbc0; --m-water:#9fb3bf; --m-ink:#2b2a27;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17191c; --surface:#1f2226; --fg:#e6e3dd; --muted:#a3a7ac; --line:#34383e; --accent:#d9897f; --accent-soft:#3a2523;
+  --ok:#8fbf86; --warn:#e0b060; --todo:#e5968c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17191c; --surface:#1f2226; --fg:#e6e3dd; --muted:#a3a7ac; --line:#34383e; --accent:#d9897f; --accent-soft:#3a2523;
+  --ok:#8fbf86; --warn:#e0b060; --todo:#e5968c; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+.prose{max-width:72ch}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,2.8rem)}
+h2{font-size:1.6rem;margin-bottom:12px}
+h3{font-size:1.15rem;margin-bottom:6px}
+p{margin:0 0 10px}
+.eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:1.08rem;color:var(--muted);max-width:68ch}
+section{display:grid;gap:12px;min-width:0}
+figure{margin:0;background:var(--m-paper);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.map{display:block;width:100%;min-width:640px;height:auto}
+.map text{font-family:var(--display);fill:var(--m-ink)}
+.map .paper{fill:var(--m-paper)} .map .woods{fill:var(--m-woods)} .map .clear{fill:var(--m-clear)}
+.map .block{fill:var(--m-block)} .map .road{fill:var(--m-road)} .map .alley{fill:var(--m-alley)} .map .path{fill:var(--m-path)}
+.map .shell{fill:var(--m-bldg);stroke:#8d8272;stroke-width:.4} .map .key{fill:var(--m-key);stroke:#5e3027;stroke-width:.5}
+.map .lib{fill:var(--m-lib);stroke:#16283a;stroke-width:.6} .map .garage{fill:var(--m-garage);stroke:#a99c87;stroke-width:.4;stroke-dasharray:2 1.5}
+.map .grave{fill:var(--m-grave);stroke:#8e937e;stroke-width:.4;stroke-dasharray:1 1} .map .lot{fill:var(--m-lot)}
+.map .water{fill:var(--m-water)} .map .center{stroke:#d9c36a;stroke-width:.5;stroke-dasharray:4 3}
+.map .rail{stroke:#5f5a52;stroke-width:2.2} .map .railt{stroke:var(--m-paper);stroke-width:1.2;stroke-dasharray:1 2.2}
+.map .tower{fill:#8d8272} .map .bl{font-size:3.2px;font-weight:700} .map .key+text,.map .lib+text{fill:#fff} .map .lib+text{font-size:2.3px}
+.map .sm{font-size:3.6px} .map .st{font-size:4px;font-weight:700;letter-spacing:.6px;fill:#f4f2ec} .map .st2{font-size:3.2px;fill:#3b3a36}
+.map .limit{font-size:4px;font-style:italic;fill:#4f5a43} .map .water-l{font-size:7px;letter-spacing:3px;fill:#4f6878}
+.map .exit{fill:#f2c94c;stroke:#2b2a27;stroke-width:.5} .map .exitn{font-size:3.6px;font-weight:700}
+.map .demo{fill:none;stroke:#b3261e;stroke-width:1;stroke-dasharray:3 2} .map .demol{font-size:4.4px;font-weight:700;fill:#b3261e}
+.map .nrose{fill:var(--m-ink)} .map .scale{fill:var(--m-ink)} .map .scale2{fill:var(--m-paper);stroke:var(--m-ink);stroke-width:.4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:10px;border-radius:2px;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+.pill{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:1px 7px;border-radius:99px;border:1px solid currentColor;white-space:nowrap;margin:1px 2px 1px 0}
+.p-ok{color:var(--ok)} .p-lib{color:var(--warn)} .p-gap{color:var(--todo)}
+.pk{font-family:var(--mono);font-size:.82rem}
+.exits{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.exit{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:4px;align-content:start}
+.exit b{font-family:var(--display);font-size:1.05rem}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f2c94c;color:#2b2a27;font:700 .8rem var(--mono);margin-right:6px}
+.graph{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto}
+ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 6px 6px 0}
+.q{display:grid;gap:10px;counter-reset:q}
+.q li{list-style:none;position:relative;padding-left:30px}
+.q li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--bg);font:700 .75rem/20px var(--mono);text-align:center}
+.q{padding-left:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.area{display:grid;gap:14px;padding-top:8px;border-top:1px solid var(--line)}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.refs figure{margin:0;display:grid;gap:6px;overflow:visible;background:none;border:0}
+.refs img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.refs figcaption{font-size:.82rem;color:var(--muted)}
+.sw-row{display:flex;gap:4px;flex-wrap:wrap}
+.sw-row i{width:28px;height:18px;border-radius:3px;border:1px solid rgba(0,0,0,.2);display:inline-block}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.cols>div{min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:2px 7px}
+.no li::marker{color:var(--todo)}
+.fog{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fog div{border-radius:6px;padding:46px 12px 10px;color:#fff;font-size:.82rem;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+</style>
+<main class="wrap">
+<header class="prose" style="display:grid;gap:10px">
+  <div class="eyebrow">Etapa 3 de 5 · moodboard por área</div>
+  <h1>Moodboard de Cedar Point</h1>
+  <p class="lede">Como cada área deve parecer e o que existe nela, a partir das imagens que você mandou. As regras de "onde cada coisa fica" são o que evita o cano na vitrine e o ar-condicionado solto: um objeto só entra se tiver um lugar assim na vida real. As peças de cada área estão no inventário da etapa 2.</p>
+</header>
+
+<section class="prose">
+  <h2>A cidade inteira</h2>
+  <ul>
+    <li><b>Abandonada, não destruída.</b> É 1996, e a cidade parece ter parado no meio do dia. Luzes acesas sem ninguém, comida no balcão, carro com a porta aberta. Sem carro queimado, sem escombros de guerra: o "umbral" vem do vazio e do silêncio.</li>
+    <li><b>Densa e fechada.</b> Prédios colados, ruas estreitas, becos. A visão bate em alguma coisa a 30–60 m; a névoa só come o que está atrás.</li>
+    <li><b>Molhada.</b> Asfalto escuro com poças que refletem a luz, como nas imagens 3 e 5.</li>
+    <li><b>Luz quente isolada no frio.</b> Lâmpadas de sódio e janelas acesas, poucas, cercadas de névoa fria. É o contraste das imagens 9, 10 e 13.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="prose">A névoa precisa mudar de cor</h2>
+  <p class="prose">Todas as suas referências têm névoa <b>fria</b>: cinza-lilás de dia (imagens 4 e 5) e azul-ardósia ao anoitecer (9 a 12). A nossa de hoje é <b>bege quente</b> (foto abaixo), o que puxa a cena para o sépia e tira o medo. Proposta: névoa cinza-lilás de dia, indo para azul-ardósia das 18:00 às 19:00, com as lâmpadas quentes contrastando.</p>
+  <div class="fog">
+    <div style="background:#b9b2a4">Hoje: bege quente</div>
+    <div style="background:#8a8796">Dia: cinza-lilás</div>
+    <div style="background:#56606e">Fim de tarde: ardósia</div>
+    <div style="background:#2e3540">Noite: azul-escuro</div>
+  </div>
+  <figure class="refs" style="display:block;margin-top:10px;overflow:visible;background:none;border:0"><img src="img/eng_lib_now.jpg" alt="Névoa atual, bege" style="aspect-ratio:auto"><figcaption>A rua hoje: névoa bege e asfalto seco claro.</figcaption></figure>
+</section>
+
+<section class="area">
+<div class="prose"><h2>Main Street</h2><p style="color:var(--muted)">O centrinho. A rua da porta da livraria e da demo.</p><p>Uma rua comercial de verdade que ficou vazia. As lojas estão como os donos deixaram: persiana meio baixada, cartaz de promoção desbotado, cadeira virada no diner. Nada destruído, só abandonado.</p></div>
+<div class="refs"><figure><a href="img/ref3.jpg" target="_blank" rel="noopener"><img src="img/ref3.jpg" alt="Referência 3" loading="lazy"></a><figcaption>Sua imagem 3: tijolo colado, toldos listrados, postes de madeira, semáforo pendurado</figcaption><div class="sw-row"><i style="background:#2e2926"></i><i style="background:#3d3934"></i><i style="background:#262521"></i><i style="background:#191614"></i><i style="background:#64625e"></i><i style="background:#d1d5d8"></i></div></figure><figure><a href="img/ref8.jpg" target="_blank" rel="noopener"><img src="img/ref8.jpg" alt="Referência 8" loading="lazy"></a><figcaption>Sua imagem 8: escada de incêndio na fachada, carro velho no meio-fio, bandeira</figcaption><div class="sw-row"><i style="background:#484e49"></i><i style="background:#798079"></i><i style="background:#f4f7f7"></i><i style="background:#c7d1cb"></i><i style="background:#97a199"></i><i style="background:#ecf0ef"></i></div></figure><figure><a href="img/ref2.jpg" target="_blank" rel="noopener"><img src="img/ref2.jpg" alt="Referência 2" loading="lazy"></a><figcaption>Sua imagem 2: postes e fios em fila, coisas na frente das lojas, placas</figcaption><div class="sw-row"><i style="background:#1b1c21"></i><i style="background:#2a2d32"></i><i style="background:#454a4f"></i><i style="background:#383d43"></i><i style="background:#d2cfcf"></i><i style="background:#70737a"></i></div></figure></div>
+<div class="cols">
+ <div><h3>O que tem</h3><ul class=""><li>Prédios de tijolo de 2 a 4 andares, colados, cada um com uma cor de tijolo e uma cornija diferente.</li><li>Térreo de loja com vitrine, porta recuada e toldo; em cima, janelas de apartamento.</li><li>Escada de incêndio só em prédio de 3 ou mais andares com apartamentos (o Hawthorne), presa na fachada.</li><li>Postes de madeira dos dois lados com fios cruzando a rua; semáforo pendurado em cabo no cruzamento da Elm.</li><li>Hidrante a cada 40–60 m, caixa de correio azul na esquina perto do correio, 1 a 3 jornaleiras juntas perto do diner.</li><li>Carros estacionados paralelos ao meio-fio, 2 ou 3 por quarteirão, alguns com folhas e poeira por cima.</li><li>Lixeira de metal junto a um poste de esquina; folhas, papel e poças na sarjeta.</li></ul></div>
+ <div><h3>Onde cada coisa fica</h3><ul class=""><li>Ar-condicionado: só em janela de apartamento que abre, apoiado no peitoril, no máximo um por apartamento. Nunca em vitrine.</li><li>Calha e cano de descida: no canto do prédio ou na divisa com o vizinho, do telhado até o chão.</li><li>Medidor e caixa de luz: na parede do beco, perto do chão. Nunca na frente.</li><li>Placa de loja: na faixa acima da vitrine ou pendurada em braço perpendicular à fachada.</li></ul><h3 style="margin-top:12px">Luz à noite</h3><p>Luminárias de braço nos postes, luz de sódio quente, uma ou duas apagadas e uma piscando. Neon do diner falhando, 2 ou 3 janelas de apartamento acesas no andar de cima. A névoa fria em volta deixa a luz quente ainda mais isolada.</p></div>
+</div>
+<div><h3>Peças</h3><div class="chips"><span class="chip">Modular Building Set</span><span class="chip">City Sample Buildings (1 ou 2)</span><span class="chip">Double Triangle Diner</span><span class="chip">Meridian King Wash</span><span class="chip">Jobsite VOL.6 (locadora)</span><span class="chip">Buildings VOL.12 (portas)</span><span class="chip">Decals VOL.1 (vitrines)</span><span class="chip">Signage VOL.3 e VOL.5</span><span class="chip">Lighting VOL.5</span><span class="chip">Vehicles VOL.4/7</span><span class="chip">Buildings VOL.13 (calçadas)</span><span class="chip">Horror and Decay VOL.5</span></div></div>
+</section><section class="area">
+<div class="prose"><h2>Beco Lantern e garagens</h2><p style="color:var(--muted)">Atrás da livraria. Saída 2 e primeiro atalho.</p><p>O lado de serviço da cidade: é aqui que ficam os canos, os aparelhos e o lixo que não vão na fachada. Estreito, alto dos dois lados, com uma luz por porta.</p></div>
+<div class="refs"><figure><a href="img/ref4.jpg" target="_blank" rel="noopener"><img src="img/ref4.jpg" alt="Referência 4" loading="lazy"></a><figcaption>Sua imagem 4: parede de tijolo com tubos de descida, luminária de braço, portão de ferro</figcaption><div class="sw-row"><i style="background:#222022"></i><i style="background:#474750"></i><i style="background:#615f6a"></i><i style="background:#3a3a40"></i><i style="background:#888295"></i><i style="background:#b0a5bf"></i></div></figure><figure><a href="img/ref5.jpg" target="_blank" rel="noopener"><img src="img/ref5.jpg" alt="Referência 5" loading="lazy"></a><figcaption>Sua imagem 5: garagens de madeira, lixo e tambor, carro na névoa</figcaption><div class="sw-row"><i style="background:#29292a"></i><i style="background:#6e6e78"></i><i style="background:#525459"></i><i style="background:#424448"></i><i style="background:#b8afca"></i><i style="background:#9d97af"></i></div></figure><figure><a href="img/ref7.jpg" target="_blank" rel="noopener"><img src="img/ref7.jpg" alt="Referência 7" loading="lazy"></a><figcaption>Sua imagem 7: escadas de incêndio em zigue-zague, fios, chão molhado</figcaption><div class="sw-row"><i style="background:#2f2d2e"></i><i style="background:#4b4647"></i><i style="background:#736f72"></i><i style="background:#b7b6ba"></i><i style="background:#e4e3e6"></i><i style="background:#3c3738"></i></div></figure><figure><a href="img/ref13.jpg" target="_blank" rel="noopener"><img src="img/ref13.jpg" alt="Referência 13" loading="lazy"></a><figcaption>Sua imagem 13: luz quente de um único poste dentro da névoa</figcaption><div class="sw-row"><i style="background:#000000"></i><i style="background:#29272f"></i><i style="background:#3e3e46"></i><i style="background:#171318"></i><i style="background:#0b0609"></i><i style="background:#61656f"></i></div></figure></div>
+<div class="cols">
+ <div><h3>O que tem</h3><ul class=""><li>Fundos de tijolo dos prédios da Main Street com porta de aço, degrau e uma luminária em cima de cada porta.</li><li>Caçamba atrás do diner (é onde o lixo dele sai); sacos e caixas de papelão ao lado.</li><li>Escadas de incêndio subindo nos fundos do Hawthorne até o telhado.</li><li>Garagens de madeira dos quintais da Widow St, com porta basculante e cerca entre elas.</li><li>Fios atravessando de um prédio ao outro, mato nas rachaduras, poças.</li><li>Portão de corrente na boca do beco, que dá para a Main Street: o atalho que o corta-vergalhão abre.</li></ul></div>
+ <div><h3>Onde cada coisa fica</h3><ul class=""><li>Condensadoras, dutos e medidores ficam aqui, na parede e no telhado, nunca na frente.</li><li>Pallets e tambores perto de porta de depósito, não espalhados.</li><li>Cano de descida em cada canto de telhado, chegando ao chão numa grelha ou na sarjeta.</li></ul><h3 style="margin-top:12px">Luz à noite</h3><p>Luminárias industriais de parede sobre as portas, nem todas acesas. Nenhuma luz sem luminária visível.</p></div>
+</div>
+<div><h3>Peças</h3><div class="chips"><span class="chip">Modular Building Set (fundos)</span><span class="chip">Brooke Industrial Town (paredes, fios)</span><span class="chip">Buildings VOL.2/9/10</span><span class="chip">Lighting VOL.3</span><span class="chip">Suburbs VOL.22</span><span class="chip">Fences and Gates VOL.3</span><span class="chip">TRASH VOL.2</span><span class="chip">Decals VOL.4/5</span></div></div>
+</section><section class="area">
+<div class="prose"><h2>Elm Street</h2><p style="color:var(--muted)">O bairro de casas ao norte.</p><p>Casas de família com sinais de que alguém morava ali: bicicleta no gramado, luz da varanda acesa, jornal na porta. Ninguém aparece.</p></div>
+<div class="refs"><figure><a href="img/ref10.jpg" target="_blank" rel="noopener"><img src="img/ref10.jpg" alt="Referência 10" loading="lazy"></a><figcaption>Sua imagem 10: casas, poste com luminária acesa, carro estacionado, névoa azul à noite</figcaption><div class="sw-row"><i style="background:#110d13"></i><i style="background:#303a47"></i><i style="background:#252632"></i><i style="background:#1f1c25"></i><i style="background:#6c899d"></i><i style="background:#536778"></i></div></figure><figure><a href="img/ref2.jpg" target="_blank" rel="noopener"><img src="img/ref2.jpg" alt="Referência 2" loading="lazy"></a><figcaption>Sua imagem 2: coisas na frente das casas: banco, caixa de correio, vasos</figcaption><div class="sw-row"><i style="background:#1b1c21"></i><i style="background:#2a2d32"></i><i style="background:#454a4f"></i><i style="background:#383d43"></i><i style="background:#d2cfcf"></i><i style="background:#70737a"></i></div></figure><figure><a href="img/ref11.jpg" target="_blank" rel="noopener"><img src="img/ref11.jpg" alt="Referência 11" loading="lazy"></a><figcaption>Sua imagem 11: rua que some na névoa com uma luz só no fundo</figcaption><div class="sw-row"><i style="background:#0c070c"></i><i style="background:#2e333f"></i><i style="background:#3e4c5a"></i><i style="background:#24222c"></i><i style="background:#1b151e"></i><i style="background:#67767a"></i></div></figure></div>
+<div class="cols">
+ <div><h3>O que tem</h3><ul class=""><li>Casas de madeira de 2 andares com varanda, em lotes de ~17 m, cada uma com cor, cerca e carro diferentes.</li><li>Caixa de correio no meio-fio, entrada de garagem, gramado alto com mato.</li><li>Árvores: algumas verdes (é julho) misturadas com bétulas secas.</li><li>Postes de madeira com luminária e fios para as casas.</li></ul></div>
+ <div><h3>Onde cada coisa fica</h3><ul class=""><li>Brinquedo e bicicleta só em quintal de casa com família (no máximo um por casa).</li><li>Lixeira de casa ao lado da garagem, não na calçada.</li></ul><h3 style="margin-top:12px">Luz à noite</h3><p>Luz de varanda acesa em 1 ou 2 casas; uma janela de cima acesa. Luminária de poste fraca a cada 40 m.</p></div>
+</div>
+<div><h3>Peças</h3><div class="chips"><span class="chip">Meridian 55 Elm Street</span><span class="chip">American Suburban House (casca)</span><span class="chip">Suburbs VOL.22/23/27</span><span class="chip">Fences VOL.4</span><span class="chip">Foliage VOL.19/26/28/34</span></div></div>
+</section><section class="area">
+<div class="prose"><h2>Igreja e cemitério</h2><p style="color:var(--muted)">Leste, atrás das lojas. A torre é a bússola.</p><p>O lugar mais quieto da cidade. Pedra, árvore seca, portão de ferro. Quase sem objetos: o vazio aqui é intencional.</p></div>
+<div class="refs"><figure><a href="img/ref12.jpg" target="_blank" rel="noopener"><img src="img/ref12.jpg" alt="Referência 12" loading="lazy"></a><figcaption>Sua imagem 12: praça de pedra com degraus, casas de pedra e árvore seca na névoa</figcaption><div class="sw-row"><i style="background:#2e242e"></i><i style="background:#505f6e"></i><i style="background:#444c5a"></i><i style="background:#3e3d49"></i><i style="background:#687887"></i><i style="background:#7e92a5"></i></div></figure><figure><a href="img/ref6.jpg" target="_blank" rel="noopener"><img src="img/ref6.jpg" alt="Referência 6" loading="lazy"></a><figcaption>Sua imagem 6: quanto a névoa esconde: de perto nítido, de longe só silhueta</figcaption><div class="sw-row"><i style="background:#171518"></i><i style="background:#545861"></i><i style="background:#40454a"></i><i style="background:#343437"></i><i style="background:#292a2e"></i><i style="background:#7e828a"></i></div></figure></div>
+<div class="cols">
+ <div><h3>O que tem</h3><ul class=""><li>Igreja de madeira Sacred Pines com a torre visível da Main Street.</li><li>Cemitério com lápides, alguns mausoléus e o portão de pedra na entrada.</li><li>Muro baixo ou cerca de ferro em volta, bétulas secas, folhas no chão.</li></ul></div>
+ <div><h3>Onde cada coisa fica</h3><ul class=""><li>Lanterna só no portão e na porta da igreja.</li><li>Flores velhas em poucas lápides.</li></ul><h3 style="margin-top:12px">Luz à noite</h3><p>Duas lanternas no portão, uma lâmpada sobre a porta da igreja. O resto escuro.</p></div>
+</div>
+<div><h3>Peças</h3><div class="chips"><span class="chip">Meridian Sacred Pines Church</span><span class="chip">Cemetery VOL.1/3</span><span class="chip">Church VOL.1/2</span><span class="chip">Memorial VOL.3</span><span class="chip">Foliage VOL.26</span></div></div>
+</section><section class="area">
+<div class="prose"><h2>Lago e doca</h2><p style="color:var(--muted)">Sul, no fim da Main Street.</p><p>Frio e úmido. A água quase não se vê; a doca aparece na névoa como um volume de madeira.</p></div>
+<div class="refs"><figure><a href="img/ref9.jpg" target="_blank" rel="noopener"><img src="img/ref9.jpg" alt="Referência 9" loading="lazy"></a><figcaption>Sua imagem 9: cais com grade, armadilhas de pesca, poste com lâmpada, van branca, casas na névoa</figcaption><div class="sw-row"><i style="background:#242027"></i><i style="background:#5d768a"></i><i style="background:#3d4c5b"></i><i style="background:#4e5965"></i><i style="background:#728da2"></i><i style="background:#819db0"></i></div></figure></div>
+<div class="cols">
+ <div><h3>O que tem</h3><ul class=""><li>Píer de madeira, galpão da doca do Moose, casa do pescador.</li><li>Armadilhas, redes, caixotes empilhados, corda, boia.</li><li>Grade de ferro na beira do cais, uma van ou picape parada.</li></ul></div>
+ <div><h3>Onde cada coisa fica</h3><ul class=""><li>Equipamento de pesca junto do píer e do galpão, não na rua.</li></ul><h3 style="margin-top:12px">Luz à noite</h3><p>Um poste com lâmpada quente na entrada do cais, uma luz dentro do galpão.</p></div>
+</div>
+<div><h3>Peças</h3><div class="chips"><span class="chip">Meridian Moose&#x27;s Dock House</span><span class="chip">DOCKS VOL.1–5</span><span class="chip">Seaside Docks VOL.1/2</span><span class="chip">Boatyard VOL.7</span></div></div>
+</section><section class="area">
+<div class="prose"><h2>Ferrovia, posto e depósito</h2><p style="color:var(--muted)">Norte, a borda da cidade.</p><p>A saída da cidade, bloqueada. A cancela abaixada e um vagão parado no meio do caminho dizem que não dá para ir embora por ali.</p></div>
+<div class="refs"><figure><a href="img/ref6.jpg" target="_blank" rel="noopener"><img src="img/ref6.jpg" alt="Referência 6" loading="lazy"></a><figcaption>Sua imagem 6: a ferrovia some na névoa, como a rua desta imagem</figcaption><div class="sw-row"><i style="background:#171518"></i><i style="background:#545861"></i><i style="background:#40454a"></i><i style="background:#343437"></i><i style="background:#292a2e"></i><i style="background:#7e828a"></i></div></figure></div>
+<div class="cols">
+ <div><h3>O que tem</h3><ul class=""><li>Passagem de nível com cancela abaixada e vagão-tanque parado em cima.</li><li>Depósito de tijolo industrial ao lado dos trilhos.</li><li>Posto com cobertura, bombas e loja, com mato começando a tomar.</li></ul></div>
+ <div><h3>Onde cada coisa fica</h3><ul class=""><li>Cerca de arame em volta do depósito, cascalho entre os trilhos.</li></ul><h3 style="margin-top:12px">Luz à noite</h3><p>A placa do posto apagada; uma lâmpada sobre a porta do depósito.</p></div>
+</div>
+<div><h3>Peças</h3><div class="chips"><span class="chip">Brooke Industrial Town</span><span class="chip">Train pack (vagões)</span><span class="chip">Abandoned Gas Station</span><span class="chip">Fences and Gates VOL.3</span></div></div>
+</section>
+
+<section class="prose">
+  <h2>O que nunca entra</h2>
+  <ul class="no"><li>Cano, duto ou ar-condicionado na frente de vitrine ou colado em vidro.</li><li>Objeto espalhado por sorteio: cada peça tem uma posição escolhida e um motivo.</li><li>Banca de jornal, caixa de luz ou climatizador solto no meio da calçada.</li><li>Texto sem sentido ou com nome de outro lugar (Meridian, Brooke, Stone) sem trocar.</li><li>Janela acesa sem cômodo atrás (retângulo branco chapado).</li><li>Pneu atravessando o meio-fio: carro sempre com as rodas no asfalto, a 20–30 cm da guia.</li><li>Luz sem luminária visível.</li></ul>
+</section>
+
+<section class="prose">
+  <h2>Próximo passo (etapa 4)</h2>
+  <p>O mapa de lotes do recorte da demo, desenhado de cima, mostrando:</p>
+  <ul>
+    <li>qual prédio vai em cada lote e de que lado fica a frente;</li>
+    <li>cada prop com a coordenada e o motivo (por exemplo, "caçamba: atrás do diner, junto da porta da cozinha");</li>
+    <li>a ficha final da fachada da livraria.</li>
+  </ul>
+</section>
+</main>

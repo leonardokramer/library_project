@@ -1,0 +1,198 @@
+<title>Inventário de Cedar Point</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Layout: uma coluna de leitura (~72ch) com o mapa em largura total; tabelas em rolagem própria. */
+:root{
+  --bg:#f3f2ee; --surface:#fbfaf7; --fg:#23262a; --muted:#5d6268; --line:#d6d3cb; --accent:#7a2e2a; --accent-soft:#f0e2df;
+  --ok:#3f6b3a; --warn:#8a5a12; --todo:#7a2e2a;
+  --display:"Zilla Slab",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"Courier Prime","Courier New",monospace;
+  /* mapa: paleta fixa de papel, igual nos dois temas */
+  --m-paper:#e9e6dc; --m-woods:#b9c2a8; --m-clear:#d3d6c4; --m-block:#ddd8cb; --m-road:#9a9a96; --m-alley:#b4b1a9; --m-path:#c9c4b5;
+  --m-bldg:#c6b9a6; --m-key:#9c5a4b; --m-lib:#2f4d6a; --m-garage:#d0c6b5; --m-grave:#c4c8b6; --m-lot:#cfcbc0; --m-water:#9fb3bf; --m-ink:#2b2a27;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17191c; --surface:#1f2226; --fg:#e6e3dd; --muted:#a3a7ac; --line:#34383e; --accent:#d9897f; --accent-soft:#3a2523;
+  --ok:#8fbf86; --warn:#e0b060; --todo:#e5968c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17191c; --surface:#1f2226; --fg:#e6e3dd; --muted:#a3a7ac; --line:#34383e; --accent:#d9897f; --accent-soft:#3a2523;
+  --ok:#8fbf86; --warn:#e0b060; --todo:#e5968c; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+.prose{max-width:72ch}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,2.8rem)}
+h2{font-size:1.6rem;margin-bottom:12px}
+h3{font-size:1.15rem;margin-bottom:6px}
+p{margin:0 0 10px}
+.eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:1.08rem;color:var(--muted);max-width:68ch}
+section{display:grid;gap:12px;min-width:0}
+figure{margin:0;background:var(--m-paper);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.map{display:block;width:100%;min-width:640px;height:auto}
+.map text{font-family:var(--display);fill:var(--m-ink)}
+.map .paper{fill:var(--m-paper)} .map .woods{fill:var(--m-woods)} .map .clear{fill:var(--m-clear)}
+.map .block{fill:var(--m-block)} .map .road{fill:var(--m-road)} .map .alley{fill:var(--m-alley)} .map .path{fill:var(--m-path)}
+.map .shell{fill:var(--m-bldg);stroke:#8d8272;stroke-width:.4} .map .key{fill:var(--m-key);stroke:#5e3027;stroke-width:.5}
+.map .lib{fill:var(--m-lib);stroke:#16283a;stroke-width:.6} .map .garage{fill:var(--m-garage);stroke:#a99c87;stroke-width:.4;stroke-dasharray:2 1.5}
+.map .grave{fill:var(--m-grave);stroke:#8e937e;stroke-width:.4;stroke-dasharray:1 1} .map .lot{fill:var(--m-lot)}
+.map .water{fill:var(--m-water)} .map .center{stroke:#d9c36a;stroke-width:.5;stroke-dasharray:4 3}
+.map .rail{stroke:#5f5a52;stroke-width:2.2} .map .railt{stroke:var(--m-paper);stroke-width:1.2;stroke-dasharray:1 2.2}
+.map .tower{fill:#8d8272} .map .bl{font-size:3.2px;font-weight:700} .map .key+text,.map .lib+text{fill:#fff} .map .lib+text{font-size:2.3px}
+.map .sm{font-size:3.6px} .map .st{font-size:4px;font-weight:700;letter-spacing:.6px;fill:#f4f2ec} .map .st2{font-size:3.2px;fill:#3b3a36}
+.map .limit{font-size:4px;font-style:italic;fill:#4f5a43} .map .water-l{font-size:7px;letter-spacing:3px;fill:#4f6878}
+.map .exit{fill:#f2c94c;stroke:#2b2a27;stroke-width:.5} .map .exitn{font-size:3.6px;font-weight:700}
+.map .demo{fill:none;stroke:#b3261e;stroke-width:1;stroke-dasharray:3 2} .map .demol{font-size:4.4px;font-weight:700;fill:#b3261e}
+.map .nrose{fill:var(--m-ink)} .map .scale{fill:var(--m-ink)} .map .scale2{fill:var(--m-paper);stroke:var(--m-ink);stroke-width:.4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:10px;border-radius:2px;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+.pill{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:1px 7px;border-radius:99px;border:1px solid currentColor;white-space:nowrap;margin:1px 2px 1px 0}
+.p-ok{color:var(--ok)} .p-lib{color:var(--warn)} .p-gap{color:var(--todo)}
+.pk{font-family:var(--mono);font-size:.82rem}
+.exits{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.exit{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:4px;align-content:start}
+.exit b{font-family:var(--display);font-size:1.05rem}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f2c94c;color:#2b2a27;font:700 .8rem var(--mono);margin-right:6px}
+.graph{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px;overflow-x:auto}
+ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 6px 6px 0}
+.q{display:grid;gap:10px;counter-reset:q}
+.q li{list-style:none;position:relative;padding-left:30px}
+.q li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--bg);font:700 .75rem/20px var(--mono);text-align:center}
+.q{padding-left:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;min-width:0}
+.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#111}
+.card .body{padding:10px 12px 12px;display:grid;gap:6px;align-content:start}
+.card h3{font-size:1rem;margin:0}
+.card p{margin:0;font-size:.88rem;color:var(--muted)}
+.where{font-family:var(--mono);font-size:.75rem;color:var(--fg)}
+.v-ok{color:var(--ok)} .v-part{color:var(--warn)} .v-no{color:var(--todo)}
+.shot{margin:0;display:grid;gap:6px;overflow:visible;background:none;border:0}
+.card .pill{justify-self:start}
+.shot img{width:100%;border-radius:6px;border:1px solid var(--line)}
+.shot figcaption{font-size:.85rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+</style>
+<main class="wrap">
+<header class="prose" style="display:grid;gap:10px">
+  <div class="eyebrow">Etapa 2 de 5 · inventário visual</div>
+  <h1>Inventário de Cedar Point</h1>
+  <p class="lede">Os pacotes da sua biblioteca que servem para a cidade, cada um com a galeria da Fab, o lugar onde entra e o veredito. Os de fachada também foram testados no editor, com a luz e a névoa da nossa rua. Clique numa imagem para vê-la grande.</p>
+</header>
+
+<section class="prose">
+  <h2>Resumo</h2>
+  <ul>
+    <li><b>A lacuna da fachada de tijolo tem solução sem comprar nada:</b> o <b>Modular Building Set</b> é exatamente o prédio de Main Street (vitrine, escada de incêndio, cornija). Testei na frente da livraria e já fica bem mais perto de um prédio real.</li>
+    <li><b>Interiores:</b> dos pacotes vistos, a locadora e o cinema antigo, a bicicletaria, a doca, a galeria pluvial e o cemitério estão prontos. O cinema multiplex, o hotel de luxo, a pizzaria e a borracharia ficam de fora por serem modernos demais para 1996.</li>
+    <li><b>Detalhes</b> (portas, placas, letras, calhas, sujeira, hera) existem em quantidade. A regra continua: cada peça só onde existe na vida real.</li>
+    <li><b>Nomes trocáveis:</b> as letras do Signage VOL.5 montam qualquer nome. As placas que citam "Meridian", "Brooke" ou "Stone" vão para uma lista de troca.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="prose">A fachada da livraria</h2>
+  <p class="prose">Hoje ela é uma caixa de reboco liso, com as paredes laterais cegas, a cornija e as pilastras feitas no Blender. A maquete abaixo é um teste rápido, sem salvar: no andar de cima, 3 peças de tijolo do Modular Building Set com janela e venezianas (as janelas caíram exatamente nas 3 janelas do mezanino); em cima, a cornija e a platibanda do mesmo kit. O térreo ficou como está, porque a vitrine de madeira da Stationer é bonita e é a mesma que se vê de dentro.</p>
+  <div class="two">
+    <figure class="shot"><a href="img/eng_lib_now.jpg" target="_blank" rel="noopener"><img src="img/eng_lib_now.jpg" alt="Fachada atual da livraria em 4 ângulos"></a><figcaption>Hoje: reboco liso, laterais cegas.</figcaption></figure>
+    <figure class="shot"><a href="img/eng_mk.jpg" target="_blank" rel="noopener"><img src="img/eng_mk.jpg" alt="Maquete com o andar de cima em tijolo"></a><figcaption>Maquete: tijolo escuro, venezianas, cornija de metal.</figcaption></figure>
+  </div>
+  <div class="prose" style="display:grid;gap:8px;margin-top:6px">
+    <h3>O que a proposta final vai ter</h3>
+    <ul>
+      <li><b>Andar de cima em tijolo</b>, como na maquete, com 3 janelas alinhadas às do mezanino. Uma delas é a <b>janela da saída 3</b>, que dá para a escada de incêndio do vizinho (o Hawthorne, ao sul).</li>
+      <li><b>Cornija melhor:</b> a da maquete ficou escura e lisa demais. Vou testar a cornija de tijolo com frisos do kit e as do City Sample, assim que ele baixar.</li>
+      <li><b>Letreiro com letras soltas</b> (Signage VOL.5) numa faixa de madeira, iluminado pelas 3 luminárias que já existem. O nome continua "Lantern &amp; Letters" e pode mudar depois.</li>
+      <li><b>Toldo de lona</b> do kit, mais gasto, no lugar do toldo do Blender.</li>
+      <li><b>Laterais:</b> deixam de aparecer, porque o correio e o Hawthorne ficam colados nelas.</li>
+      <li><b>Atrás:</b> a porta dos fundos no beco (Buildings VOL.12), uma luminária industrial, a calha e o cano de descida no canto (VOL.9) e a caixa de luz.</li>
+      <li><b>Sujeira com critério:</b> escorrido sob as janelas e a cornija, sujeira no pé da parede. Nada de cano ou ar-condicionado na frente.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2 class="prose">Fachadas da Main Street</h2>
+  <div class="cards"><article class="card"><a href="img/modbuilding.jpg" target="_blank" rel="noopener"><img src="img/modbuilding.jpg" alt="Galeria de Modular Building Set (PurePolygons)" loading="lazy"></a>
+<div class="body"><h3>Modular Building Set (PurePolygons)</h3><span class="pill v-ok">usar</span><span class="where">Main Street: prédios de tijolo e fachada da livraria</span><p>O tipo certo: prédio comercial de tijolo com vitrine, escada de incêndio, cornija, toldo e ar-condicionado. Peças em grade de 1,5 m, andar de 3,5 m. É de 2015, mas na nossa névoa segura bem (fotos abaixo). Instalado.</p></div></article><article class="card"><a href="img/citysample.jpg" target="_blank" rel="noopener"><img src="img/citysample.jpg" alt="Galeria de City Sample Buildings (Epic)" loading="lazy"></a>
+<div class="body"><h3>City Sample Buildings (Epic)</h3><span class="pill v-part">usar em parte</span><span class="where">Main Street: hotel, banco e esquinas mais altas</span><p>A melhor qualidade da biblioteca, mas é centro de cidade grande (pedra, arranha-céu). Serve para 1 ou 2 prédios mais imponentes (hotel, banco) e para cornijas e portais. Está baixando; as fotos no editor entram na próxima versão desta página.</p></div></article><article class="card"><a href="img/brooke.jpg" target="_blank" rel="noopener"><img src="img/brooke.jpg" alt="Galeria de Brooke Industrial Town (Meshingun)" loading="lazy"></a>
+<div class="body"><h3>Brooke Industrial Town (Meshingun)</h3><span class="pill v-ok">usar</span><span class="where">Ferrovia: depósito, galpões; beco: paredes de serviço; postes e fios</span><p>Tijolo industrial com chaminés, tanques e um gerador de fiação de postes. Bom para o depósito da ferrovia e os fundos do beco. Tirar as placas com nome (BROOKE, VERTEX CHEMICALS). Instalado.</p></div></article><article class="card"><a href="img/railway.jpg" target="_blank" rel="noopener"><img src="img/railway.jpg" alt="Galeria de Railway Street Environment" loading="lazy"></a>
+<div class="body"><h3>Railway Street Environment</h3><span class="pill v-no">fica de fora</span><span class="where"></span><p>Arquitetura e placas chinesas: não combina com uma cidade americana. Talvez só trilhos e pallets.</p></div></article><article class="card"><a href="img/amsterdam.jpg" target="_blank" rel="noopener"><img src="img/amsterdam.jpg" alt="Galeria de Modular Amsterdam City Street (Barrel &amp; Bark)" loading="lazy"></a>
+<div class="body"><h3>Modular Amsterdam City Street (Barrel &amp; Bark)</h3><span class="pill v-no">fica de fora</span><span class="where"></span><p>Muito bonito e do mesmo autor da livraria, mas são casas holandesas com frontão. Não passa por cidade americana.</p></div></article></div>
+  <div class="two" style="margin-top:6px">
+    <figure class="shot"><a href="img/eng_mbs2.jpg" target="_blank" rel="noopener"><img src="img/eng_mbs2.jpg" alt="Modular Building Set no mapa de demonstração"></a><figcaption>Modular Building Set no mapa de demonstração do pacote (a luz é a do pacote, escura).</figcaption></figure>
+    <figure class="shot"><a href="img/eng_pc2.jpg" target="_blank" rel="noopener"><img src="img/eng_pc2.jpg" alt="Peças soltas na névoa da nossa rua"></a><figcaption>Peças soltas na névoa da nossa rua: janela em arco, vitrine, porta de loja.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2 class="prose">Prédios e interiores</h2>
+  <div class="cards"><article class="card"><a href="img/movierental.jpg" target="_blank" rel="noopener"><img src="img/movierental.jpg" alt="Galeria de Jobsite VOL.6: Movies &amp; Rental (Dekogon)" loading="lazy"></a>
+<div class="body"><h3>Jobsite VOL.6: Movies &amp; Rental (Dekogon)</h3><span class="pill v-ok">usar</span><span class="where">Locadora e o cinema antigo</span><p>Bilheteria de madeira, projetor, pipoca, fitas VHS e letras de marquise "NOW SHOWING". É o cinema de cidade pequena e a locadora de 1996.</p></div></article><article class="card"><a href="img/bikeshop.jpg" target="_blank" rel="noopener"><img src="img/bikeshop.jpg" alt="Galeria de Bicycle Repair Shop (Barrel &amp; Bark)" loading="lazy"></a>
+<div class="body"><h3>Bicycle Repair Shop (Barrel &amp; Bark)</h3><span class="pill v-ok">usar</span><span class="where">Bicicletaria (Church St)</span><p>Oficina rústica com bancada, ferramentas e neon. Vem como projeto completo: migro as peças de um projeto separado, como fizemos com o Lyra.</p></div></article><article class="card"><a href="img/moose.jpg" target="_blank" rel="noopener"><img src="img/moose.jpg" alt="Galeria de Meridian 1988: Moose&#x27;s Dockhouse" loading="lazy"></a>
+<div class="body"><h3>Meridian 1988: Moose&#x27;s Dockhouse</h3><span class="pill v-ok">usar</span><span class="where">Doca do lago</span><p>Galpão de madeira sobre a água, barcos e escadas. Mesmo estilo da Meridian que já usamos.</p></div></article><article class="card"><a href="img/docks1.jpg" target="_blank" rel="noopener"><img src="img/docks1.jpg" alt="Galeria de DOCKS VOL.1 e Seaside Docks VOL.1" loading="lazy"></a>
+<div class="body"><h3>DOCKS VOL.1 e Seaside Docks VOL.1</h3><span class="pill v-ok">usar</span><span class="where">Lago: píer e casa do pescador</span><p>Píer modular, casa do pescador e caixotes, redes e escadas.</p></div></article><article class="card"><a href="img/sewers.jpg" target="_blank" rel="noopener"><img src="img/sewers.jpg" alt="Galeria de Modular Sewers &amp; Tunnels (Hivemind)" loading="lazy"></a>
+<div class="body"><h3>Modular Sewers &amp; Tunnels (Hivemind)</h3><span class="pill v-ok">usar</span><span class="where">Galeria pluvial (saída 4)</span><p>Túneis de tijolo em arco, caixas elétricas e sacos de lixo realistas.</p></div></article><article class="card"><a href="img/cemetery1.jpg" target="_blank" rel="noopener"><img src="img/cemetery1.jpg" alt="Galeria de Cemetery VOL.1 e VOL.3 (Dekogon)" loading="lazy"></a>
+<div class="body"><h3>Cemetery VOL.1 e VOL.3 (Dekogon)</h3><span class="pill v-ok">usar</span><span class="where">Cemitério da igreja</span><p>Lápides, portão de pedra e mausoléus.</p></div></article><article class="card"><a href="img/anemoia.jpg" target="_blank" rel="noopener"><img src="img/anemoia.jpg" alt="Galeria de Anemoia Manor (Dekogon)" loading="lazy"></a>
+<div class="body"><h3>Anemoia Manor (Dekogon)</h3><span class="pill v-part">usar em parte</span><span class="where">Interior do hotel antigo (ideia)</span><p>Interiores vitorianos lindos: escadaria, papel de parede, abajures. Em vez de mansão, podem ser o saguão e os quartos do hotel da Elm.</p></div></article><article class="card"><a href="img/gasstation.jpg" target="_blank" rel="noopener"><img src="img/gasstation.jpg" alt="Galeria de Abandoned Gas Station" loading="lazy"></a>
+<div class="body"><h3>Abandoned Gas Station</h3><span class="pill v-part">usar em parte</span><span class="where">Posto junto à ferrovia</span><p>Bombas, cobertura e loja. Está tomado de mato; dá para limpar. A placa "STONE" precisa trocar.</p></div></article><article class="card"><a href="img/pharmacy.jpg" target="_blank" rel="noopener"><img src="img/pharmacy.jpg" alt="Galeria de Pharmacy / Drugstore (Mineart)" loading="lazy"></a>
+<div class="body"><h3>Pharmacy / Drugstore (Mineart)</h3><span class="pill v-part">usar em parte</span><span class="where">Farmácia: só prateleiras e balcão</span><p>O salão é moderno (azul, luminárias hexagonais). As prateleiras e produtos servem.</p></div></article><article class="card"><a href="img/suburbanhouse.jpg" target="_blank" rel="noopener"><img src="img/suburbanhouse.jpg" alt="Galeria de American Suburban House (Barrel &amp; Bark)" loading="lazy"></a>
+<div class="body"><h3>American Suburban House (Barrel &amp; Bark)</h3><span class="pill v-part">usar em parte</span><span class="where">Elm St: só a casca de fora</span><p>A casa é americana, mas o interior é de hoje (TV de tela plana). Projeto completo: migrar só o exterior, se valer.</p></div></article><article class="card"><a href="img/theater.jpg" target="_blank" rel="noopener"><img src="img/theater.jpg" alt="Galeria de Movie Theater Scene with Foyer (Barrel &amp; Bark)" loading="lazy"></a>
+<div class="body"><h3>Movie Theater Scene with Foyer (Barrel &amp; Bark)</h3><span class="pill v-no">fica de fora</span><span class="where"></span><p>Multiplex moderno. O cinema da cidade usa o Jobsite VOL.6.</p></div></article><article class="card"><a href="img/hotel.jpg" target="_blank" rel="noopener"><img src="img/hotel.jpg" alt="Galeria de Hotel Lobby Environment (Tennur)" loading="lazy"></a>
+<div class="body"><h3>Hotel Lobby Environment (Tennur)</h3><span class="pill v-no">fica de fora</span><span class="where"></span><p>Saguão de luxo moderno. O hotel fica só com fachada, ou com o interior da Anemoia.</p></div></article><article class="card"><a href="img/pizza.jpg" target="_blank" rel="noopener"><img src="img/pizza.jpg" alt="Galeria de Pizza Restaurant (Barrel &amp; Bark)" loading="lazy"></a>
+<div class="body"><h3>Pizza Restaurant (Barrel &amp; Bark)</h3><span class="pill v-no">fica de fora</span><span class="where"></span><p>Pizzaria de estilo loft moderno.</p></div></article><article class="card"><a href="img/tireshop.jpg" target="_blank" rel="noopener"><img src="img/tireshop.jpg" alt="Galeria de Tire Repair Shop (Barrel &amp; Bark)" loading="lazy"></a>
+<div class="body"><h3>Tire Repair Shop (Barrel &amp; Bark)</h3><span class="pill v-no">fica de fora</span><span class="where"></span><p>Oficina e carros modernos.</p></div></article></div>
+  <p class="prose" style="color:var(--muted);font-size:.88rem">A <b>delegacia 1996</b> (1996 Police Headquarters) não tem galeria pública, mas você já tem o projeto <span class="pk">police_headquarters</span> com ela; o computador do balcão veio de lá. O <b>diner Double Triangle</b>, o <b>King Wash</b>, a <b>casa 55 Elm</b>, a <b>igreja</b>, a <b>escola</b> e o <b>apartamento</b> (Suburbs VOL.24) já estão instalados.</p>
+</section>
+
+<section>
+  <h2 class="prose">Detalhes, placas e materiais</h2>
+  <div class="cards"><article class="card"><a href="img/bld12.jpg" target="_blank" rel="noopener"><img src="img/bld12.jpg" alt="Galeria de Buildings VOL.12: Town Doors" loading="lazy"></a>
+<div class="body"><h3>Buildings VOL.12: Town Doors</h3><span class="pill v-ok">usar</span><span class="where">Todas as portas de rua e de serviço</span><p>Portas de madeira, de metal e duplas, com vidro aramado e persiana. Exatamente as de uma cidade pequena.</p></div></article><article class="card"><a href="img/dec01.jpg" target="_blank" rel="noopener"><img src="img/dec01.jpg" alt="Galeria de Decals VOL.1: Town Signs" loading="lazy"></a>
+<div class="body"><h3>Decals VOL.1: Town Signs</h3><span class="pill v-ok">usar</span><span class="where">Vitrines e paredes das lojas</span><p>"USED BOOKS", "HARDWARE", "LUNCH SPECIALS", horários e telefones pintados no vidro. Algumas citam "Meridian": troco.</p></div></article><article class="card"><a href="img/sign03.jpg" target="_blank" rel="noopener"><img src="img/sign03.jpg" alt="Galeria de Signage VOL.3: Small Town" loading="lazy"></a>
+<div class="body"><h3>Signage VOL.3: Small Town</h3><span class="pill v-ok">usar</span><span class="where">Placas de loja, banco, prefeitura, boas-vindas</span><p>Placas de madeira e luminosas: "Bookstore", "National Bank", "Town Hall", "Welcome to our town". As que citam nomes de lugar viram as nossas.</p></div></article><article class="card"><a href="img/sign05.jpg" target="_blank" rel="noopener"><img src="img/sign05.jpg" alt="Galeria de Signage VOL.5: Letters" loading="lazy"></a>
+<div class="body"><h3>Signage VOL.5: Letters</h3><span class="pill v-ok">usar</span><span class="where">Letreiro da livraria, marquise, nome da cidade</span><p>Letras soltas de metal enferrujado. Com elas, qualquer nome é montável, inclusive o da cidade quando você escolher.</p></div></article><article class="card"><a href="img/pasigns1.jpg" target="_blank" rel="noopener"><img src="img/pasigns1.jpg" alt="Galeria de Post Apocalyptic Signs VOL.1" loading="lazy"></a>
+<div class="body"><h3>Post Apocalyptic Signs VOL.1</h3><span class="pill v-part">usar em parte</span><span class="where">Letreiros apagados e caídos</span><p>Letreiros velhos e quebrados. Usar poucos, os que fazem sentido (sem "NORTHLAKE MALL").</p></div></article><article class="card"><a href="img/bld02.jpg" target="_blank" rel="noopener"><img src="img/bld02.jpg" alt="Galeria de Buildings VOL.2: Electric &amp; Air" loading="lazy"></a>
+<div class="body"><h3>Buildings VOL.2: Electric &amp; Air</h3><span class="pill v-ok">usar</span><span class="where">Telhados e paredes de serviço</span><p>Condensadoras, medidores e caixas de luz. Só em telhado, beco e parede lateral.</p></div></article><article class="card"><a href="img/bld03.jpg" target="_blank" rel="noopener"><img src="img/bld03.jpg" alt="Galeria de Buildings VOL.3: Attachments" loading="lazy"></a>
+<div class="body"><h3>Buildings VOL.3: Attachments</h3><span class="pill v-ok">usar</span><span class="where">Fachadas: números, grades, saídas de ar</span><p>Números de casa, grades de ventilação, placas EXIT, extintores.</p></div></article><article class="card"><a href="img/bld09.jpg" target="_blank" rel="noopener"><img src="img/bld09.jpg" alt="Galeria de Buildings VOL.9: Pipes &amp; Gutters" loading="lazy"></a>
+<div class="body"><h3>Buildings VOL.9: Pipes &amp; Gutters</h3><span class="pill v-ok">usar</span><span class="where">Calhas e tubos de descida</span><p>Calhas e descidas modulares, do telhado ao chão, só nos cantos.</p></div></article><article class="card"><a href="img/bld10.jpg" target="_blank" rel="noopener"><img src="img/bld10.jpg" alt="Galeria de Buildings VOL.10: Air Pipes &amp; Vents" loading="lazy"></a>
+<div class="body"><h3>Buildings VOL.10: Air Pipes &amp; Vents</h3><span class="pill v-part">usar em parte</span><span class="where">Beco e telhados</span><p>Dutos de ar grandes; usar com moderação, só no beco.</p></div></article><article class="card"><a href="img/dec04.jpg" target="_blank" rel="noopener"><img src="img/dec04.jpg" alt="Galeria de Decals VOL.4: Decay" loading="lazy"></a>
+<div class="body"><h3>Decals VOL.4: Decay</h3><span class="pill v-ok">usar</span><span class="where">Paredes: reboco caído, rachaduras</span><p>Manchas de reboco caído e tijolo aparecendo.</p></div></article><article class="card"><a href="img/dec05.jpg" target="_blank" rel="noopener"><img src="img/dec05.jpg" alt="Galeria de Decals VOL.5: Grunge" loading="lazy"></a>
+<div class="body"><h3>Decals VOL.5: Grunge</h3><span class="pill v-ok">usar</span><span class="where">Paredes e chão: escorridos, sujeira</span><p>Escorridos sob janelas e calhas, sujeira no pé das paredes.</p></div></article><article class="card"><a href="img/hd02.jpg" target="_blank" rel="noopener"><img src="img/hd02.jpg" alt="Galeria de Horror and Decay VOL.2: Urban Debris" loading="lazy"></a>
+<div class="body"><h3>Horror and Decay VOL.2: Urban Debris</h3><span class="pill v-ok">usar</span><span class="where">Chão de beco e terreno baldio</span><p>Materiais de entulho, cacos e tijolo quebrado.</p></div></article><article class="card"><a href="img/hd05.jpg" target="_blank" rel="noopener"><img src="img/hd05.jpg" alt="Galeria de Horror and Decay VOL.5: Urban Surfaces" loading="lazy"></a>
+<div class="body"><h3>Horror and Decay VOL.5: Urban Surfaces</h3><span class="pill v-ok">usar</span><span class="where">Asfalto e calçada gastos</span><p>Asfalto rachado, faixas apagadas, chão molhado.</p></div></article><article class="card"><a href="img/rm02.jpg" target="_blank" rel="noopener"><img src="img/rm02.jpg" alt="Galeria de Realistic Materials VOL.2 e VOL.3" loading="lazy"></a>
+<div class="body"><h3>Realistic Materials VOL.2 e VOL.3</h3><span class="pill v-ok">usar</span><span class="where">Casas: tábuas e revestimento</span><p>Madeira gasta para casas, varandas e cercas.</p></div></article><article class="card"><a href="img/rm09.jpg" target="_blank" rel="noopener"><img src="img/rm09.jpg" alt="Galeria de Realistic Materials VOL.9: Town Surfaces" loading="lazy"></a>
+<div class="body"><h3>Realistic Materials VOL.9: Town Surfaces</h3><span class="pill v-ok">usar</span><span class="where">Pisos de loja e azulejo</span><p>Azulejos e pisos de comércio.</p></div></article><article class="card"><a href="img/fences3.jpg" target="_blank" rel="noopener"><img src="img/fences3.jpg" alt="Galeria de Fences and Gates VOL.3" loading="lazy"></a>
+<div class="body"><h3>Fences and Gates VOL.3</h3><span class="pill v-ok">usar</span><span class="where">Quintais e portões que abrem</span><p>Cercas e portões de madeira: os portões entre quintais do vai e vem.</p></div></article><article class="card"><a href="img/sub22.jpg" target="_blank" rel="noopener"><img src="img/sub22.jpg" alt="Galeria de Suburbs VOL.22: Shed &amp; Garden" loading="lazy"></a>
+<div class="body"><h3>Suburbs VOL.22: Shed &amp; Garden</h3><span class="pill v-ok">usar</span><span class="where">Quintais e garagens do beco</span><p>Prateleiras de galpão, ferramentas, carrinho de mão.</p></div></article><article class="card"><a href="img/sub27.jpg" target="_blank" rel="noopener"><img src="img/sub27.jpg" alt="Galeria de Suburbs VOL.27: Outdoor &amp; Yard" loading="lazy"></a>
+<div class="body"><h3>Suburbs VOL.27: Outdoor &amp; Yard</h3><span class="pill v-ok">usar</span><span class="where">Quintais e praça</span><p>Bancos, mesas de jardim, cobertura, enfeites.</p></div></article><article class="card"><a href="img/light03.jpg" target="_blank" rel="noopener"><img src="img/light03.jpg" alt="Galeria de Lighting VOL.3: Industrial" loading="lazy"></a>
+<div class="body"><h3>Lighting VOL.3: Industrial</h3><span class="pill v-ok">usar</span><span class="where">Luminárias de beco e de fachada</span><p>Arandelas, luminárias de galpão e de porta de serviço: luz sempre com luminária visível.</p></div></article><article class="card"><a href="img/stores1.jpg" target="_blank" rel="noopener"><img src="img/stores1.jpg" alt="Galeria de Stores VOL.1: Shop Displays" loading="lazy"></a>
+<div class="body"><h3>Stores VOL.1: Shop Displays</h3><span class="pill v-ok">usar</span><span class="where">Interiores vistos pela vitrine</span><p>Prateleiras e balcões de loja e mercado.</p></div></article><article class="card"><a href="img/ivy.jpg" target="_blank" rel="noopener"><img src="img/ivy.jpg" alt="Galeria de Foliage VOL.23: Ivy" loading="lazy"></a>
+<div class="body"><h3>Foliage VOL.23: Ivy</h3><span class="pill v-ok">usar</span><span class="where">Fachadas e muros abandonados</span><p>Hera subindo parede: dá o "abandonado" sem sujar demais.</p></div></article><article class="card"><a href="img/scraggly.jpg" target="_blank" rel="noopener"><img src="img/scraggly.jpg" alt="Galeria de Foliage VOL.19: Scraggly Bushes" loading="lazy"></a>
+<div class="body"><h3>Foliage VOL.19: Scraggly Bushes</h3><span class="pill v-ok">usar</span><span class="where">Frestas, terrenos e quintais</span><p>Mato ralo e arbustos secos.</p></div></article><article class="card"><a href="img/ash.jpg" target="_blank" rel="noopener"><img src="img/ash.jpg" alt="Galeria de Foliage VOL.28: Ash Trees" loading="lazy"></a>
+<div class="body"><h3>Foliage VOL.28: Ash Trees</h3><span class="pill v-part">usar em parte</span><span class="where">Quintais (poucas)</span><p>Árvores verdes, de julho. Misturar com as bétulas secas que já estão no projeto.</p></div></article><article class="card"><a href="img/train.jpg" target="_blank" rel="noopener"><img src="img/train.jpg" alt="Galeria de Train pack" loading="lazy"></a>
+<div class="body"><h3>Train pack</h3><span class="pill v-part">usar em parte</span><span class="where">Ferrovia</span><p>Vagões-tanque e trilhos. A locomotiva é moderna; usar só vagões parados.</p></div></article></div>
+</section>
+
+<section class="prose">
+  <h2>Próximos passos</h2>
+  <ol>
+    <li><b>City Sample:</b> terminar o download (foi interrompido quando o editor caiu) e fotografar os prédios de tijolo dele.</li>
+    <li><b>Etapa 3, moodboard por área:</b> Main Street, beco, Elm, igreja e lago, com as suas referências e estas peças lado a lado.</li>
+    <li><b>Etapa 4, mapa de lotes:</b> qual prédio vai em cada lote, de que lado é a frente e cada prop com o seu motivo.</li>
+    <li><b>Fachada da livraria:</b> a ficha final com as peças exatas, para você aprovar antes de mexer na cena.</li>
+  </ol>
+</section>
+</main>

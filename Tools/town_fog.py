@@ -17,13 +17,14 @@ LAYOUT = {
     'FogSouth': ((3000, -6800, 1250), (72.0, 26.0, 1.0)),
     'FogTop':   ((3000, 0, 2500),     (72.0, 150.0, 1.0)),
     # elipsoide: a borda oeste encosta na fachada (X 1050), as paredes ficam dentro
-    'LocalFog': ((5200, 0, 0),        (52.0, 110.0, 60.0)),
+    'LocalFog': ((5200, -1700, 0),    (52.0, 130.0, 60.0)),
 }
 BLOCKS = {
     # caixas que limitam onde o jogador anda la fora: calcadas e a rua ate a calcada da frente
-    'BlockEast':  ((1500, 0, 200),   (60, 2400, 200)),
-    'BlockNorth': ((700, 2400, 200), (760, 60, 200)),
-    'BlockSouth': ((700, -2400, 200), (760, 60, 200)),
+    # recorte da demo (2026-11-28): a Main Street inteira da Church St (Y -6700) ate passar a Elm (Y 4100)
+    'BlockEast':  ((1500, -1700, 200), (60, 5900, 200)),
+    'BlockNorth': ((700, 4160, 200), (760, 60, 200)),
+    'BlockSouth': ((700, -7560, 200), (760, 60, 200)),
 }
 
 # Caixa fechada (2026-11-27): o FogFar vira um cubo de dois lados que envolve a cidade inteira
@@ -31,7 +32,8 @@ BLOCKS = {
 BOX_LOC, BOX_SCALE = (1450, 0, 1350), (132.0, 184.0, 29.0)
 # Cupula (2026-11-27 noite, 4o teste do usuario): a caixa mostrava quinas e virava "um troco em volta" de longe.
 # Esfera de dois lados (sem arestas) em volta da cidade inteira; o material e o mesmo (cor + emissivo dia/noite).
-DOME_LOC, DOME_SCALE = (450, 1000, 0), (-160.0, 160.0, 160.0)   # centro do mundo (1500, 1000, 0), raio 80 m: tem que ficar DENTRO do SM_Sky_Box do Stationer (raio 100 m na origem), senao as nuvens e passaros pintados nele aparecem; X negativo = esfera do avesso
+DOME_LOC, DOME_SCALE = (450, -1700, 0), (-150.0, 150.0, 150.0)   # 2026-11-28: centro (1500, -1700), raio 75 m (cobre da Church St a Elm; 2,3 + 75 < 100 m do Sky_Box)
+_OLD_DOME = (450, 1000, 0), (-160.0, 160.0, 160.0)   # centro do mundo (1500, 1000, 0), raio 80 m: tem que ficar DENTRO do SM_Sky_Box do Stationer (raio 100 m na origem), senao as nuvens e passaros pintados nele aparecem; X negativo = esfera do avesso
 
 def apply_box(c, name):
     if name == 'FogFar':
