@@ -1,0 +1,1066 @@
+{
+ "_doc": "Plano-mestre da cidade (2026-11-29). Metros = coordenadas do Unreal / 100. +X leste, +Y norte. Ruas e lotes em retangulos [x0, x1, y0, y1]. status: pronto | ajustar | planejado. Leia docs/TOWN_MASTERPLAN.md.",
+ "streets": [
+  {
+   "id": "main_road",
+   "name": "Main St",
+   "kind": "road",
+   "r": [
+    13.6,
+    21.6,
+    -167,
+    136
+   ]
+  },
+  {
+   "id": "main_sw_w",
+   "name": "calcada oeste",
+   "kind": "sidewalk",
+   "r": [
+    10.5,
+    13.6,
+    -167,
+    136
+   ]
+  },
+  {
+   "id": "main_sw_e",
+   "name": "calcada leste",
+   "kind": "sidewalk",
+   "r": [
+    21.6,
+    24.8,
+    -167,
+    136
+   ]
+  },
+  {
+   "id": "elm",
+   "name": "Elm St",
+   "kind": "road",
+   "r": [
+    -112,
+    128,
+    33,
+    41
+   ],
+   "sidewalk": 2.5
+  },
+  {
+   "id": "church_st",
+   "name": "Church St",
+   "kind": "road",
+   "r": [
+    -112,
+    128,
+    -75,
+    -67
+   ],
+   "sidewalk": 2.5
+  },
+  {
+   "id": "mill",
+   "name": "Mill St",
+   "kind": "road",
+   "r": [
+    -112,
+    128,
+    128,
+    136
+   ],
+   "sidewalk": 2.0
+  },
+  {
+   "id": "shore",
+   "name": "Shore Dr",
+   "kind": "road",
+   "r": [
+    -112,
+    128,
+    -175,
+    -167
+   ],
+   "sidewalk": 2.5
+  },
+  {
+   "id": "widow",
+   "name": "Widow St",
+   "kind": "road",
+   "r": [
+    -70,
+    -62,
+    -167,
+    136
+   ],
+   "sidewalk": 1.5,
+   "lawn": 1.5
+  },
+  {
+   "id": "pine",
+   "name": "Pine Ave",
+   "kind": "road",
+   "r": [
+    118,
+    126,
+    -167,
+    136
+   ],
+   "sidewalk": 1.5,
+   "lawn": 1.5
+  },
+  {
+   "id": "lantern",
+   "name": "beco Lantern",
+   "kind": "alley",
+   "r": [
+    -22,
+    -16,
+    -67,
+    128
+   ]
+  },
+  {
+   "id": "church_alley",
+   "name": "beco da igreja",
+   "kind": "alley",
+   "r": [
+    50,
+    56,
+    -67,
+    1.5
+   ]
+  },
+  {
+   "id": "rail",
+   "name": "ferrovia",
+   "kind": "rail",
+   "r": [
+    -112,
+    128,
+    141,
+    149
+   ]
+  }
+ ],
+ "areas": [
+  {
+   "id": "lake",
+   "name": "LAGO",
+   "kind": "water",
+   "r": [
+    -112,
+    128,
+    -230,
+    -183
+   ],
+   "asset": "plano de agua com material proprio (fase E); margem de pedras e juncos (Foliage VOL.27 Beach Grass); a outra margem e mata na nevoa"
+  },
+  {
+   "id": "woods_n",
+   "name": "mata",
+   "kind": "woods",
+   "r": [
+    -112,
+    128,
+    170,
+    200
+   ],
+   "asset": "pinheiros na nevoa (Meridian VOL55) + Foliage VOL.26/28"
+  },
+  {
+   "id": "woods_w",
+   "name": "paredao de pedra + mata",
+   "kind": "rock",
+   "r": [
+    -140,
+    -112,
+    -183,
+    200
+   ],
+   "asset": "Megascans Old Mine / African Slate Quarry (paredao) + pinheiros"
+  },
+  {
+   "id": "woods_e",
+   "name": "mata",
+   "kind": "woods",
+   "r": [
+    128,
+    156,
+    -183,
+    200
+   ],
+   "asset": "pinheiros + betulas secas (Foliage VOL.26)"
+  }
+ ],
+ "lots": [
+  {
+   "id": "LIB",
+   "name": "Livraria Lantern & Letters",
+   "r": [
+    -7.7,
+    10.5,
+    -4.6,
+    4.5
+   ],
+   "kind": "hub",
+   "asset": "Stationer (nivel base)",
+   "interior": "sim",
+   "status": "pronto",
+   "phase": "-",
+   "role": "hub; 4 saidas (porta, fundos, janela do mezanino, porao)"
+  },
+  {
+   "id": "W1",
+   "name": "Gazeta (redacao em cima) + Correio (terreo)",
+   "r": [
+    -9.4,
+    11.0,
+    8.6,
+    33.9
+   ],
+   "kind": "commercial",
+   "asset": "MBS Building_02_B (DB_W1)",
+   "interior": "1970 Office Environment (redacao); Jobsite VOL.3 Postal (correio)",
+   "status": "pronto",
+   "phase": "G",
+   "role": "puzzle: microfilme com a data do acidente"
+  },
+  {
+   "id": "W4",
+   "name": "Apartamentos Hawthorne (loja vazia no terreo)",
+   "r": [
+    -14.1,
+    10.9,
+    -30.0,
+    -4.8
+   ],
+   "kind": "commercial",
+   "asset": "MBS Building_05_A (DB_W4)",
+   "interior": "Suburbs VOL.24 Apartment",
+   "status": "pronto",
+   "phase": "A",
+   "role": "saida 3: janela do mezanino -> escada de incendio dos fundos -> beco"
+  },
+  {
+   "id": "W5",
+   "name": "terreno baldio",
+   "r": [
+    -14,
+    10.5,
+    -43.0,
+    -30.0
+   ],
+   "kind": "vacant",
+   "asset": "cerca de arame (FENCES VOL.4), mato (Foliage VOL.19/22), entulho (Horror & Decay VOL.2)",
+   "interior": "-",
+   "status": "pronto",
+   "phase": "-",
+   "role": "atalho Main St <-> beco por um rasgo na cerca (destravavel)"
+  },
+  {
+   "id": "W6",
+   "name": "Delegacia",
+   "r": [
+    -12.8,
+    10.8,
+    -67.2,
+    -43.6
+   ],
+   "kind": "civic",
+   "asset": "MBS Building_01_A (DB_W6)",
+   "interior": "1996 Police Headquarters + Jobsite VOL.4 Police Station",
+   "status": "pronto",
+   "phase": "G",
+   "role": "puzzle: arquivo de fichas que batem com o historico da livraria; celas = esconderijo"
+  },
+  {
+   "id": "E1",
+   "name": "King Wash + Lincoln Appliances",
+   "r": [
+    24.8,
+    56.1,
+    1.8,
+    37.2
+   ],
+   "kind": "commercial",
+   "asset": "Meridian VOL55 (L_Town_StripMall)",
+   "interior": "sim (do proprio pacote)",
+   "status": "pronto",
+   "phase": "G",
+   "role": "primeiro interior; deposito dos fundos = esconderijo"
+  },
+  {
+   "id": "E2",
+   "name": "Diner (em frente a porta)",
+   "r": [
+    24.4,
+    49.5,
+    -23.4,
+    1.7
+   ],
+   "kind": "commercial",
+   "asset": "MBS Building_05_B (DB_E2)",
+   "interior": "Double Triangle Diner (reinstalar)",
+   "status": "pronto",
+   "phase": "G",
+   "role": "camara fria fecha por dentro = esconderijo; cardapio luminoso = pista"
+  },
+  {
+   "id": "E3",
+   "name": "estacionamento",
+   "r": [
+    24.8,
+    49.5,
+    -42.3,
+    -23.4
+   ],
+   "kind": "parking",
+   "asset": "asfalto + faixas (Decals VOL.2) + 3 carros (Vehicles VOL.4/7, reinstalar)",
+   "interior": "-",
+   "status": "ajustar",
+   "phase": "0",
+   "role": "abertura que mostra a torre da igreja (bussola)"
+  },
+  {
+   "id": "E4",
+   "name": "Farmacia",
+   "r": [
+    24.4,
+    49.5,
+    -67.5,
+    -42.3
+   ],
+   "kind": "commercial",
+   "asset": "MBS Building_05_C (DB_E4)",
+   "interior": "Pharmacy/Drugstore (so prateleiras) + Stores VOL.1",
+   "status": "pronto",
+   "phase": "G",
+   "role": "itens de cura"
+  },
+  {
+   "id": "N1",
+   "name": "Hotel Cedar (esquina Elm/Main)",
+   "r": [
+    -14,
+    10.5,
+    45,
+    70
+   ],
+   "kind": "commercial",
+   "asset": "MBS Building_01_A ou 01_B (5 andares) com tijolo trocado",
+   "interior": "Anemoia Manor (saguao e quartos)",
+   "status": "planejado",
+   "phase": "B",
+   "role": "interior grande de puzzle; elevador quebrado"
+  },
+  {
+   "id": "N2",
+   "name": "Locadora + cinema pequeno",
+   "r": [
+    -14,
+    10.5,
+    76,
+    104
+   ],
+   "kind": "commercial",
+   "asset": "MBS Building_05_A/05_C + marquise (Signage VOL.5 letras)",
+   "interior": "Jobsite VOL.6 Movies & Rental",
+   "status": "planejado",
+   "phase": "B",
+   "role": "sala de projecao; fitas = pistas"
+  },
+  {
+   "id": "N3",
+   "name": "Oficina/garagem de esquina",
+   "r": [
+    -14,
+    10.5,
+    108,
+    127
+   ],
+   "kind": "commercial",
+   "asset": "Brooke Industrial Town (galpao pequeno)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "B",
+   "role": "fachada; portao de enrolar fechado"
+  },
+  {
+   "id": "N4",
+   "name": "Casa C (Elm leste)",
+   "r": [
+    31.4,
+    44.7,
+    44.5,
+    70.4
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (L_Town_House_C)",
+   "interior": "sim",
+   "status": "pronto",
+   "phase": "-",
+   "role": "-"
+  },
+  {
+   "id": "N5",
+   "name": "Casa D (Elm leste)",
+   "r": [
+    51.4,
+    64.7,
+    44.5,
+    70.4
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (L_Town_House_D)",
+   "interior": "sim",
+   "status": "pronto",
+   "phase": "-",
+   "role": "-"
+  },
+  {
+   "id": "N6",
+   "name": "Posto de gasolina (esquina Main/Mill)",
+   "r": [
+    24.8,
+    62,
+    96,
+    127
+   ],
+   "kind": "commercial",
+   "asset": "Abandoned Gas Station (limpar o mato; trocar a placa STONE)",
+   "interior": "loja de conveniencia",
+   "status": "planejado",
+   "phase": "B",
+   "role": "limite norte visivel; bomba = item"
+  },
+  {
+   "id": "N7",
+   "name": "Casa A (Elm oeste)",
+   "r": [
+    -34.5,
+    -21.3,
+    44.5,
+    70.4
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (L_Town_House_A)",
+   "interior": "sim (55 Elm)",
+   "status": "pronto",
+   "phase": "-",
+   "role": "puzzle: sotao/porao; portoes entre quintais"
+  },
+  {
+   "id": "N8",
+   "name": "Casa B (Elm oeste)",
+   "r": [
+    -54.5,
+    -41.3,
+    44.5,
+    70.4
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (L_Town_House_B)",
+   "interior": "sim",
+   "status": "pronto",
+   "phase": "-",
+   "role": "esconderijo: armario embutido"
+  },
+  {
+   "id": "N9",
+   "name": "Deposito da ferrovia",
+   "r": [
+    30,
+    75,
+    152,
+    168
+   ],
+   "kind": "industrial",
+   "asset": "Brooke Industrial Town (deposito, tanques) + vagoes parados",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "B",
+   "role": "limite norte: passagem de nivel bloqueada"
+  },
+  {
+   "id": "C1",
+   "name": "Igreja Sacred Pines",
+   "r": [
+    56.0,
+    115.0,
+    -48.3,
+    0
+   ],
+   "kind": "civic",
+   "asset": "Meridian VOL12 (L_Town_Church)",
+   "interior": "sim + Church VOL.1",
+   "status": "ajustar",
+   "phase": "0",
+   "role": "torre = bussola; cripta/hinario = puzzle; confessionario = esconderijo"
+  },
+  {
+   "id": "C2",
+   "name": "Cemiterio",
+   "r": [
+    62,
+    118,
+    0,
+    33
+   ],
+   "kind": "park",
+   "asset": "Cemetery VOL.1/3/4, Church VOL.2 Graveyard, Scans VOL.4",
+   "interior": "mausoleu",
+   "status": "planejado",
+   "phase": "D",
+   "role": "perseguicao aberta; mausoleu aberto = esconderijo"
+  },
+  {
+   "id": "C3",
+   "name": "Casa paroquial",
+   "r": [
+    62,
+    90,
+    -66,
+    -50
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (copia) ou American Suburban House (so fora)",
+   "interior": "opcional",
+   "status": "planejado",
+   "phase": "D",
+   "role": "chave da igreja"
+  },
+  {
+   "id": "R1.1",
+   "name": "Casa Widow St leste 1",
+   "r": [
+    -58,
+    -26,
+    -64,
+    -44
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (copia; cor de tabua trocada) - casa 10x15,5 m recuada 6 m da rua; garagem de madeira no beco (Suburbs VOL.22)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "C",
+   "role": "-"
+  },
+  {
+   "id": "R1.2",
+   "name": "Casa Widow St leste 2",
+   "r": [
+    -58,
+    -26,
+    -40,
+    -20
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (copia; cor de tabua trocada) - casa 10x15,5 m recuada 6 m da rua; garagem de madeira no beco (Suburbs VOL.22)",
+   "interior": "sim",
+   "status": "planejado",
+   "phase": "C",
+   "role": "-"
+  },
+  {
+   "id": "R1.3",
+   "name": "Casa Widow St leste 3",
+   "r": [
+    -58,
+    -26,
+    -16,
+    4
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (copia; cor de tabua trocada) - casa 10x15,5 m recuada 6 m da rua; garagem de madeira no beco (Suburbs VOL.22)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "C",
+   "role": "saida 2: quintal com portao para o beco"
+  },
+  {
+   "id": "R1.4",
+   "name": "Casa Widow St leste 4",
+   "r": [
+    -58,
+    -26,
+    8,
+    28
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (copia; cor de tabua trocada) - casa 10x15,5 m recuada 6 m da rua; garagem de madeira no beco (Suburbs VOL.22)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "C",
+   "role": "-"
+  },
+  {
+   "id": "R2.1",
+   "name": "Casa Widow St oeste 1",
+   "r": [
+    -108,
+    -74,
+    -64,
+    -44
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (copia) ou American Suburban House (so fora); cercas (Fences VOL.3/4)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "C",
+   "role": "-"
+  },
+  {
+   "id": "R2.2",
+   "name": "Casa Widow St oeste 2",
+   "r": [
+    -108,
+    -74,
+    -40,
+    -20
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (copia) ou American Suburban House (so fora); cercas (Fences VOL.3/4)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "C",
+   "role": "-"
+  },
+  {
+   "id": "R2.3",
+   "name": "Casa Widow St oeste 3",
+   "r": [
+    -108,
+    -74,
+    -16,
+    4
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (copia) ou American Suburban House (so fora); cercas (Fences VOL.3/4)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "C",
+   "role": "-"
+  },
+  {
+   "id": "R2.4",
+   "name": "Casa Widow St oeste 4",
+   "r": [
+    -108,
+    -74,
+    8,
+    28
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (copia) ou American Suburban House (so fora); cercas (Fences VOL.3/4)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "C",
+   "role": "-"
+  },
+  {
+   "id": "R2.5",
+   "name": "Casa Widow St oeste 5",
+   "r": [
+    -108,
+    -74,
+    56,
+    76
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (copia) ou American Suburban House (so fora); cercas (Fences VOL.3/4)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "C",
+   "role": "-"
+  },
+  {
+   "id": "R2.6",
+   "name": "Casa Widow St oeste 6",
+   "r": [
+    -108,
+    -74,
+    80,
+    100
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (copia) ou American Suburban House (so fora); cercas (Fences VOL.3/4)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "C",
+   "role": "-"
+  },
+  {
+   "id": "R2.7",
+   "name": "Casa Widow St oeste 7",
+   "r": [
+    -108,
+    -74,
+    104,
+    124
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (copia) ou American Suburban House (so fora); cercas (Fences VOL.3/4)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "C",
+   "role": "-"
+  },
+  {
+   "id": "R3.1",
+   "name": "Casa ao norte da Elm 1",
+   "r": [
+    -58,
+    -26,
+    78,
+    98
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (copia)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "C",
+   "role": "-"
+  },
+  {
+   "id": "R3.2",
+   "name": "Casa ao norte da Elm 2",
+   "r": [
+    -58,
+    -26,
+    104,
+    124
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL21 (copia)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "C",
+   "role": "-"
+  },
+  {
+   "id": "S1",
+   "name": "Bicicletaria",
+   "r": [
+    -14,
+    10.5,
+    -100,
+    -77
+   ],
+   "kind": "commercial",
+   "asset": "Bicycle Repair Shop (Barrel & Bark; migrar de projeto separado)",
+   "interior": "sim",
+   "status": "planejado",
+   "phase": "E",
+   "role": "atalho sul <-> Widow St"
+  },
+  {
+   "id": "S2.1",
+   "name": "Trailer 1",
+   "r": [
+    -58,
+    -30,
+    -100,
+    -82
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL31 (L_Town_Trailer; o 1 e o atual, mover de (-15,-101) para ca)",
+   "interior": "sim",
+   "status": "ajustar",
+   "phase": "C",
+   "role": "primeiro esconderijo seguro"
+  },
+  {
+   "id": "S2.2",
+   "name": "Trailer 2",
+   "r": [
+    -58,
+    -30,
+    -118,
+    -100
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL31 (copia girada) + Vehicles VOL.6 (reboque)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "C",
+   "role": "-"
+  },
+  {
+   "id": "S2.3",
+   "name": "Trailer 3",
+   "r": [
+    -58,
+    -30,
+    -136,
+    -118
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL31 (copia girada) + Vehicles VOL.6 (reboque)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "C",
+   "role": "-"
+  },
+  {
+   "id": "S2.4",
+   "name": "Trailer 4",
+   "r": [
+    -58,
+    -30,
+    -156,
+    -138
+   ],
+   "kind": "residential",
+   "asset": "Meridian VOL31 (copia girada) + Vehicles VOL.6 (reboque)",
+   "interior": "-",
+   "status": "planejado",
+   "phase": "C",
+   "role": "-"
+  },
+  {
+   "id": "S3",
+   "name": "Escola Cedar Point",
+   "r": [
+    25,
+    108,
+    -160,
+    -80
+   ],
+   "kind": "civic",
+   "asset": "Meridian VOL57 (L_Town_School) + School VOL.1-3",
+   "interior": "sim (grande)",
+   "status": "ajustar",
+   "phase": "E",
+   "role": "area do fim do jogo; biblioteca da escola espelha a livraria"
+  },
+  {
+   "id": "S4",
+   "name": "Casa de barcos de Moose",
+   "r": [
+    -5,
+    25,
+    -205,
+    -183
+   ],
+   "kind": "water",
+   "asset": "Meridian VOL1 Moose's Dock House + DOCKS VOL.1",
+   "interior": "sim",
+   "status": "planejado",
+   "phase": "E",
+   "role": "barco = um dos finais"
+  },
+  {
+   "id": "S5",
+   "name": "Casa do pescador",
+   "r": [
+    -60,
+    -38,
+    -200,
+    -183
+   ],
+   "kind": "water",
+   "asset": "Seaside Docks VOL.1/2",
+   "interior": "sim",
+   "status": "planejado",
+   "phase": "E",
+   "role": "-"
+  },
+  {
+   "id": "U1",
+   "name": "Galeria pluvial (sob a Main St)",
+   "r": [
+    14,
+    21,
+    -183,
+    0
+   ],
+   "kind": "underground",
+   "asset": "City Subway Tunnel ou Modular Sewers & Tunnels",
+   "interior": "subnivel proprio",
+   "status": "planejado",
+   "phase": "F",
+   "role": "saida 4: porao da livraria -> grade na beira do lago"
+  }
+ ],
+ "crosswalks": [
+  {
+   "at": "Main x Elm",
+   "r": [
+    13.6,
+    21.6,
+    42.5,
+    45
+   ]
+  },
+  {
+   "at": "Main x Elm",
+   "r": [
+    13.6,
+    21.6,
+    29,
+    31.5
+   ]
+  },
+  {
+   "at": "Main x Church",
+   "r": [
+    13.6,
+    21.6,
+    -66,
+    -63.5
+   ]
+  },
+  {
+   "at": "Main x Church",
+   "r": [
+    13.6,
+    21.6,
+    -78.5,
+    -76
+   ]
+  },
+  {
+   "at": "Main x Mill",
+   "r": [
+    13.6,
+    21.6,
+    124,
+    126.5
+   ]
+  },
+  {
+   "at": "Main x Shore",
+   "r": [
+    13.6,
+    21.6,
+    -166,
+    -163.5
+   ]
+  },
+  {
+   "at": "Elm (oeste da Main)",
+   "r": [
+    7,
+    9.5,
+    33,
+    41
+   ]
+  },
+  {
+   "at": "Elm (leste da Main)",
+   "r": [
+    26,
+    28.5,
+    33,
+    41
+   ]
+  },
+  {
+   "at": "Church St (oeste)",
+   "r": [
+    7,
+    9.5,
+    -75,
+    -67
+   ]
+  },
+  {
+   "at": "Church St (leste)",
+   "r": [
+    26,
+    28.5,
+    -75,
+    -67
+   ]
+  },
+  {
+   "at": "meio da quadra, livraria <-> diner",
+   "r": [
+    13.6,
+    21.6,
+    -1,
+    1.5
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "P1",
+   "name": "passagem de servico W1/livraria (Main -> beco Lantern)",
+   "r": [
+    -16,
+    10.5,
+    4.6,
+    8.6
+   ],
+   "note": "4 m entre a livraria e o W1; portao de ferro no meio (abre na fase A)"
+  },
+  {
+   "id": "P2",
+   "name": "rasgo na cerca do terreno baldio (Main -> beco)",
+   "r": [
+    -16,
+    10.5,
+    -38,
+    -35
+   ],
+   "note": "atalho destravavel"
+  },
+  {
+   "id": "P3",
+   "name": "calcada do estacionamento ate a porta da igreja",
+   "r": [
+    49.5,
+    58,
+    -34,
+    -31
+   ],
+   "note": "o E3 vira o estacionamento da igreja (igreja de centro de cidade divide estacionamento)"
+  },
+  {
+   "id": "P4",
+   "name": "pier: calcada da Shore Dr ate a casa de barcos",
+   "r": [
+    8,
+    12,
+    -190,
+    -177
+   ],
+   "note": "tabuas (DOCKS VOL.1); continua em volta da casa de barcos"
+  },
+  {
+   "id": "P5",
+   "name": "trilha da Shore Dr ate a casa do pescador",
+   "r": [
+    -52,
+    -48,
+    -190,
+    -177
+   ],
+   "note": "terra batida + tabuas"
+  },
+  {
+   "id": "P6",
+   "name": "caminho do cemiterio (portao na Pine Ave -> igreja)",
+   "r": [
+    62,
+    118,
+    14,
+    17
+   ],
+   "note": "cascalho entre as lapides"
+  },
+  {
+   "id": "P7",
+   "name": "escadaria e calcada da frente da escola",
+   "r": [
+    24.8,
+    44,
+    -122,
+    -116
+   ],
+   "note": "da calcada da Main ate a porta da escola, atravessando o gramado"
+  }
+ ],
+ "edges": "Toda a cidade e cercada: mata ao norte (alem da ferrovia), mata a leste (alem da Pine Ave e do cemiterio), paredao de pedra com mata a oeste (alem da Widow St) e o lago ao sul. O jogador nao sai: cerca de arame e cavaletes nas ruas que seguem para fora, agua funda no lago, encosta ingreme a oeste. A nevoa esconde onde a mata termina."
+}
