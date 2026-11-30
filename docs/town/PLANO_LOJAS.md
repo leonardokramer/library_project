@@ -233,3 +233,8 @@ Em cada passo: foto à noite (21:00, Simulate), validador e crítico. As de long
   - agora são **manchas de asfalto molhado**: decalque AlphaComposite que cobre ~70 % (a textura do asfalto aparece), cor 0,025, rugosidade 0,3 e sem normal própria. São 8 manchas, só nas sarjetas (`WR_Puddle_*`);
   - o asfalto ficou seco de verdade: `Roughness Map?` desligado e `Roughness` 0,92 no `MI_Town_Road` (o mapa do pacote deixava manchas brilhantes);
   - vistas de conferência: `14_poca` e `15_asfalto` no `town_shot_lojas.py`. Falta o usuário aprovar.
+- **Poça com o material Single Layer Water, sem o plugin (teste de 2026-11-30, reprovado e tirado):** `Tools/town_puddle_slw.py` (`REMOVE=True` tira) e a malha `SM_Town_Puddle01`, gerada no Blender (`Tools/blender/puddle_mesh.py`). Foto em `Saved/TownPlans/critico_2026-11-30/_poca_slw_teste.jpg`. Aprendizados:
+  - o SLW **só compila opaco**: com Masked o erro diz, enganando, "requires the SingleLayerWaterMaterial output node". Por isso a borda irregular tem que estar na malha;
+  - o `delete_all_material_expressions` **não apaga** o nó de saída da água; ao reconstruir, apague-o à parte, senão o erro é "only one Single Layer Water node";
+  - o raio que mede o chão batia no capô de um carro estacionado e a poça ia para Z 54 ("voando"): meça só contra o `ST_Road_*`;
+  - **resultado:** à noite a poça fica um buraco preto com um ponto de brilho do poste. O asfalto não aparece por baixo (`ColorScaleBehindWater` 0,7 não mudou nada com o Substrate) e o reflexo dos prédios acesos não vem. Para ficar bom, precisaria de reflexos de maior qualidade (Lumen com hit lighting ou ray tracing), o que custa desempenho. **A rua ficou sem poça.**

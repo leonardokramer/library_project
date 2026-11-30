@@ -66,6 +66,9 @@ def place(lot, bld, yaw, piv, dst, filt=None):
         rot = unreal.Rotator(roll=r, pitch=p, yaw=yw + yaw)
         if it['t'] == 'sm' and any(k in it['mesh'] for k in SKIP):
             continue
+        # nada dos predios do demo dentro da livraria (o toldo rasgado do 05_A atravessava a parede sul)
+        if -950 < loc.x < 1110 and -520 < loc.y < 640 and loc.z < 800:
+            continue
         if it['t'] == 'light':
             cls = {'RectLight': unreal.RectLight, 'PointLight': unreal.PointLight, 'SpotLight': unreal.SpotLight}[it['cls']]
             a = eas.spawn_actor_from_class(cls, loc, rot)

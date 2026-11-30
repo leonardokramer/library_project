@@ -373,3 +373,16 @@ Servidor `unreal-mcp` em `http://127.0.0.1:8000/mcp` (configurado em `.mcp.json`
 - Textura em `TC_GRAYSCALE` com `srgb` falso pede sampler **`SAMPLERTYPE_LINEAR_GRAYSCALE`**; com `SAMPLERTYPE_GRAYSCALE`, o material não compila. Erros de compilação só aparecem no log: procure "Failed to compile Material" em `Saved/Logs/library_project.log`, com o motivo na linha seguinte.
 - O nó `MaterialExpressionIf` criado por Python às vezes fica com `AGreaterThanB` desligado (erro "Missing If AGreaterThanB input"). Para um degrau, use `low + (1 - low) * ceil(x - limiar)`.
 - Para refazer o grafo de um material que já está em uso, use `MaterialEditingLibrary.delete_all_material_expressions(m)` e reconstrua no mesmo asset. Apagar o asset abre diálogo no editor.
+
+## Aprendizados de 2026-11-30 (fim da demo, `BP_DemoEnding`)
+- **Escrever Blueprint sem MCP, por arquivo:** `Tools/dsl_run.py` (rodar pelo vigia) lê um JSON `[nome, entradas, saídas, dsl, modo]` e chama `editor_toolset.toolsets.blueprint.BlueprintTools` direto no Python do editor (`importlib.import_module(...)`). Muito mais barato que mandar o DSL inteiro pelo MCP.
+  - ⚠️ **No Python, `write_graph_dsl` falha calado:** devolve `None` e não grava nada. O erro só sai no log como `LogScript: Warning`. O `dsl_run.py` relê o grafo e marca `EMPTY`. Procure o motivo com `grep "LogScript: Warning" Saved/Logs/library_project.log`.
+- `Utilities|FlowControl|Sequence` no DSL tem **só `then_0` e `then_1`**: para mais, aninhe sequências.
+- `(select cond a b)` = `cond ? a : b`.
+- Cor de TextBlock: `(Class|Text|SetColorandOpacity <SlateColor> <TextBlock>)` (valor primeiro). `Appearance|SetColorandOpacity` pega outro widget e não liga.
+- Função do **próprio** BP chamada em outra instância: `(CallFunction|GetRequested outro)`. `Class|BPCustomer|GetRequested` não existe dentro do `BP_Customer`.
+- Arrays de tipos diferentes (`Actor[]` → `BP_Book[]`) não ligam no `Add`: `(bind b (Utilities|Casting|CastToBP_Book x))` antes.
+- `Transformation|DetachFromActor` sem argumentos usa **KeepRelative**: o ator vai para a posição relativa antiga no mundo (perto de 0,0,0). Use `"KeepWorld" "KeepWorld" "KeepWorld"`.
+- Para chamar nós de outro BP (`Class|BPX|...`), o BP precisa de uma variável daquele tipo (criei `EndingRef` no `BP_LibrarySystem`, `BP_Customer` e `WBP_Row` só por isso).
+- **Testar no PIE pelo Python:** `UnrealEditorSubsystem.get_game_world()` + `GameplayStatics.get_all_actors_of_class`; `actor.call_method('Func', (args,))` chama funções de BP (as saídas voltam em tupla, com os parâmetros por referência no começo); widgets por `unreal.ObjectIterator(classe)` filtrando `get_world()`. Variáveis não editáveis na instância (ex.: `HeldBooks` do jogador) não aceitam `set_editor_property`. `slomo` pelo `execute_console_command(W, 'slomo 0.03')` deixa ver sequências rápidas.
+- `unreal.Rotator(a, b, c)` no Python é (roll, pitch, yaw): use nomes.

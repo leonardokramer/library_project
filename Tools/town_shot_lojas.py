@@ -19,6 +19,8 @@ SHOTS = [
     ('12_lease',         (2330, -267, 160),   (0, 0)),
     ('14_poca',          (1640, -1330, 170),  (-33, -145)),   # poca da sarjeta oeste, de perto
     ('15_asfalto',       (1750, -600, 170),   (-35, 90)),     # asfalto de perto (como a foto do usuario)
+    ('16_slw_perto',     (2075, -280, 170),   (-20, -92)),     # de frente para o poste PR_StreetLight_25: o reflexo aparece   # poca Single Layer Water de teste, de perto
+    ('17_slw_longe',     (1700, -3300, 170),  (-3, 88)),      # a mesma poca de longe (nao pode parecer flutuar)
     ('13_elm',           (1500, 3700, 170),   (0, 0)),       # rua lateral (Elm) a partir da Main
 ]
 import unreal

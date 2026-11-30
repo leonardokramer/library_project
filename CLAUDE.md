@@ -208,6 +208,20 @@ Detalhes e o que não deu no [docs/TOWN_ART_PASS.md](docs/TOWN_ART_PASS.md) ("5�
 
 O `town_sublevels.py` vem antes do `town_treeline.py`; depois rode o validador e o `town_save.py`. Os subníveis de casa mexidos por Python precisam de `save_packages`. **Desempenho: a cidade custa ~15 ms de GPU vista do balcão** (33–46 ms com ela, 20–26 ms sem ela). Um decalque órfão de 3,8 ms foi apagado e as luzes de fora não acendem mais translúcidos (`Tools/town_perf.py`, rodar por último). **Sol em passos (2026-11-29, aprovado):** o `BP_GameClock` gira o sol em passos de 0,25° (`SnapToGrid` no `ApplyLighting`), e o `ShadowDepths` caiu de 3,2–8 para 2,1–2,5 ms. Materiais Nanite e Lumen ainda dependem de decisão do usuário (diagnóstico e propostas no TOWN_MASTERPLAN). Detalhes em [docs/TOWN_MASTERPLAN.md](docs/TOWN_MASTERPLAN.md) ("Rodada B da noite" e "Estado da Fase C").
 
+**Fim da demo: "Make a Wish" e a porta aberta (2026-11-30, montado e testado no PIE por partes; falta o teste do usuário):** plano, sequência, valores e o que foi testado em [docs/DEMO_ENDING_PLAN.md](docs/DEMO_ENDING_PLAN.md).
+- **Diretor `BP_DemoEnding`** (`/Game/Library/Blueprints/Story`, ator `DemoEnding` em `Gameplay/Story`), estágios 0–8. A partir da noite do dia 7 (19:00):
+  - "Make a Wish" aparece em vermelho no sistema e um cliente pede um título vizinho; selecionar o livro faz do susto A (mesa de leitura) o próximo, e o cliente seguinte pede um livro do mezanino.
+  - O Estranho (`BP_MH_Stranger`, sorriso no `ABP_StrangerFace`, nome em glifos quebrados) pega o livro no balcão e sai de costas em 2 min.
+  - "Please Leave the Door Open" vai para o topo da lista, num livro de gênero sorteado. Levar esse livro até o Estranho dispara o fim: empurrão, porta explode, voo pela porta, a porta bate e reabre. O relógio fica travado e a porta aberta.
+  - O dia não vira enquanto o evento corre (relógio segura em 21:45).
+- **Ganchos:** `BuildCatalog`, `SortOrder` e `GenreOf` do `BP_LibrarySystem`; `BuildRequest` do `BP_Customer`; `Setup` do `WBP_Row`.
+- **Livros:** `SM_Book_Wish`/`SM_Book_Door` (`Tools/ending_books.py`). O `ScareA_Livro` agora é o "Make a Wish".
+- **Last Borrower:** o título torto foi corrigido no `M_BookStrange` (UV pela `PreSkinnedPosition`, não pela posição no mundo). Falta conferir na mão.
+- **Teste:** `DemoEnding.bForceNight` está **ligado e salvo no mapa (ESTADO DE TESTE: desligar antes de testadores)**; comandos em `Tools/pie_ending.py`. Segunda rodada de ajustes (Mars fixo, busca por título, susto A esperando, Door vermelho, saída pela porta com barreira, Estranho mais uncanny) no DEMO_ENDING_PLAN.
+- **Pendente:** o corpo do Estranho continua o do Otávio, porque as medidas por `set_body_constraints` não pegaram no `MHC_Stranger`; ajustar no Creator ou investigar.
+- **O `WalkOutTest_TEMP` saiu da cena** (porta fechada de novo, clientes e relógio normais). O `BP_GameClock.DebugStartMinutes` continua 1319 (o dia começa às 21:59): volte a 0 antes de testadores.
+- **Também nesta sessão:** 9 peças do prédio vizinho (`DB_W4_Building_05_A_*`, toldo rasgado, posters) atravessavam a parede sul e apareciam dentro da livraria. Foram apagadas, e o `Tools/demo_place.py` não põe mais nada dentro da caixa da livraria.
+
 **Variante comprida (2026-11-26, guardada, não usada):** braços, dedos e pescoço alongados e ombro torto ficaram em `Variants/ABP_LongMonster_PostProcess` para um monstro futuro; o monstro atual voltou às proporções originais (alongar deslocava os sustos refinados). Detalhes no [docs/MONSTER_METAHUMAN.md](docs/MONSTER_METAHUMAN.md) ("Variante comprida").
 
 **Corpo de boneco e costuras (2026-11-26, conferido por foto; falta o teste do usuário):** a cueca pintada do MetaHuman foi apagada no material (`CleanMaskTex`, corpo liso tipo Ken) e o corpo ganhou costuras de encadernação em ponto cruz na coluna, no esterno e nos pulsos, calculadas pela posição pré-skinning (não pelo UV). Detalhes em [docs/MONSTER_METAHUMAN.md](docs/MONSTER_METAHUMAN.md) ("Corpo de boneco e costuras de encadernação").
