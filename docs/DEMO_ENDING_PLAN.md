@@ -47,6 +47,8 @@ Status (2026-11-30): **montado e testado no PIE por partes; falta o teste do usu
 2. **Empurrão na escada:** o `P6` dispara com o jogador a < 230 cm **2D** do Estranho, mesmo na escada acima dele; ele "corre" até o jogador (lerp `PushA`→`PushB`) e a queda na escada atravessou a parede. Exigir jogador no térreo (`|dz|` < 60), < ~150 cm e de frente; limitar o avanço do empurrão.
 3. **Pernas cruzando na caminhada de costas:** a animação é `MH_MF_*` num corpo masculino largo. Abrir as coxas pelos aditivos do `MH_ABP_Customer` (`R_thL`/`R_thR`, com `FloatAlpha` 1, como já é feito na cabeça no `LookStep`).
 
+4. **Capacho da entrada** (`Props/Entrance`, feito por `Tools/interior_props.py`): textura de nuvem marrom borrada, fica feio. Trocar por um material de capacho de fibra/borracha com borda (pacote ou textura própria), com foto antes/depois.
+
 ## Valores (instância/CDO do `BP_DemoEnding`)
 `StartDay` 7, `NightMin` 1140 (19:00), `HoldAt` 1305 (21:45), `WalkDur` 120 s (caminhada de costas do balcão até
 X 1010), distância do confronto 230 cm, tempos do confronto em `SeqA`/`SeqB` (empurrão 0,35 s, estrondo 1,0 s, voo
