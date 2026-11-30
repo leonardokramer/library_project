@@ -114,7 +114,7 @@ def run():
     # chao geral (estacionamento, terrenos), um pouco abaixo da rua
     put(PLANE, (6000, 0, STREET_Z - 1), 0, (90.0, 160.0, 1), 'Ground', m_ground)
     # sem gramado (Main Street densa): chao de terra/concreto a oeste, atras da livraria e dos predios
-    put(PLANE, (-3250, 800, STREET_Z - 1), 0, (95.0, 200.0, 1), 'GroundWest', m_ground)
+    put(PLANE, (-3250, 2400, STREET_Z - 1), 0, (95.0, 232.0, 1), 'GroundWest', m_ground)
 
     les.set_current_level_by_name('L_Library')
     log('spawned', n[0])

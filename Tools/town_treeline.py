@@ -14,8 +14,14 @@ BANDS = [   # 2026-11-29: refeito para a quadra nova (igreja em X 5230..11113, Y
     (5500, 8900, -6200, -5100, 6),     # leste, ao sul da igreja
     (-1800, 1100, 4500, 7200, 9),      # canto noroeste da Elm com a Main (entre a Main e a casa A)
     (2350, 3050, 4500, 7000, 4),       # canto nordeste (entre a Main e a casa C)
+    (-7900, -7450, -6550, 3150, 22),   # oeste da Widow St (2026-11-29): fecha o lado sem casas (R2.x nao feitas) e esconde a borda do chao em X -8000
 ]
 ROADS = [(1250, 2300)]   # a Main St continua na nevoa: nada de arvore no leito da rua
+# predios que ocupam parte das faixas (x0, x1, y0, y1, com folga de ~1,5 m): hotel N1
+EXCLUDE = [(-1550, 1200, 4550, 7150),
+           (-7400, -2300, -6800, 3350),    # Fase C: Widow St (leito, calcadas) e lotes leste R1.1..R1.4 (casas E..H)
+           (-8000, -3000, -7600, -6650),   # extensao da Church St ate a Widow
+           (-8000, -2300, 3250, 4150)]     # extensao da Elm St ate a Widow
 
 def log(*a):
     with open(LOG, 'a') as f:
@@ -41,6 +47,8 @@ def run():
             x = random.uniform(x0, x1); y = random.uniform(y0, y1)
             if any(r0 < x < r1 for r0, r1 in ROADS):
                 continue
+            if any(e0 < x < e1 and f0 < y < f1 for e0, e1, f0, f1 in EXCLUDE):
+                continue
             a = eas.spawn_actor_from_object(sm, unreal.Vector(x, y, -11 - b.min.z * s), unreal.Rotator(roll=0, pitch=0, yaw=random.uniform(0, 360)))
             a.set_actor_scale3d(unreal.Vector(s, s, s))
             a.set_actor_label('TL_Spruce'); a.set_folder_path('Town/Treeline')
@@ -48,6 +56,17 @@ def run():
             c.set_cast_shadow(False)
             c.set_editor_property('evaluate_world_position_offset', False)
             n += 1
+    # tira as arvores cuja copa encosta em predio pronto (DB_) ou em objeto de quintal/carro (2026-11-29)
+    def box(a):
+        o, e = a.get_actor_bounds(True); return (o.x - e.x, o.x + e.x, o.y - e.y, o.y + e.y)
+    keys = ('Dog_House', 'Wooden_Palette', 'Old_Bike', 'SM_Car_')
+    obst = [box(a) for a in eas.get_all_level_actors() if isinstance(a, unreal.StaticMeshActor) and a.static_mesh_component.static_mesh
+            and (a.get_actor_label().startswith('DB_') or any(k in a.static_mesh_component.static_mesh.get_name() for k in keys))]
+    for a in eas.get_all_level_actors():
+        if a.get_actor_label().startswith('TL_'):
+            b = box(a)
+            if any(min(b[1], c[1]) - max(b[0], c[0]) > 5 and min(b[3], c[3]) - max(b[2], c[2]) > 5 for c in obst):
+                eas.destroy_actor(a); n -= 1
     les.set_current_level_by_name('L_Library')
     unreal.EditorLoadingAndSavingUtils.save_packages([p for p in list(unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()) + list(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()) if p.get_name().startswith('/Game/Library')], True)
     log('trees', n, 'meshes', len(meshes))

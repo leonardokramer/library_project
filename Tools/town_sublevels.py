@@ -13,6 +13,10 @@ PLACE = {   # nome: (x, y, yaw) ; None = fora do mundo
     'L_Town_House_B': (-4700, 5750, 0),
     'L_Town_House_C': (3900, 5750, 0),     # 2026-11-29: Elm St a leste da Main (fecha a ponta norte)
     'L_Town_House_D': (5900, 5750, 0),
+    'L_Town_House_E': (-4500, -5400, -90),  # 2026-11-29 Fase C: Widow St leste R1.1..R1.4, frente para -X (yaw -90: a frente local -Y vira -X)
+    'L_Town_House_F': (-4500, -3000, -90),
+    'L_Town_House_G': (-4500, -600, -90),
+    'L_Town_House_H': (-4500, 1800, -90),
     'L_Town_Trailer': (-600, -9400, 0),     # 2026-11-29: ponta sul, alem da Church St (na nevoa)
 }
 

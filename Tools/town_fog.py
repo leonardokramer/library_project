@@ -32,7 +32,11 @@ BLOCKS = {
 BOX_LOC, BOX_SCALE = (1450, 0, 1350), (132.0, 184.0, 29.0)
 # Cupula (2026-11-27 noite, 4o teste do usuario): a caixa mostrava quinas e virava "um troco em volta" de longe.
 # Esfera de dois lados (sem arestas) em volta da cidade inteira; o material e o mesmo (cor + emissivo dia/noite).
-DOME_LOC, DOME_SCALE = (450, -1700, 0), (-150.0, 150.0, 150.0)   # 2026-11-28: centro (1500, -1700), raio 75 m (cobre da Church St a Elm; 2,3 + 75 < 100 m do Sky_Box)
+# 2026-11-30: o componente FogFar foi APAGADO do BP_OutsideFog (a pedido do usuario: cortava coisas e a pintura de ceu
+# do Stationer nao combinava). O SM_Sky_Box agora e escondido no jogo pelo BP_SkyBoxScaler; a nevoa da cena basta.
+# Os valores abaixo ficam so como historico (o ramo FogFar nao acha mais o componente).
+DOME_LOC, DOME_SCALE = (-1050, 0, 0), (-300.0, 300.0, 300.0)   # 2026-11-29 (fase 0): centro na origem, raio 97 m (dentro do SM_Sky_Box de 100 m), cobre as casas da Elm (antes cortadas)
+_OLD_DOME_2 = (450, -1700, 0), (-150.0, 150.0, 150.0)   # 2026-11-28: centro (1500, -1700), raio 75 m (cobre da Church St a Elm; 2,3 + 75 < 100 m do Sky_Box)
 _OLD_DOME = (450, 1000, 0), (-160.0, 160.0, 160.0)   # centro do mundo (1500, 1000, 0), raio 80 m: tem que ficar DENTRO do SM_Sky_Box do Stationer (raio 100 m na origem), senao as nuvens e passaros pintados nele aparecem; X negativo = esfera do avesso
 
 def apply_box(c, name):

@@ -317,7 +317,7 @@
    "kind": "parking",
    "asset": "asfalto + faixas (Decals VOL.2) + 3 carros (Vehicles VOL.4/7, reinstalar)",
    "interior": "-",
-   "status": "ajustar",
+   "status": "pronto",
    "phase": "0",
    "role": "abertura que mostra a torre da igreja (bussola)"
   },
@@ -349,7 +349,7 @@
    "kind": "commercial",
    "asset": "MBS Building_01_A ou 01_B (5 andares) com tijolo trocado",
    "interior": "Anemoia Manor (saguao e quartos)",
-   "status": "planejado",
+   "status": "pronto",
    "phase": "B",
    "role": "interior grande de puzzle; elevador quebrado"
   },
@@ -539,9 +539,9 @@
     -44
    ],
    "kind": "residential",
-   "asset": "Meridian VOL21 (copia; cor de tabua trocada) - casa 10x15,5 m recuada 6 m da rua; garagem de madeira no beco (Suburbs VOL.22)",
+   "asset": "L_Town_House_E (copia da 55 Elm, tabua 04b)",
    "interior": "-",
-   "status": "planejado",
+   "status": "pronto",
    "phase": "C",
    "role": "-"
   },
@@ -555,9 +555,9 @@
     -20
    ],
    "kind": "residential",
-   "asset": "Meridian VOL21 (copia; cor de tabua trocada) - casa 10x15,5 m recuada 6 m da rua; garagem de madeira no beco (Suburbs VOL.22)",
+   "asset": "L_Town_House_F (tabua cinza-clara 05b, sem carro)",
    "interior": "sim",
-   "status": "planejado",
+   "status": "pronto",
    "phase": "C",
    "role": "-"
   },
@@ -571,9 +571,9 @@
     4
    ],
    "kind": "residential",
-   "asset": "Meridian VOL21 (copia; cor de tabua trocada) - casa 10x15,5 m recuada 6 m da rua; garagem de madeira no beco (Suburbs VOL.22)",
+   "asset": "L_Town_House_G (tabua 04b)",
    "interior": "-",
-   "status": "planejado",
+   "status": "pronto",
    "phase": "C",
    "role": "saida 2: quintal com portao para o beco"
   },
@@ -587,9 +587,9 @@
     28
    ],
    "kind": "residential",
-   "asset": "Meridian VOL21 (copia; cor de tabua trocada) - casa 10x15,5 m recuada 6 m da rua; garagem de madeira no beco (Suburbs VOL.22)",
+   "asset": "L_Town_House_H (tabua cinza-escura 03a, sem carro)",
    "interior": "-",
-   "status": "planejado",
+   "status": "pronto",
    "phase": "C",
    "role": "-"
   },

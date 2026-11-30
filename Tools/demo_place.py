@@ -14,6 +14,12 @@ PLACES = {
     'W1': [('Building_02_B', 90, (-1033, 4000), (1050, 3300))],       # esquina da Elm, 4-5 andares; beco de servico de ~4 m ate a livraria
     'W4': [('Building_05_A', 0, (4485, 6160), (1050, -526))],          # 3 andares, ENCOSTADO na pilastra sul da livraria (Y -474; validador: 0 cm)
     'W6': [('Building_01_A', 0, (-1100, -1500), (1050, -4385))],       # esquina da Church St, 5 andares; terreno baldio entre W4 e W6
+    # hotel na esquina noroeste da Elm com a Main (fase B, 2026-11-29): fachada em X 1050, Y 4685..7000
+    'N1': [('Building_01_A', 0, (-1100, -1500), (1050, 7000))],
+    # fase B, N2/N3 (2026-11-29): testados Building_03_A/03_B e DESCARTADOS (predios de apartamento de 4-5 andares, sem vitrine,
+    # e a Main St termina em Y ~7200: ficavam alem do fim da rua). Antes de N2/N3 e preciso estender a rua para o norte.
+    'N2': [],
+    'N3': [],
     # leste (frente -X em X 2480), de norte para sul (o King Wash recuado com estacionamento fica ao norte, subnivel)
     'E2': [('Building_05_B', 0, (7480, 2220), (2480, 105))],           # 3 andares, em frente a porta da livraria (fachada yaw 180 do demo)
     'E3': [],                                                           # estacionamento aberto (deixa ver a torre da igreja)

@@ -134,3 +134,4 @@ Prédios prontos disponíveis (`Saved/DemoBuildings`, medidas na linha das vitri
 | Foliage VOL.19: Scraggly Bushes | usar | Frestas, terrenos e quintais | Mato ralo e arbustos secos. |
 | Foliage VOL.28: Ash Trees | usar em parte | Quintais (poucas) | Árvores verdes, de julho. Misturar com as bétulas secas que já estão no projeto. |
 | Train pack | usar em parte | Ferrovia | Vagões-tanque e trilhos. A locomotiva é moderna; usar só vagões parados. |
+- **Folhas de acabamento (trim sheets) não se trocam entre si (2026-11-30):** no Modular Building Set, `tile_trim_*`, `concrete_trim` e `metal_trim_*` são texturas com várias faixas, e cada malha usa a faixa certa pelo UV. Trocar `tile_trim` por `concrete_trim` misturou grega, moldura e listras na base das vitrines. Para variar, use as **variantes de cor da mesma folha** (`tile_trim_color_black/green/...`).

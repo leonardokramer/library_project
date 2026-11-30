@@ -23,9 +23,9 @@ def run():
     b = sm.get_bounding_box()
     log('pole bounds', b.min, b.max)
     # postes extras para os fios sumirem na nevoa
-    extra = [(1325, -4300, 0), (1325, 5900, 0), (2200, -4300, 180), (2200, 5900, 180)]   # dentro da Main Street (cinema em Y -5300, hotel em 7100)
+    extra = [(1310, -4300, 0), (1310, 5900, 0), (2215, -4300, 180), (2215, 5900, 180)]   # 2026-11-30: recuados 15 cm do meio-fio (town_poles_fix.py)   # dentro da Main Street (cinema em Y -5300, hotel em 7100)
     for x, y, yaw in extra:
-        a = eas.spawn_actor_from_object(sm, unreal.Vector(x, y, 10 - b.min.z), unreal.Rotator(roll=0, pitch=0, yaw=yaw))
+        a = eas.spawn_actor_from_object(sm, unreal.Vector(x, y, 6.0), unreal.Rotator(roll=0, pitch=0, yaw=yaw))   # pe conico afundado na calcada, como os PR_Pole (town_poles_fix.py)
         a.set_actor_label('WR_PoleFar'); a.set_folder_path('Town/Props')
         poles.append(a)
     top = 10 + (b.max.z - b.min.z)
@@ -40,8 +40,8 @@ def run():
         for i in range(len(pts) - 1):
             a0, a1 = pts[i], pts[i + 1]
             for k, (dz, dx) in enumerate(((-45, -35), (-45, 35), (-85, 0))):
-                start = unreal.Vector(a0.x + dx, a0.y, top + dz)
-                end = unreal.Vector(a1.x + dx, a1.y, top + dz)
+                start = unreal.Vector(a0.x + dx, a0.y, a0.z + b.max.z + dz)   # topo de cada poste (2026-11-30: os postes desceram)
+                end = unreal.Vector(a1.x + dx, a1.y, a1.z + b.max.z + dz)
                 c = eas.spawn_actor_from_class(unreal.CableActor, start)
                 comp = c.get_component_by_class(unreal.CableComponent)
                 span = (end - start).length()

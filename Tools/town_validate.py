@@ -19,8 +19,8 @@ SOFT = re.compile(r'(?i)decal|poster|sticker|wire|awning|ladder|fire_escape|cabl
                   r'grass|weed|foliage|plant|tree|bush|ivy|shrub|dandelio|flowe|oak|trash|debris|leaf|leaves|puddle|curb|sidewalk|road|'
                   r'asphalt|ground|landscape|fence|pole|vent|exhaust|pipe|gutter|ac_unit|aircon|electrical|meter|'
                   r'blind|curtain|glass|window_panel|panel_b|panel_d|shutter|cloth|flag')
-GROUND_PREFIX = ('TL_', 'ST_', 'SX_', 'PR_', 'TR_', 'WR_', 'NB_', 'SP_', 'LD_', 'MS_', 'DR_', 'NEW_')
-BUILD_SUB = ('L_Town_StripMall', 'L_Town_House_A', 'L_Town_House_B', 'L_Town_House_C', 'L_Town_House_D', 'L_Town_Church', 'L_Town_School', 'L_Town_Trailer')
+GROUND_PREFIX = ('TL_', 'ST_', 'SX_', 'PR_', 'TR_', 'WR_', 'NB_', 'SP_', 'LD_', 'MS_', 'DR_', 'NEW_', 'NP_', 'AL_')
+BUILD_SUB = ('L_Town_StripMall', 'L_Town_House_A', 'L_Town_House_B', 'L_Town_House_C', 'L_Town_House_D', 'L_Town_House_E', 'L_Town_House_F', 'L_Town_House_G', 'L_Town_House_H', 'L_Town_Church', 'L_Town_School', 'L_Town_Trailer')
 
 
 def level_name(a):
