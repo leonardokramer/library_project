@@ -42,6 +42,11 @@ Status (2026-11-30): **montado e testado no PIE por partes; falta o teste do usu
 - **Livro "Door":** agora numa fileira do meio (100–165 cm do piso, térreo ou mezanino), **deitado**, capa para cima, com os ~26 cm da fileira liberados (os livros vizinhos somem para Z −6000), sem nada em cima.
 - **Erro ao parar o PIE** (`FixOneBook` com malha destruída): `BP_CustomerMH.FixBooks` agora só roda com a malha válida.
 
+## PRÓXIMA SESSÃO: ajustes pedidos pelo usuário (2026-11-30, não feitos, limite de uso)
+1. **Luzes não piscaram no susto da mesa:** o Diretor arma o A pelo `ScareManager.ArmIt` (fora do sorteio), e a zona escura do mezanino não ligou: o monstro ficou parado com a luz acesa. Descobrir quem liga a `DarkZone` nos outros sustos (o `Pick`/`ArmIt` do Manager, o `bUseZone` do B, o `OnSpawned`) e ligar o mesmo no A. Fluxo em que apareceu: o jogador atendeu o Mars antes de ver o livro; o pedido do mezanino seguinte já força a subida.
+2. **Empurrão na escada:** o `P6` dispara com o jogador a < 230 cm **2D** do Estranho, mesmo na escada acima dele; ele "corre" até o jogador (lerp `PushA`→`PushB`) e a queda na escada atravessou a parede. Exigir jogador no térreo (`|dz|` < 60), < ~150 cm e de frente; limitar o avanço do empurrão.
+3. **Pernas cruzando na caminhada de costas:** a animação é `MH_MF_*` num corpo masculino largo. Abrir as coxas pelos aditivos do `MH_ABP_Customer` (`R_thL`/`R_thR`, com `FloatAlpha` 1, como já é feito na cabeça no `LookStep`).
+
 ## Valores (instância/CDO do `BP_DemoEnding`)
 `StartDay` 7, `NightMin` 1140 (19:00), `HoldAt` 1305 (21:45), `WalkDur` 120 s (caminhada de costas do balcão até
 X 1010), distância do confronto 230 cm, tempos do confronto em `SeqA`/`SeqB` (empurrão 0,35 s, estrondo 1,0 s, voo
