@@ -125,3 +125,41 @@ Em cada passo: foto à noite (21:00, Simulate), validador e crítico. As de long
   - um brilho no chão das lojas;
   - a placa "FOR LEASE" e um balcão visível na loja vazia.
 - **Ordem dos scripts:** ... → `town_critic_fixes.py` → `town_poles_fix.py` → `town_shops.py` → `town_neon_dim.py` → `town_perf.py` → `town_validate.py` → `town_save.py`.
+
+## Rodadas 6 e 7 (2026-11-30, atrás do 10; falta o teste do usuário)
+- **Pedidos do usuário:**
+  - o neon "BAR | RESTAURANT" estava de costas (letras espelhadas) e cruzava o toldo. Agora fica **dentro da vitrine** do diner, um vidro para cada palavra e nunca atrás de montante: montantes medidos por raio em Y −1125, −1239/−1285, −1402 e −1524; BAR no vão de Y −1342, RESTAURANT no de −1463. As peças certas são `SM_Neon_Sign_Set_17c`/`17d`; a `17a`/`17b` é um "OPEN" redondo e uma placa de marca de cerveja, fora;
+  - a placa "FOR LEASE" vai no centro do vão entre Y −199 e −336;
+  - a bicicleta fica caída de lado (`pitch` 84, o eixo comprido da malha é o Y) na poça de luz do poste de Y −1650;
+  - os braços dos postes ficam a **8 cm** do centro (o poste tem 8,5 cm de raio nessa altura; com 14 cm a chapa ficava solta).
+- **Para o crítico:**
+  - um fio de luz do poste entra por cada loja (`SH_DinerShaft`/`SH_VaziaShaft`, SpotLight de 1500 sem sombra; com sombra o vidro bloqueava);
+  - a luz que entrava no diner caiu para 30 e os pendentes não parecem mais lâmpadas soltas;
+  - uma única janela de cima acesa (`MI_MS_WinLit_Odd`) no E2, em frente à livraria.
+- **Erro corrigido:** os postes "a 55%" multiplicavam a cada execução do `town_critic_fixes.py` e a rua escurecia a cada rodada. Agora `PR_StreetLight` = 900 × 0,55, valor absoluto.
+- **Notas da rodada 7:**
+
+  | Vista | Nota |
+  |---|---|
+  | Rua norte | 9 |
+  | Vistas da porta | 8,5 |
+  | Rua sul | 8,5 |
+  | Bicicleta | 8,5 |
+  | Loja vazia | 7,5 |
+  | Neon de perto | 7,5 |
+  | Placa | 7,5 |
+  | King Wash | 7,5 |
+  | Diner pela calçada | 7 |
+  | Fachada de baixo | 7 |
+  | Diner pelo vidro | 6,5 |
+
+  Ainda não aprovou.
+- **Lista do 10** (crítico, do mais importante para o menos):
+  1. **Diner pela calçada e pelo vidro:** ainda é um vazio preto. Falta o balcão ou as banquetas pegando o fio de luz e um brilho frio no chão. As persianas do próprio demo seguram a luz: tirar algumas ou subir as lâminas.
+  2. **Placa "FOR LEASE":** está limpa e clara demais. Escurecer uns 30%, amarelar e dobrar um canto, e dar uma aresta visível ao balcão.
+  3. **Vitrine do diner:** as "manchas brancas" são peças do demo (roupas ou cortinas) e precisam sair ou escurecer. O toldo rasgado do E2 deve ficar com um rasgo só.
+  4. **Janela estranha:** maior, para ser notada da porta.
+  5. **Fachadas de baixo e do King Wash:** uma quebra (mancha, placa torta, porta de enrolar meio aberta).
+  6. **Fundo da rua:** um detalhe errado longe (porta entreaberta, poste piscando).
+- **Fotos:** `Saved/TownPlans/critico_2026-11-30/_folha_rodada7.jpg`. O crítico recebe sempre o enquadramento de terror estilo Silent Hill, cidade abandonada mas crível, e não "rua bonita".
+- **Ordem dos scripts:** ... → `town_critic_fixes.py` (já roda o `town_night_fixes.py`) → `town_poles_fix.py` → `town_shops.py` → `town_neon_dim.py` → `town_perf.py` → `town_validate.py` → `town_save.py`. A placa vem do `Tools/make_lease_sign.py`: gerar o PNG com o Python do sistema e importar no editor.

@@ -216,7 +216,7 @@ else:
         # luz da rua entrando pelo vidro (sem fonte dentro): retangular fraca, cor de sodio, so os primeiros metros
         rl = eas.spawn_actor_from_class(unreal.RectLight, unreal.Vector(2600, -1395, 300), unreal.Rotator(roll=0, pitch=-55, yaw=0))   # de cima, como a luz do poste
         rc = rl.get_component_by_class(unreal.RectLightComponent)
-        rc.set_editor_property('intensity', 60.0); rc.set_editor_property('attenuation_radius', 520.0)
+        rc.set_editor_property('intensity', 30.0); rc.set_editor_property('attenuation_radius', 520.0)
         rc.set_editor_property('source_width', 560.0); rc.set_editor_property('source_height', 180.0)
         rc.set_editor_property('light_color', unreal.Color(r=214, g=214, b=206, a=255)); rc.set_editor_property('cast_shadows', False)
         rc.set_editor_property('affect_translucent_lighting', False); rc.set_editor_property('barn_door_angle', 60.0)
@@ -254,15 +254,14 @@ else:
                     c.set_material(i, neon_mi(m, 0.0 if k == 0 else 0.35, 'Off' if k == 0 else 'Dim'))
             a.set_actor_label(lab('DinerNeon')); a.set_folder_path('Town/Shops')
             pieces.append(a)
-        tot = sum(2 * x.get_actor_bounds(False)[1].y for x in pieces) + 15 * max(0, len(pieces) - 1)
-        sc = min(1.0, 500.0 / tot) if tot > 0 else 1.0
-        yN = -1395.0 + tot * sc / 2
-        for x in pieces:
+        PANES = [(-1342.0, 100.0), (-1463.0, 100.0)]       # (centro Y, largura util) de cada vidro
+        for x, (yc, wd) in zip(pieces, PANES):
+            e0 = x.get_actor_bounds(False)[1]
+            sc = min(1.0, wd / (2 * e0.y))
             x.set_actor_scale3d(unreal.Vector(sc, sc, sc))
             o, e = x.get_actor_bounds(False); q = x.get_actor_location()
-            x.set_actor_location(unreal.Vector(q.x + (2515 - o.x), q.y + (yN - e.y - o.y), q.z + (250 - o.z)), False, False)
-            yN -= 2 * e.y + 15 * sc
-        nl = eas.spawn_actor_from_class(unreal.PointLight, unreal.Vector(2465, -1395, 250))   # o vermelho do neon vazando na calcada
+            x.set_actor_location(unreal.Vector(q.x + (2515 - o.x), q.y + (yc - o.y), q.z + (255 - o.z)), False, False)
+        nl = eas.spawn_actor_from_class(unreal.PointLight, unreal.Vector(2465, -1463, 250))   # o vermelho do neon vazando na calcada
         nc = nl.get_component_by_class(unreal.PointLightComponent)
         nc.set_editor_property('intensity', 6.0); nc.set_editor_property('attenuation_radius', 380.0)
         nc.set_editor_property('light_color', unreal.Color(r=255, g=70, b=60, a=255)); nc.set_editor_property('cast_shadows', False)
@@ -305,13 +304,13 @@ else:
         lm = unreal.load_asset('/Game/Library/Materials/Town/MI_Town_LeaseSign')
         if lm:
             rot = unreal.MathLibrary.make_rotation_from_axes(unreal.Vector(-s.r[0], -s.r[1], 0), unreal.Vector(0, 0, -1), unreal.Vector(s.f[0], s.f[1], 0))   # face para a rua, texto sem espelhar
-            pl = eas.spawn_actor_from_object(unreal.load_asset('/Engine/BasicShapes/Plane'), s.W(14, (v0 + v1) / 2 + 120, 150), rot)
+            pl = eas.spawn_actor_from_object(unreal.load_asset('/Engine/BasicShapes/Plane'), s.W(14, 72.0, 150), rot)   # v 72 = Y -267, centro do vao entre montantes
             pl.set_actor_scale3d(unreal.Vector(0.56, 0.4, 1)); pl.static_mesh_component.set_material(0, lm)
             pl.set_actor_label(lab('VaziaLease')); pl.set_folder_path('Town/Shops')
         # sem luz dentro; so a luz da rua entrando pelo vidro (fria, fraca, primeiros metros), como no diner
         rl = eas.spawn_actor_from_class(unreal.RectLight, s.W(115, (v0 + v1) / 2, 300), unreal.Rotator(roll=0, pitch=-55, yaw=s.yaw + 180))
         rc = rl.get_component_by_class(unreal.RectLightComponent)
-        rc.set_editor_property('intensity', 60.0); rc.set_editor_property('attenuation_radius', 480.0)
+        rc.set_editor_property('intensity', 30.0); rc.set_editor_property('attenuation_radius', 480.0)
         rc.set_editor_property('source_width', 560.0); rc.set_editor_property('source_height', 180.0)
         rc.set_editor_property('light_color', unreal.Color(r=214, g=214, b=206, a=255)); rc.set_editor_property('cast_shadows', False)
         rc.set_editor_property('affect_translucent_lighting', False); rc.set_editor_property('barn_door_angle', 60.0)
@@ -369,7 +368,7 @@ else:
         if ns:
             street(ns[0], 'NewsStand', 2235, 120, 90)       # junto da porta do diner (calcada leste)
             street(ns[-1], 'NewsStand', 1300, -1250, -90)   # em frente a farmacia (calcada oeste)
-        for nm, x, y, yaw in (('SM_Newspapers_NN_01a', 2445, -700, 20), ('SM_Old_Bike_NN_01a', 2440, -2050, 90),
+        for nm, x, y, yaw in (('SM_Newspapers_NN_01a', 2445, -700, 20), ('SM_Old_Bike_NN_01a', 2330, -1740, 70),
                               ('SM_Recycle_Bin_NN_01a', 2450, 60, 90)):
             f = find(nm)
             if f:
@@ -391,10 +390,10 @@ else:
                 d.decal.set_decal_material(unreal.load_asset(f[0])); d.decal.set_editor_property('decal_size', unreal.Vector(40, sz, sz))
                 d.set_actor_label('SH_Stain_%d' % (k + 1)); d.set_folder_path('Town/Shops')
         for a in eas.get_all_level_actors():
-            if a.get_actor_label().startswith('SH_Old_'):          # inclina contra a parede (fachada em X 2481)
-                r = a.get_actor_rotation(); a.set_actor_rotation(unreal.Rotator(roll=-11, pitch=0, yaw=r.yaw), False)
+            if a.get_actor_label().startswith('SH_Old_'):          # caida de lado no chao
+                r = a.get_actor_rotation(); a.set_actor_rotation(unreal.Rotator(roll=0, pitch=84, yaw=r.yaw), False)   # eixo comprido da malha e o Y: deita com pitch
                 o, e = a.get_actor_bounds(False); q = a.get_actor_location()
-                a.set_actor_location(unreal.Vector(q.x + (2478 - (o.x + e.x)), q.y, q.z + (10 - (o.z - e.z))), False, False)
+                a.set_actor_location(unreal.Vector(q.x, q.y, q.z + (10 - (o.z - e.z))), False, False)
         ph = find('SM_Phone_Wall_NN_01b')
         if ph:   # orelhao na pilastra do E2 entre o diner e a loja vazia, de frente para a calcada
             a = eas.spawn_actor_from_object(unreal.load_asset(ph[0]), unreal.Vector(2470, -470, 130), unreal.Rotator(0, 0, 180))
@@ -410,4 +409,36 @@ else:
                 for i in range(c.get_num_materials()):
                     if c.get_material(i) and c.get_material(i).get_name() == 'MI_MS_WinBlindDark':
                         c.set_material(i, dark)
+    # ============================================================== rodada do 10 (critica): fio de luz do poste no chao das
+    # lojas (com sombra dos montantes) e uma unica janela de cima acesa no predio escuro da frente ("algo errado")
+    if ONLY in (None, 'Rua', 'Dez'):
+        for nm, y in (('DinerShaft', -1430.0), ('VaziaShaft', -250.0)):
+            sl = eas.spawn_actor_from_class(unreal.SpotLight, unreal.Vector(2250, y, 420), unreal.Rotator(roll=0, pitch=-39, yaw=0))
+            c = sl.get_component_by_class(unreal.SpotLightComponent)
+            c.set_editor_property('intensity', 1500.0); c.set_editor_property('attenuation_radius', 900.0)
+            c.set_editor_property('inner_cone_angle', 10.0); c.set_editor_property('outer_cone_angle', 22.0)
+            c.set_editor_property('light_color', unreal.Color(r=226, g=214, b=196, a=255)); c.set_editor_property('cast_shadows', False)   # o vidro da vitrine bloqueava
+            c.set_editor_property('affect_translucent_lighting', False)
+            cnt[nm] = 1; sl.set_actor_label('SH_%s_1' % nm); sl.set_folder_path('Town/Shops')
+        OP = '/Game/Library/Materials/Town/MI_MS_WinLit_Odd'
+        if not EAL.does_asset_exist(OP):
+            EAL.duplicate_asset('/Game/Library/Materials/Town/MI_MS_WinLit_Dim', OP)
+        om = unreal.load_asset(OP)
+        MEL.set_material_instance_vector_parameter_value(om, 'Color', unreal.LinearColor(1.0, 0.62, 0.30, 1))
+        MEL.set_material_instance_scalar_parameter_value(om, 'Intensity', 0.45)
+        MEL.update_material_instance(om); EAL.save_asset(OP, False)
+        best = None
+        for a in eas.get_all_level_actors():
+            if a.get_actor_label().startswith('DB_E2') and isinstance(a, unreal.StaticMeshActor):
+                o, e = a.get_actor_bounds(False)
+                c = a.static_mesh_component
+                idx = [i for i in range(c.get_num_materials()) if c.get_material(i) and c.get_material(i).get_name() in ('M_Town_WindowDark', 'MI_MS_WinLit_Odd')]
+                if idx and o.z > 400 and o.x < 2600:
+                    dd = abs(o.y + 195) + abs(o.z - 600)
+                    if best is None or dd < best[0]:
+                        best = (dd, a, idx)
+        if best:
+            for i in best[2]:
+                best[1].static_mesh_component.set_material(i, om)
+            cnt['OddWindow'] = 1
     print('lojas', cnt)
