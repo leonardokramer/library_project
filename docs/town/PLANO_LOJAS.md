@@ -205,3 +205,31 @@ Em cada passo: foto à noite (21:00, Simulate), validador e crítico. As de long
 - **Notas da rodada 15:** 9 em 01, 02, 03, 04, 06, 08, 10, 11 e 13; 8,5 em 05, 07, 09 e 12. Fotos em `Saved/TownPlans/critico_2026-11-30/_folha_rodada15.jpg`; as vistas estão gravadas em `Tools/town_shot_lojas.py`.
 - **Por que parei sem o 10:** de 11 a 15 as notas ficaram paradas entre 8,5 e 9, e cada rodada trazia pedidos novos. Os que sobraram pedem **mais luz dentro das lojas** (o que contraria a regra "sem luz dentro"), mexer no **material global do asfalto molhado** (o reflexo granulado da poça na 07) e **ferrugem** no hidrante e na lixeira do fundo da vista norte. Ficam para decisão do usuário.
 - **Ordem dos scripts:** ... → `town_shops.py` → `town_shops_dez.py` → `town_neon_dim.py` → `town_perf.py` → `town_validate.py` → `town_save.py` + salvar o `L_Town_StripMall` à parte.
+
+## Rodada 16 (2026-11-30, com o usuário; **APROVADA**, 8,5 a 9 por vista; falta o teste do usuário)
+- **Pedidos do usuário depois da foto dele:**
+  - os **feixes tortos** dos postes para dentro das lojas "quebraram o padrão da rua" e **saíram** (as chamadas `street_spot` ficaram comentadas no `town_shops_dez.py`); os postes voltam a iluminar só para baixo;
+  - as **lojas ganham luz por dentro**, mas só de luminárias que estão lá, fracas e falhando, pensando nas lojas em que o jogador vai entrar na versão cidade (seção 14 do `town_shops_dez.py`, pasta `Town/Shops/Lights`):
+    - diner: o pendente da mesa de Y −1446 pisca (`M_Town_LF_Flicker2`, 14 cd) e o de Y −1047 fica fraco e firme (6 cd);
+    - loja vazia: calha fluorescente `DZ_VaziaTube` no meio do teto, tremendo (`M_Town_LF_Buzz`, 16 cd, `source_length` 90);
+    - King Wash: o tubo do meio da lavanderia falha (14 cd);
+    - todas sem sombra e com `volumetric_scattering_intensity` 0 (nada de feixe na névoa);
+  - **asfalto de plástico:** o pai `MI_Asphalt_09a` tem `Metalness Map?` desligado e **`Metalness Value` 1,0**, então a rua inteira era renderizada como metal espelhado. Agora o `MI_Town_Road` tem metal 0, `Roughness Multi` 4 e `Roughness Power` 0,35 (`Tools/town_wet_rust.py`);
+  - **poças de verdade:** decalque nosso `M_Town_PuddleDecal` (AlphaComposite, quase espelho, normal lisa, borda pela máscara `T_Town_PuddleMask` do `Tools/make_puddle_mask.py`), com 13 poças `WR_Puddle_*` nas sarjetas perto dos postes e em 3 buracos da pista;
+  - **ferrugem:** hidrante com cópias `/Game/Library/Materials/Town/Rust/*_Rust` (tinta enferrujada) e escorridos de ferrugem no pé do hidrante e das lixeiras (`WR_RustStain_*`). O material da lixeira não tem parâmetro de cor; nela só entra o escorrido;
+  - a **cadeira da calçada saiu** ("cadeira aleatória na rua").
+- **Notas:** 9 em 01, 02, 05, 06, 08, 11, 12 e 13; 8,5 em 03, 04, 07, 09 e 10. O crítico achou as luzes de dentro críveis ("intensidade de luz esquecida"), com a calha da loja vazia como a mais convincente, e as poças lidas como poças.
+- **Lista do 10 da rodada 16:**
+  1. um reflexo bege granulado na 07, ainda sem origem achada;
+  2. o diner escuro demais na 10 e na 04 (subir o pendente que pisca);
+  3. uma poça refletindo a luz da porta do King Wash;
+  4. uma poça na sarjeta da esquina da Elm;
+  5. uma luz fraca no fundo do salão do diner;
+  6. ferrugem nas lixeiras da vista norte.
+- **Ordem dos scripts:** ... → `town_shops.py` → `town_shops_dez.py` → `town_wet_rust.py` → `town_neon_dim.py` → `town_perf.py` → `town_validate.py` → `town_save.py`. Para refazer os materiais depois de mudar o código: `REBUILD_LF=True` (funções de luz) e `REBUILD=True` (poça); o grafo é refeito no mesmo asset.
+- **Poças, 3ª versão (2026-11-30, depois de 2 reprovações do usuário):**
+  - o 1º decalque, quase espelho com normal lisa, ficava granulado no Lumen e com a borda pontilhada ("parece óleo");
+  - o plano de água mascarado ficava **voando** de longe e era uma mancha preta chapada;
+  - agora são **manchas de asfalto molhado**: decalque AlphaComposite que cobre ~70 % (a textura do asfalto aparece), cor 0,025, rugosidade 0,3 e sem normal própria. São 8 manchas, só nas sarjetas (`WR_Puddle_*`);
+  - o asfalto ficou seco de verdade: `Roughness Map?` desligado e `Roughness` 0,92 no `MI_Town_Road` (o mapa do pacote deixava manchas brilhantes);
+  - vistas de conferência: `14_poca` e `15_asfalto` no `town_shot_lojas.py`. Falta o usuário aprovar.

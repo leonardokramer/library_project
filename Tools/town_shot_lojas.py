@@ -17,6 +17,8 @@ SHOTS = [
     ('10_neon',          (2300, -1400, 230),  (0, 0)),
     ('11_bike',          (2150, -1580, 260),  (-38, -40)),
     ('12_lease',         (2330, -267, 160),   (0, 0)),
+    ('14_poca',          (1640, -1330, 170),  (-33, -145)),   # poca da sarjeta oeste, de perto
+    ('15_asfalto',       (1750, -600, 170),   (-35, 90)),     # asfalto de perto (como a foto do usuario)
     ('13_elm',           (1500, 3700, 170),   (0, 0)),       # rua lateral (Elm) a partir da Main
 ]
 import unreal

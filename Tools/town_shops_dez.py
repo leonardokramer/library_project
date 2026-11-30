@@ -14,6 +14,7 @@ EAL = unreal.EditorAssetLibrary; MEL = unreal.MaterialEditingLibrary
 unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).set_current_level_by_name('L_Library_Street')
 REVERT = globals().get('REVERT', False)
 T = '/Game/Library/Materials/Town/'
+REBUILD_LF = globals().get('REBUILD_LF', False)
 CHAIR_YAW = globals().get('CHAIR_YAW', 180.0)
 
 
@@ -85,7 +86,8 @@ def aim(src, dst):
     return unreal.MathLibrary.find_look_at_rotation(unreal.Vector(*src), unreal.Vector(*dst))
 
 
-# 1-2. luz da rua dentro das lojas: SEMPRE saindo da cabeca de um poste de verdade (regra do usuario: luz so com fonte
+# 1-2. (2026-11-30, depois do teste do usuario: os feixes tortos dos postes para dentro das lojas SAIRAM; a luz de
+#    dentro agora vem de luminarias da propria loja, fracas e falhando, secao 14) Historico: luz da rua dentro das lojas saindo da cabeca de um poste de verdade (regra do usuario: luz so com fonte
 #    visivel). O spot extra nasce dentro da luminaria do poste e mira o interior; usa o canal de luz 1, e so o interior da
 #    loja recebe o canal 1 (assim nao acende toldo, fachada nem calcada no caminho). As RectLight "Spill" de dentro da loja
 #    (sem fonte) saem.
@@ -122,9 +124,9 @@ def street_spot(label, pole, target, cd, inner, outer, col):
 
 
 # diner: do poste PR_StreetLight_25 (X 1963, Y -1650) ate a mesa da janela (Y -1344) e um frio largo no piso
-street_spot('DZ_DinerStreet', 'PR_StreetLight_25', (2676, -1344, 70), 14000.0, 8.0, 22.0, (226, 214, 196))
-street_spot('DZ_DinerBack', 'PR_StreetLight_25', (2950, -1150, 10), 4000.0, 10.0, 22.0, (205, 205, 215))
-street_spot('DZ_DinerFloorCold', 'PR_StreetLight_25', (2620, -1250, 0), 5000.0, 12.0, 30.0, (190, 200, 225))
+pass  # (removido) street_spot('DZ_DinerStreet', 'PR_StreetLight_25', (2676, -1344, 70), 14000.0, 8.0, 22.0, (226, 214, 196))
+pass  # (removido) street_spot('DZ_DinerBack', 'PR_StreetLight_25', (2950, -1150, 10), 4000.0, 10.0, 22.0, (205, 205, 215))
+pass  # (removido) street_spot('DZ_DinerFloorCold', 'PR_StreetLight_25', (2620, -1250, 0), 5000.0, 12.0, 30.0, (190, 200, 225))
 nd = ch1(('SH_Diner',), ('SH_DinerNeon', 'SH_DinerHeader'))   # a faixa de cima da porta estourava (rodada 10)
 done.append('diner %d' % nd)
 
@@ -140,7 +142,7 @@ if bx:
     o, e = b.get_actor_bounds(False); q = b.get_actor_location()
     b.set_actor_location(unreal.Vector(q.x + (2660 - o.x), q.y + (-420 - o.y), q.z + (1 - (o.z - e.z))), False, False)
     b.set_actor_label('DZ_VaziaBoxes'); b.set_folder_path('Town/Shops')
-    street_spot('DZ_VaziaStreet', 'PR_StreetLight_30', (2660, -420, (o.z + e.z) if False else 90), 3500.0, 6.0, 15.0, (226, 214, 196))
+    pass  # (removido) street_spot('DZ_VaziaStreet', 'PR_StreetLight_30', (2660, -420, (o.z + e.z) if False else 90), 3500.0, 6.0, 15.0, (226, 214, 196))
 nv = ch1(('SH_Vazia', 'DZ_VaziaBoxes'), ('SH_VaziaLease', 'SH_VaziaSide', 'SH_VaziaBack', 'SH_VaziaCeil'))   # paredes fora: o feixe passava das caixas e estourava a parede -Y   # a placa fica so no canal 0 (critico: clara demais)
 done.append('vazia %d' % nv)
 
@@ -233,7 +235,7 @@ for l in ('CF_Bench_1',):
     if a:
         a.tags = list(a.tags) + [unreal.Name('dzhide')]
         a.set_actor_hidden_in_game(True); a.set_is_temporarily_hidden_in_editor(True)
-ch = unreal.load_asset('/Game/DoubleTriangle/Meshes/SM_Chair_01a')
+ch = None   # 2026-11-30: a cadeira sozinha na calcada foi reprovada pelo usuario ("cadeira aleatoria na rua")
 if ch:
     c = eas.spawn_actor_from_object(ch, unreal.Vector(2300, 190, 10), unreal.Rotator(0, 0, CHAIR_YAW))
     o, e = c.get_actor_bounds(False); q = c.get_actor_location()
@@ -301,7 +303,7 @@ if c:
     c.set_actor_location(unreal.Vector(q.x + (2290 - o.x), q.y + (-60 - o.y), q.z), False, False)
     done.append('cadeira_movida')
 # e) diner: o terreo central (porta, Y -795) ficava preto. Luz do poste PR_StreetLight_30 entrando pela porta de vidro
-street_spot('DZ_DinerDoorStreet', 'PR_StreetLight_30', (2760, -960, 10), 4500.0, 12.0, 28.0, (220, 212, 200))
+pass  # (removido) street_spot('DZ_DinerDoorStreet', 'PR_StreetLight_30', (2760, -960, 10), 4500.0, 12.0, 28.0, (220, 212, 200))
 done.append('porta_diner')
 
 # 11. rodada 11: teto/faixa escura das lojas mais escuros (o recorte claro no alto da loja vazia parecia placa solta);
@@ -362,30 +364,89 @@ if oil:   # mancha de oleo no asfalto do estacionamento do King Wash
     done.append('oleo')
 
 # 6. poste piscando ao fundo: funcao de luz que corta a luz em degraus aleatorios (~9 por segundo, 25 % apagado)
+def make_lf(name, rate, thresh, low):
+    """funcao de luz: corta a luz em degraus aleatorios (rate por segundo; abaixo de thresh fica em low)"""
+    path = T + name
+    fresh = not EAL.does_asset_exist(path)
+    if fresh or REBUILD_LF:
+        if fresh:
+            m = unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, T[:-1], unreal.Material, unreal.MaterialFactoryNew())
+        else:      # refaz o grafo no mesmo asset (apagar um material em uso abre dialogo no editor)
+            m = unreal.load_asset(path); MEL.delete_all_material_expressions(m)
+        m.set_editor_property('material_domain', unreal.MaterialDomain.MD_LIGHT_FUNCTION)
+        E = lambda cls, x, y: MEL.create_material_expression(m, cls, x, y)
+        def K(v, x, y):
+            k = E(unreal.MaterialExpressionConstant, x, y); k.set_editor_property('r', v); return k
+        tm = E(unreal.MaterialExpressionTime, -1400, 0)
+        m1 = E(unreal.MaterialExpressionMultiply, -1250, 0); MEL.connect_material_expressions(tm, '', m1, 'A'); MEL.connect_material_expressions(K(rate, -1400, 80), '', m1, 'B')
+        fl = E(unreal.MaterialExpressionFloor, -1100, 0); MEL.connect_material_expressions(m1, '', fl, '')
+        m2 = E(unreal.MaterialExpressionMultiply, -950, 0); MEL.connect_material_expressions(fl, '', m2, 'A'); MEL.connect_material_expressions(K(12.9898, -1100, 80), '', m2, 'B')
+        sn = E(unreal.MaterialExpressionSine, -800, 0); MEL.connect_material_expressions(m2, '', sn, '')
+        m3 = E(unreal.MaterialExpressionMultiply, -650, 0); MEL.connect_material_expressions(sn, '', m3, 'A'); MEL.connect_material_expressions(K(43758.5453, -800, 80), '', m3, 'B')
+        fr = E(unreal.MaterialExpressionFrac, -500, 0); MEL.connect_material_expressions(m3, '', fr, '')
+        # sem o no If (no 5.8 a entrada AGreaterThanB nao ligava pelo Python): low + (1 - low) * ceil(fr - thresh)
+        sb = E(unreal.MaterialExpressionSubtract, -380, 0); MEL.connect_material_expressions(fr, '', sb, 'A'); MEL.connect_material_expressions(K(thresh, -500, 100), '', sb, 'B')
+        ce = E(unreal.MaterialExpressionCeil, -260, 0); MEL.connect_material_expressions(sb, '', ce, '')
+        mm = E(unreal.MaterialExpressionMultiply, -140, 0); MEL.connect_material_expressions(ce, '', mm, 'A'); MEL.connect_material_expressions(K(1.0 - low, -260, 100), '', mm, 'B')
+        iff = E(unreal.MaterialExpressionAdd, -20, 0); MEL.connect_material_expressions(mm, '', iff, 'A'); MEL.connect_material_expressions(K(low, -140, 100), '', iff, 'B')
+        MEL.connect_material_property(iff, '', unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+        MEL.recompile_material(m); EAL.save_asset(path, False)
+    return unreal.load_asset(path)
+
+
 LF = T + 'M_Town_LF_Flicker'
-if not EAL.does_asset_exist(LF):
-    m = unreal.AssetToolsHelpers.get_asset_tools().create_asset('M_Town_LF_Flicker', T[:-1], unreal.Material, unreal.MaterialFactoryNew())
-    m.set_editor_property('material_domain', unreal.MaterialDomain.MD_LIGHT_FUNCTION)
-    E = lambda cls, x, y: MEL.create_material_expression(m, cls, x, y)
-    def K(v, x, y):
-        k = E(unreal.MaterialExpressionConstant, x, y); k.set_editor_property('r', v); return k
-    tm = E(unreal.MaterialExpressionTime, -1400, 0)
-    m1 = E(unreal.MaterialExpressionMultiply, -1250, 0); MEL.connect_material_expressions(tm, '', m1, 'A'); MEL.connect_material_expressions(K(9.0, -1400, 80), '', m1, 'B')
-    fl = E(unreal.MaterialExpressionFloor, -1100, 0); MEL.connect_material_expressions(m1, '', fl, '')
-    m2 = E(unreal.MaterialExpressionMultiply, -950, 0); MEL.connect_material_expressions(fl, '', m2, 'A'); MEL.connect_material_expressions(K(12.9898, -1100, 80), '', m2, 'B')
-    sn = E(unreal.MaterialExpressionSine, -800, 0); MEL.connect_material_expressions(m2, '', sn, '')
-    m3 = E(unreal.MaterialExpressionMultiply, -650, 0); MEL.connect_material_expressions(sn, '', m3, 'A'); MEL.connect_material_expressions(K(43758.5453, -800, 80), '', m3, 'B')
-    fr = E(unreal.MaterialExpressionFrac, -500, 0); MEL.connect_material_expressions(m3, '', fr, '')
-    iff = E(unreal.MaterialExpressionIf, -300, 0)
-    MEL.connect_material_expressions(fr, '', iff, 'A'); MEL.connect_material_expressions(K(0.25, -500, 100), '', iff, 'B')
-    on, off = K(1.0, -500, 180), K(0.06, -500, 260)
-    MEL.connect_material_expressions(on, '', iff, 'AGreaterThanB'); MEL.connect_material_expressions(on, '', iff, 'AEqualsB')
-    MEL.connect_material_expressions(off, '', iff, 'ALessThanB')
-    MEL.connect_material_property(iff, '', unreal.MaterialProperty.MP_EMISSIVE_COLOR)
-    MEL.recompile_material(m); EAL.save_asset(LF, False)
+make_lf('M_Town_LF_Flicker', 9.0, 0.25, 0.06)
 fm = unreal.load_asset(LF)
 s = byl.get('PR_StreetLight_36')
 if s:
     s.spot_light_component.set_editor_property('light_function_material', fm)
     done.append('poste_pisca')
+
+# 14. luz dentro das lojas, SO de luminarias que estao la, fracas e falhando (pedido do usuario 2026-11-30; prepara as
+#     lojas para o jogador entrar na versao cidade). Sem sombra; funcoes de luz diferentes para nao piscarem juntas.
+LF2 = make_lf('M_Town_LF_Flicker2', 5.0, 0.45, 0.12)    # pendente do diner: falha devagar
+LF3 = make_lf('M_Town_LF_Buzz', 14.0, 0.12, 0.35)       # fluorescente: quase sempre acesa, tremendo
+
+
+def lamp(label, cls, loc, cd, radius, col, lf=None, length=0.0):
+    l = eas.spawn_actor_from_class(cls, unreal.Vector(*loc))
+    c = l.get_component_by_class(unreal.LocalLightComponent)
+    c.set_editor_property('intensity', cd); c.set_editor_property('attenuation_radius', radius)
+    c.set_editor_property('light_color', unreal.Color(r=col[0], g=col[1], b=col[2], a=255))
+    c.set_editor_property('cast_shadows', False); c.set_editor_property('affect_translucent_lighting', False)
+    c.set_editor_property('volumetric_scattering_intensity', 0.0)    # sem feixe na nevoa
+    if isinstance(c, unreal.PointLightComponent) and length:
+        c.set_editor_property('source_length', length)
+    if lf:
+        c.set_editor_property('light_function_material', lf)
+    l.set_actor_label(label); l.set_folder_path('Town/Shops/Lights')
+    return l
+
+
+# diner: dois pendentes da janela (SM_Light_01a, base em Z ~202). O da mesa de Y -1446 pisca; o de Y -1047 fica fraco
+# e firme. A luz fica logo abaixo da cupula, que se acende por dentro.
+pend = [a for a in eas.get_all_level_actors() if a.get_actor_label().startswith('SH_DinerFixture') and isinstance(a, unreal.StaticMeshActor)
+        and a.static_mesh_component.static_mesh and a.static_mesh_component.static_mesh.get_name() == 'SM_Light_01a']
+for yy, cd, lf in ((-1446, 14.0, LF2), (-1047, 6.0, None)):
+    best = min(pend, key=lambda a: abs(a.get_actor_location().y - yy) + abs(a.get_actor_location().x - 2662)) if pend else None
+    if best:
+        o, e = best.get_actor_bounds(False)
+        lamp('DZ_DinerPendant_%d' % (-yy), unreal.PointLight, (o.x, o.y, o.z - e.z + 6), cd, 520.0, (255, 196, 140), lf)
+done.append('pendentes diner')
+# loja vazia: uma calha fluorescente pendurada no meio do teto (a mesma da lavanderia), fria e tremendo
+tube = unreal.load_asset('/Game/MERIDIAN/VOL55_KingWashStrip/Meshes/NN/SM_Lights_Set_NN_10a')
+if tube:
+    f = eas.spawn_actor_from_object(tube, unreal.Vector(2760, -190, 394), unreal.Rotator(0, 0, 0))
+    o, e = f.get_actor_bounds(False); q = f.get_actor_location()
+    f.set_actor_location(unreal.Vector(q.x, q.y, q.z + (394 - (o.z + e.z))), False, False)
+    f.set_actor_label('DZ_VaziaTube'); f.set_folder_path('Town/Shops/Lights')
+    o, e = f.get_actor_bounds(False)
+    lamp('DZ_VaziaTubeLight', unreal.PointLight, (o.x, o.y, o.z - e.z - 4), 16.0, 650.0, (205, 222, 240), LF3, 90.0)
+    done.append('calha vazia')
+# King Wash: o tubo do meio dos 3 da lavanderia acende fraco e falha
+kt = byl.get('SH_LaundryTube_2')
+if kt:
+    o, e = kt.get_actor_bounds(False)
+    lamp('DZ_KingWashTubeLight', unreal.PointLight, (o.x, o.y, o.z - e.z - 4), 14.0, 800.0, (200, 220, 245), LF2, 90.0)
+    done.append('tubo king wash')
 print('rodada 8', done)
