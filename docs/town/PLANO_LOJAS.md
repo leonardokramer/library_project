@@ -163,3 +163,45 @@ Em cada passo: foto à noite (21:00, Simulate), validador e crítico. As de long
   6. **Fundo da rua:** um detalhe errado longe (porta entreaberta, poste piscando).
 - **Fotos:** `Saved/TownPlans/critico_2026-11-30/_folha_rodada7.jpg`. O crítico recebe sempre o enquadramento de terror estilo Silent Hill, cidade abandonada mas crível, e não "rua bonita".
 - **Ordem dos scripts:** ... → `town_critic_fixes.py` (já roda o `town_night_fixes.py`) → `town_poles_fix.py` → `town_shops.py` → `town_neon_dim.py` → `town_perf.py` → `town_validate.py` → `town_save.py`. A placa vem do `Tools/make_lease_sign.py`: gerar o PNG com o Python do sistema e importar no editor.
+
+## Rodada 8 (2026-11-30, a lista do 10; **APROVADA** pelo crítico, notas 8 a 9; falta o teste do usuário)
+- **Script novo `Tools/town_shops_dez.py`**, para rodar logo **depois** do `town_shops.py`. É idempotente: os atores novos são `DZ_*`, e os atores já existentes que ele muda guardam o estado original nas tags `dz0`/`dzT:`/`dzM:`/`dzm:`/`dzhide`. `REVERT = True` desfaz. Feito, item por item da lista:
+  1. **Diner:** o `SH_DinerShaft_1` agora sai de (2240, −1500, 430), a 3500 cd, mirando a mesa da janela (Y −1344), e as banquetas vermelhas aparecem. Também há o `DZ_DinerFloorCold`, um spot frio, largo e fraco (900) no piso atrás do vidro.
+  2. **Placa:** `make_lease_sign.py` gera papel amarelado, ~30 % mais escuro, com tinta desbotada, mancha de água e o canto inferior direito dobrado. O **balcão velho ficava atrás do montante de Y −336** e foi movido 95 cm para −Y; o `SH_VaziaShaft_1` mira a aresta dele (2600 cd).
+  3. **Vitrine:** os 3 cartazes "lost chicken" do kit (`DB_E2_..._0200..0202`) eram as "manchas brancas"; o 0201 e o 0202 ficam escondidos. O toldo em tiras `0196` virou o `deco_store_awning_intact_4x1` com `cloth_intact_clr_pckr_red` (mesmo topo e face).
+  4. **Janela estranha:** agora as duas metades (`0094` + `0095`; antes era só meia janela), com `MI_MS_WinLit_Odd` em Intensity 1,6 e cor (1, 0,42, 0,18). Aparece da porta.
+  5. **Quebra embaixo:** a persiana da porta do diner (`0197`) ficou meio levantada (escala Z × 0,42, topo fixo). No `L_Town_StripMall`, o letreiro KING WASH está caído 3° e a placa vertical `99c2` 9°; há também um escorrido (`DZ_KingWashLeak`). ⚠️ O `town_save.py` **não salva o StripMall**: salve com `save_packages` à parte (feito).
+  6. **Fundo da rua:** o `PR_StreetLight_36` (Y 2500, no fundo da vista norte) pisca pela função de luz `M_Town_LF_Flicker` (degraus aleatórios ~9/s, 25 % apagado). Numa foto parada isso não aparece.
+- **Vistas do crítico gravadas** em `Tools/town_shot_lojas.py` (as da rodada 7 não tinham ficado). Rode com o Simulate ligado.
+- **Notas da rodada 8:** rua norte 9; porta, porta direita, neon, bicicleta e rua sul 8,5; diner pela calçada, diner pelo vidro, loja vazia, fachada, King Wash e placa 8. Fotos em `Saved/TownPlans/critico_2026-11-30/_folha_rodada8.jpg`.
+- **Lista do 10 da rodada 8** (o que falta):
+  1. reflexos roxos/"glitter" no asfalto em 02 e 07;
+  2. placa ainda clara para a luz que recebe; a "tela" com ruído na moldura de madeira da loja vazia;
+  3. arbusto verde solto na calçada (vista da porta);
+  4. calçada estourada de branco e banco claro demais em 03;
+  5. um "algo errado" visível em foto parada na rua (o poste que pisca só aparece em jogo);
+  6. fachada do King Wash chapada, com o chão preto.
+- **Ordem dos scripts:** ... → `town_shops.py` → `town_shops_dez.py` → `town_neon_dim.py` → `town_perf.py` → `town_validate.py` → `town_save.py` (+ salvar o `L_Town_StripMall`).
+
+## Rodadas 9 a 15 (2026-11-30, sem supervisão depois do pedido do usuário; todas **APROVADAS**, 8,5 a 9 por vista; falta o teste do usuário)
+- **Pedidos do usuário (fotos dele):**
+  - **luz só de fonte visível:** o feixe que eu tinha posto acima do toldo do diner o acendia "do nada". Agora toda luz que entra nas lojas nasce **dentro da cabeça de um poste de verdade** (`street_spot` no `town_shops_dez.py`: `DZ_DinerStreet`, `DZ_DinerFloorCold`, `DZ_DinerBack` do `PR_StreetLight_25`; `DZ_DinerDoorStreet` e `DZ_VaziaStreet` do `PR_StreetLight_30`). Essas luzes usam o **canal de luz 1**, e só o interior da loja recebe esse canal (`ch1()`), então não acendem toldo, fachada nem calçada no caminho. As paredes, o teto e a placa da loja vazia ficam fora do canal 1 (o feixe batia nelas e estourava). As `RectLight` "Spill" de dentro das lojas, que não tinham fonte, saíram;
+  - **rua lateral (Elm, Y 3300–4100) fechada pela calçada:** o item 7 do `town_critic_fixes.py` girava a peça de meio-fio 90° e ela ficava com 400 cm em Y, atravessando a boca da rua. As 6 pontas estavam assim. **Corrigido no script** (escolhe o yaw em que a peça fica comprida em X) e na cena (`CF_CurbReturn_1..6`: faixas de 16 cm);
+  - **poste e arbusto no meio da Elm:** `SM_Electric_Poles_Set_01a` e `SM_Scraggly_Bush_07a5` do `L_Town_StripMall` foram para a beira norte (Y 4215 e 4300).
+- **Pedidos do crítico, resolvidos:**
+  - o "arbusto verde" da porta era a **lixeira tombada `SH_BinDown_1`** (verde-oliva), que saiu;
+  - o banco claro `CF_Bench_1` saiu (escondido);
+  - o "algo errado" de foto parada é uma **cadeira de diner sozinha na calçada da frente** (`DZ_ChairWatching`), torta e sob a luz do poste, virada para a porta da livraria, mais um **jornal largado** na esquina da Elm (`DZ_ElmNewspaper`);
+  - o balcão-guichê `SM_Desk_Window` (tela de arame com cara de falsa) saiu; no lugar, as caixas `DZ_VaziaBoxes`;
+  - o "painel claro solto" no alto da loja vazia era a **laje do teto do demo do diner** (`SH_DinerDemo_115`, Y −2103 a −327) atravessando a parede: foi cortada em Y −500;
+  - as "manchas amarelas" no chão do diner eram o entulho `SH_VaziaDebris_3` e a caixa `SH_VaziaProp_2`, que o `town_shops` põe **fora** da loja vazia (v0 + 900 passa da parede de Y −495): saíram;
+  - a parede da loja vazia escureceu (`MI_Town_ShopEmptyWall` 0,17), com manchas de umidade (`DZ_VaziaDamp_*`), e a `SH_VaziaSide_1` foi para a frente da face clara da vitrine lateral do kit (`DB_E2_..._0038`);
+  - placa: papel ainda mais escuro;
+  - teto/faixa das lojas: `MI_Town_ShopCeilingDark` 0,045;
+  - o poste da esquina `TR_SpanPoleE` afundou 20 cm (a ponta redonda aparecia sobre a calçada);
+  - o lixo `NP_Lit_30` no asfalto (brilho) foi escondido;
+  - a bicicleta saiu de trás do poste;
+  - **King Wash:** luminária de parede engradada (`DZ_KingWashLamp`, a mesma da porta da igreja) com luz fraca, e mancha de óleo.
+- **Notas da rodada 15:** 9 em 01, 02, 03, 04, 06, 08, 10, 11 e 13; 8,5 em 05, 07, 09 e 12. Fotos em `Saved/TownPlans/critico_2026-11-30/_folha_rodada15.jpg`; as vistas estão gravadas em `Tools/town_shot_lojas.py`.
+- **Por que parei sem o 10:** de 11 a 15 as notas ficaram paradas entre 8,5 e 9, e cada rodada trazia pedidos novos. Os que sobraram pedem **mais luz dentro das lojas** (o que contraria a regra "sem luz dentro"), mexer no **material global do asfalto molhado** (o reflexo granulado da poça na 07) e **ferrugem** no hidrante e na lixeira do fundo da vista norte. Ficam para decisão do usuário.
+- **Ordem dos scripts:** ... → `town_shops.py` → `town_shops_dez.py` → `town_neon_dim.py` → `town_perf.py` → `town_validate.py` → `town_save.py` + salvar o `L_Town_StripMall` à parte.

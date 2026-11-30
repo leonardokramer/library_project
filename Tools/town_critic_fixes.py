@@ -143,9 +143,15 @@ ENDS = [(-6700, -1), (3300, 1), (4100, -1)]      # (Y da ponta da calcada, lado 
 for ye, sd in ENDS:
     for x0, x1 in ((1047, 1364), (2164, 2481)):
         a = put(CURB, ((x0 + x1) / 2.0, ye + sd * 8, 0), 90.0, 'CurbReturn')
+        # 2026-11-30: com yaw 90 o comprimento (400) ficava em Y e a peca FECHAVA a boca da rua transversal.
+        # Escolhe o yaw em que a peca fica comprida em X e escala o eixo local que cai em X.
+        a.set_actor_scale3d(unreal.Vector(1, 1, 1))
         o, e = a.get_actor_bounds(False)
-        sc = a.get_actor_scale3d(); k = (x1 - x0) / (2 * e.x)
-        a.set_actor_scale3d(unreal.Vector(sc.x, sc.y * k, sc.z))
+        yaw = 90.0 if e.x > e.y else 0.0
+        a.set_actor_rotation(unreal.Rotator(0, 0, yaw), False)
+        o, e = a.get_actor_bounds(False)
+        k = (x1 - x0) / (2 * e.x)
+        a.set_actor_scale3d(unreal.Vector(1, k, 1) if yaw == 90.0 else unreal.Vector(k, 1, 1))
         a.static_mesh_component.set_material(0, g)
         o, e = a.get_actor_bounds(False); p = a.get_actor_location()
         # encosta na ponta da calcada (sem sobrepor) e alinha o topo com a calcada (Z 10)

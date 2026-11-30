@@ -204,7 +204,7 @@ else:
                     m = c.get_material(i)
                     if m and m.get_name() in offm:
                         c.set_material(i, offm[m.get_name()])
-        dk = paint('MI_Town_ShopCeilingDark', (0.12, 0.115, 0.11))
+        dk = paint('MI_Town_ShopCeilingDark', (0.045, 0.043, 0.04))
         s.box('Header', -5, 160, s.v0, s.v1, 352, 404, dk)     # entre o teto do demo (Z 360) e o topo da vitrine
         # menos pendentes (critico: "loja de lustres"): sai ~40 %, de forma deterministica
         pend = sorted([a for a in eas.get_all_level_actors() if a.get_actor_label().startswith('SH_DinerFixture') and isinstance(a, unreal.StaticMeshActor)
@@ -280,10 +280,11 @@ else:
         s.glass()
         D0, D1, H = 30.0, 530.0, 330.0
         v0, v1 = s.v0, s.v1
-        wall = paint('MI_Town_ShopEmptyWall', (0.30, 0.30, 0.28)); flo = paint('MI_Town_ShopEmptyFloor', (0.16, 0.15, 0.14))
+        wall = paint('MI_Town_ShopEmptyWall', (0.15, 0.145, 0.135))   # rodada 9: o poste estourava a parede clara
+        flo = paint('MI_Town_ShopEmptyFloor', (0.16, 0.15, 0.14))
         s.box('Floor', D0, D1, v0, v1, -6, 1, flo)
         H = 394.0          # topo da vitrine: sem vao entre o teto e a vitrine (usuario viu o ceu pelo vao)
-        s.box('Ceil', -5, D1 + 10, v0, v1, H, H + 10, paint('MI_Town_ShopCeilingDark', (0.12, 0.115, 0.11)))
+        s.box('Ceil', -5, D1 + 10, v0, v1, H, H + 10, paint('MI_Town_ShopCeilingDark', (0.045, 0.043, 0.04)))
         s.box('Back', D1, D1 + 10, v0, v1, 0, H, wall)
         s.box('Side', -5, D1, v0, v0 + 10, 0, H, wall)
         s.box('Side', -5, D1, v1 - 10, v1, 0, H, wall)

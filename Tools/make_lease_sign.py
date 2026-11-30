@@ -7,18 +7,29 @@ try:   # o Python do editor nao tem PIL: gere o PNG antes com o Python do sistem
     from PIL import Image, ImageDraw, ImageFont, ImageFilter
     import random
     W, H = 700, 500
-    img = Image.new('RGB', (W, H), (226, 218, 196))
+    # rodada 8 (critico): papel amarelado, ~30 % mais escuro, tinta desbotada, mancha de agua e canto dobrado
+    img = Image.new('RGB', (W, H), (122, 106, 74))
     d = ImageDraw.Draw(img)
     rnd = random.Random(7)
-    for _ in range(1800):                       # papel velho: manchas e poeira
-        x, y = rnd.randrange(W), rnd.randrange(H); c = rnd.randrange(150, 215)
-        d.point((x, y), fill=(c, c - 8, c - 25))
-    d.rectangle((18, 18, W - 18, H - 18), outline=(150, 32, 28), width=10)
+    for _ in range(4000):                       # papel velho: manchas e poeira
+        x, y = rnd.randrange(W), rnd.randrange(H); c = rnd.randrange(70, 115)
+        d.point((x, y), fill=(c, c - 12, c - 40))
+    RED = (88, 34, 26)
+    d.rectangle((18, 18, W - 18, H - 18), outline=RED, width=10)
     f1 = ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf', 128)
     f2 = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', 44)
-    for txt, f, y, col in (('FOR', f1, 60, (150, 32, 28)), ('LEASE', f1, 185, (150, 32, 28)), ('CALL  555-0147', f2, 370, (40, 36, 30))):
+    for txt, f, y, col in (('FOR', f1, 60, RED), ('LEASE', f1, 185, RED), ('CALL  555-0147', f2, 370, (46, 40, 30))):
         w = d.textlength(txt, font=f); d.text(((W - w) / 2, y), txt, font=f, fill=col)
-    img = img.filter(ImageFilter.GaussianBlur(0.6))
+    st = Image.new('L', (W, H), 0); sd = ImageDraw.Draw(st)   # mancha de agua escorrida do alto
+    sd.ellipse((60, -120, 330, 210), fill=90); sd.rectangle((150, 0, 230, 330), fill=55)
+    st = st.filter(ImageFilter.GaussianBlur(28))
+    img = Image.composite(Image.new('RGB', (W, H), (98, 80, 50)), img, st)
+    d = ImageDraw.Draw(img)
+    k = 120                                     # canto inferior direito dobrado para a frente: verso do papel + sombra
+    d.polygon([(W, H - k), (W - k, H), (W, H)], fill=(14, 13, 12))          # o que ficou atras (loja escura)
+    d.polygon([(W - k, H - k), (W, H - k), (W - k, H)], fill=(132, 118, 86))  # verso do papel
+    d.line([(W, H - k), (W - k, H)], fill=(70, 60, 40), width=3)
+    img = img.filter(ImageFilter.GaussianBlur(0.8))
     img.save(OUT)
 
 except ImportError:

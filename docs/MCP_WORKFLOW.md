@@ -361,3 +361,10 @@ Servidor `unreal-mcp` em `http://127.0.0.1:8000/mcp` (configurado em `.mcp.json`
 - **Interior verossímil = copiar o mapa de demonstração do pacote (2026-11-30):** montar um interior "por caixa" com peças soltas ficou falso (crítica do usuário). Os pacotes de ambiente trazem um mapa de demonstração montado pelo artista. Carregue-o como subnível temporário (`add_level_to_world_with_transform` com deslocamento), copie os atores de um recorte com `compose_transforms(rel, TMAP)` (malha + materiais da instância; decalques com `decal_size` via `set_editor_property`; BPs de luz só pelas malhas) e tire o subnível.
 - **Watcher depois de reabrir o editor:** `SlateInspectorToolset.Snapshot` com `ref ''` e `maxDepth 80`; a caixa de texto logo depois de `text "Cmd"` é a `tb1`; `Click` + `Type` com `submit`.
 
+
+## Aprendizados de 2026-11-30 (lojas da Main Street)
+- ⚠️ **Com o Simulate/PIE ligado, o `EditorActorSubsystem.get_all_level_actors()` devolve lista vazia**: o script roda sem erro e não faz nada. Pare o PIE antes de rodar scripts que mexem na cena. Para inspecionar o mundo do Simulate, use `UnrealEditorSubsystem.get_game_world()` + `GameplayStatics.get_all_actors_of_class`.
+- **Achar o que aparece num pixel da foto:** `line_trace_single` a partir da câmera da vista. Para quem olha para +X, **+Y fica à direita** (u > 0,5). Ignore o `BP_OutsideFog`, cujas paredes de bloqueio têm colisão. Decalques e malhas sem colisão não aparecem no raio: procure-os pelos bounds ao longo do raio.
+- **Luz "de rua" dentro de uma loja sem acender a fachada:** spot nascendo dentro da luminária do poste, com `lighting_channels` só no canal 1, e só o interior da loja com canais 0+1 (`town_shops_dez.py`, `street_spot`/`ch1`). Paredes claras ficam fora do canal 1, senão o feixe estoura nelas.
+- `set_actor_hidden_in_game` nem sempre vale no Simulate para atores recriados por script (`SH_*`): para os nossos, prefira `destroy_actor` (o script dono recria).
+- Ao editar com `sed` uma linha que tem dois comandos separados por `;`, um comentário no meio transforma o segundo em comentário (aconteceu com o `flo = paint(...)` do `town_shops.py`).
