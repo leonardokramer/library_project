@@ -106,3 +106,8 @@ RawAudio/**/src/
 /Content/CitySampleBuildings/
 /Content/DECALS/
 /Content/Signage/
+
+# Pacotes da Fab instalados em 2026-11-30 para as lojas da Main Street (fora do git, como os outros; reinstale pela Fab)
+/Content/DoubleTriangle/
+/Content/Signage/
+/Content/Trash/

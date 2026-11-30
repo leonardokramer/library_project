@@ -223,3 +223,19 @@ A limpeza de 2026-11-29 tirou o que não estava em uso. Reinstale pela Fab (`Ins
 - **Fase E:** Meridian VOL1, DOCKS VOL.1, Seaside Docks VOL.1/2, School VOL.1–3.
 - **Fase F:** City Subway Tunnel ou Modular Sewers & Tunnels.
 - **Fase G:** Double Triangle Diner, 1996 Police Headquarters, Jobsite VOL.3/4/6, 1970 Office Environment, Anemoia Manor, Pharmacy, Suburbs VOL.24.
+
+## Plano para passar de 6,5 (2026-11-30, depois de 3 críticas sem contexto paradas em 6,5/10)
+As três críticas concordam: o clima (névoa, poças de luz, asfalto molhado) funciona; o que segura a nota é a rua parecer **cenário vazio**: prédios em volta como blocos pretos, vitrines sem nada dentro, nenhum letreiro, carros limpos demais e uma cor de luz só (âmbar). Cada etapa abaixo segue a regra de sempre: plano com fotos de antes, aprovação, montagem por script idempotente, validador, fotos de noite às 21:00 e crítico sem contexto no fim. Tudo com peças que já estão instaladas.
+
+| # | Etapa | Peças (já instaladas) | O que muda | Custo |
+|---|---|---|---|---|
+| 1 | **Lojas com algo dentro** | `Store_fronts_interiors` do Modular Building Set (9 interiores que encaixam nas vitrines do kit) | Interiores atrás do vidro das vitrines do E2 (em frente à porta), do W4 (vizinho) e do E4; luz fraca de dentro **com luminária visível** (lâmpada de teto ou de vitrine); uma loja "fechada" com persiana e uma com luz de fundo | médio |
+| 2 | **Letreiros** | `Store_Signs` (`sign_store_a/b/c/d`, quadro de letreiro) + textura de texto feita por nós (PIL, fonte de época, como a faixa LANTERN & LETTERS) | Nomes plausíveis de 1996 escolhidos pelo usuário (ex.: farmácia, barbearia, loja de ferragens, lanchonete), sem marca real; um letreiro velho apagado | médio |
+| 3 | **Outras cores de luz** | `M_Town_Glow` (já tem `BlinkSpeed`/`BlinkAmount`) e `M_Town_WinCurtain` | Uma janela fria de fluorescente, um "OPEN" em neon verde ou vermelho numa vitrine, um letreiro piscando de leve | pequeno |
+| 4 | **Carros de 1996** | `MI_*` do Vehicles VOL.4 (4–6 cores por modelo; o mestre tem `MF_Dust`) | Cópias nossas com cor desbotada e poeira; nenhum carro com cor repetida perto do outro; a pickup verde mais suja | pequeno |
+| 5 | **Paredes cegas** | `Upper_Deco` (escada de incêndio, sacada), `Building_Deco` (ar-condicionado, painéis, exaustor, fiação), calhas do Meridian | Nas laterais pretas mais vistas (vizinho norte da livraria, os dois lados da Main perto da porta): escada de incêndio, uma porta de serviço com arandela, calhas e um exaustor; nada flutuando (validador) | médio |
+| 6 | **Vida pequena** (opcional) | Lixo do Meridian, `Newspaper_Stand`, `Vending_Machine` do King Wash | Jornaleiro junto a uma porta, máquina de refrigerante acesa (luz fria, com fonte visível), papel na sarjeta | pequeno |
+
+**Ordem sugerida:** 1 → 2 → 3 (as três juntas tiram a sensação de "rua morta" vista da porta), depois 4 e 5, e a 6 se ainda faltar vida.
+**Decisões do usuário antes de montar:** quais lojas cada prédio vira (nomes dos letreiros); se o neon "OPEN" pode (é texto, mas faz sentido); quantas vitrines acesas (uma cidade de terror pode ter poucas).
+**Desempenho:** interiores e letreiros são malhas leves; a luz de dentro de cada loja é 1 luz pequena (sem sombra). Medir com o `BP_PerfDriver` depois da etapa 1.

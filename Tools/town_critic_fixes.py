@@ -21,7 +21,7 @@ V = '/Game/Vehicles/VOL4_RetroCars/Meshes/'
 POLE = unreal.load_asset(M55 + 'SM_Electric_Poles_Set_01a')
 ARM = unreal.load_asset(M55 + 'SM_Electric_Poles_Set_01aae')
 WARM = unreal.load_asset('/Game/Library/Materials/Town/MI_Town_PoleLensWarm')
-AS, ARM_Z, R, LENS = 1.25, 545.0, 14.0, (195.0, -14.0)
+AS, ARM_Z, R, LENS = 1.25, 545.0, 8.0, (195.0, -14.0)   # R: raio do poste na altura do braco (8,5 cm)
 cnt = {}
 
 
@@ -112,9 +112,12 @@ def car(mesh, y, side):
     a.set_actor_location(unreal.Vector(p.x + (x - o.x), p.y, p.z), False, False)
 
 
-for mesh, y, side in (('SM_Wagon_01a', 1950, 'E'), ('SM_Tow_Truck_01a', -4200, 'E'),
-                      ('SM_Car_24a', 2250, 'W'), ('SM_Van_02a', -2250, 'W')):
-    car(mesh, y, side)
+# 2026-11-30: sem carros extras (usuario: 'muito carro estacionado'); a rua ganha objetos no lugar (town_shops.py, 'Rua')
+for nm in [a.get_actor_label() for a in eas.get_all_level_actors() if a.get_actor_label().startswith('NP_Car_')]:
+    a = [x for x in eas.get_all_level_actors() if x.get_actor_label() == nm][0]
+    p = a.get_actor_location()
+    if 1364 < p.x < 2164 and abs(p.y + 2950) < 300:      # a van do meio-fio leste (Main St, Y -2950) sai
+        eas.destroy_actor(a); print('carro tirado', nm)
 props = [('SM_Trashcan_Set_NN', 2300, -2600, 0), ('SM_Trashcan_Set_NN', 1300, -3900, 90), ('SM_Trashcan_Set_NN', 2300, 1500, 0),
          ('SM_Bench_Wooden_NN', 2330, -900, -90)]
 ar = unreal.AssetRegistryHelpers.get_asset_registry()
@@ -161,10 +164,10 @@ def win_mi(name, col, inten):
     return m
 
 
-TONES = [win_mi('MI_MS_WinLit_Warm', (1.0, 0.50, 0.20, 1), 0.30), win_mi('MI_MS_WinLit_Amber', (0.95, 0.66, 0.32, 1), 0.22)]
+TONES = [win_mi('MI_MS_WinLit_Warm', (1.0, 0.50, 0.20, 1), 0.14), win_mi('MI_MS_WinLit_Amber', (0.95, 0.66, 0.32, 1), 0.10)]
 lit = unreal.load_asset('/Game/Library/Materials/Town/MI_MS_WinLit_Dim')
 MEL.set_material_instance_vector_parameter_value(lit, 'Color', unreal.LinearColor(0.95, 0.58, 0.30, 1))
-MEL.set_material_instance_scalar_parameter_value(lit, 'Intensity', 0.26)
+MEL.set_material_instance_scalar_parameter_value(lit, 'Intensity', 0.12)
 MEL.update_material_instance(lit); EAL.save_asset('/Game/Library/Materials/Town/MI_MS_WinLit_Dim', False)
 TONES.append(lit)
 cand = []
@@ -187,7 +190,7 @@ DARK = unreal.load_asset('/Game/Library/Materials/Town/M_Town_WindowDark')
 nw = 0
 for l, a, idx in cand:
     r1, r2 = rnd.random(), rnd.random()          # sempre os dois sorteios: a escolha nao depende de rodadas anteriores
-    if r1 < 0.4:
+    if r1 < 0.15:
         tone = TONES[int(r2 * len(TONES))]
         for i in idx:
             a.static_mesh_component.set_material(i, tone)
@@ -203,8 +206,26 @@ for a in eas.get_all_level_actors():
     l = a.get_actor_label()
     if (l.startswith('PR_StreetLight_') or (l.startswith('NP_Fix_') and l.endswith('PoleLight'))) and isinstance(a, unreal.SpotLight):
         c = a.get_component_by_class(unreal.SpotLightComponent)
-        c.set_editor_property('inner_cone_angle', 42.0); c.set_editor_property('outer_cone_angle', 79.0)
+        c.set_editor_property('inner_cone_angle', 38.0); c.set_editor_property('outer_cone_angle', 70.0)
+        # usuario (2026-11-30): "a rua muito clara, os postes muito fortes": 55 % da intensidade do town_night_fixes
+        # PR_StreetLight: 900 cd no town_props (o town_night_fixes nao refaz a intensidade deles), entao valor ABSOLUTO;
+        # multiplicar aqui escurecia a rua a cada execucao. NP_Fix_*PoleLight o night_fixes refaz (550), entao x0,55.
+        if l.startswith('PR_StreetLight_'):
+            c.set_editor_property('intensity', 900.0 * 0.55)
+            if a.get_actor_location().x < 1764 and abs(a.get_actor_location().y + 1500) < 200:
+                c.set_editor_property('intensity', 900.0 * 0.55 * 0.35)   # um poste fraco, morrendo
+        else:
+            c.set_editor_property('intensity', c.get_editor_property('intensity') * 0.55)
         # reflexo da lente no asfalto molhado virava uma estrela pontual (3a critica): fonte maior e especular mais fraco
         c.set_editor_property('source_radius', 22.0); c.set_editor_property('specular_scale', 0.45)
         nl += 1
 print('3a rodada: cones abertos', nl)
+# 10. (lojas, 2026-11-30) a luminaria queimada estava bem na frente do diner (leste, Y -1650) e a vitrine ficava
+#     preta. A queimada passa para o poste de Y -3000 (mais ao sul): a luz desse poste vai para o da frente do diner.
+#     Depois rodar o town_poles_fix.py (acerta as lentes pela presenca da luz).
+sl = [a for a in eas.get_all_level_actors() if a.get_actor_label().startswith('PR_StreetLight_')]
+near = lambda y: [a for a in sl if abs(a.get_actor_location().y - y) < 120 and a.get_actor_location().x > 1764]
+if not near(-1650) and near(-3000):
+    a = near(-3000)[0]; p = a.get_actor_location()
+    a.set_actor_location(unreal.Vector(p.x, -1650, p.z), False, False)
+    print('luminaria queimada agora em Y -3000; luz', a.get_actor_label(), 'foi para Y -1650')

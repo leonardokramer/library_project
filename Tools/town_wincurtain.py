@@ -1,4 +1,5 @@
 """Janela acesa com algo dentro (2026-11-30, 2a critica: as janelas acesas eram "retangulos bege chapados").
+2026-11-30 (usuario: "cortinas muito estranhas"): dobras largas (38 cm) e contraste baixo (0,86-1).
 Cria /Game/Library/Materials/Town/M_Town_WinCurtain: emissivo = Color * Intensity * padrao, onde o padrao vem da
 POSICAO NO MUNDO (nao depende do UV das janelas do kit):
 - cortina (Horizontal 0): dobras verticais ao longo de X+Y (FoldPeriod cm), com variacao lenta entre janelas;
@@ -61,10 +62,10 @@ def remap(s, lo, hi, x, y):            # s em [-1,1] -> [lo,hi]
 wp = node(unreal.MaterialExpressionWorldPosition, -1400, 0)
 xy = bin_(unreal.MaterialExpressionAdd, mask(wp, 'R', -1250, -60), mask(wp, 'G', -1250, 40), -1100, 0)
 z = mask(wp, 'B', -1250, 200)
-fold = remap(sine(bin_(unreal.MaterialExpressionDivide, xy, scalar('FoldPeriod', 14.0, -1100, 100), -950, 0), -800, 0), 0.55, 1.0, -650, 0)
-slow = remap(sine(bin_(unreal.MaterialExpressionDivide, xy, const(173.0, -1100, 300), -950, 300), -800, 300), 0.7, 1.0, -650, 300)
+fold = remap(sine(bin_(unreal.MaterialExpressionDivide, xy, scalar('FoldPeriod', 38.0, -1100, 100), -950, 0), -800, 0), 0.86, 1.0, -650, 0)
+slow = remap(sine(bin_(unreal.MaterialExpressionDivide, xy, const(173.0, -1100, 300), -950, 300), -800, 300), 0.75, 1.0, -650, 300)
 curtain = bin_(unreal.MaterialExpressionMultiply, fold, slow, -450, 100)
-slat = remap(sine(bin_(unreal.MaterialExpressionDivide, z, scalar('SlatPeriod', 6.0, -1100, 450), -950, 450), -800, 450), 0.35, 1.0, -650, 450)
+slat = remap(sine(bin_(unreal.MaterialExpressionDivide, z, scalar('SlatPeriod', 6.0, -1100, 450), -950, 450), -800, 450), 0.8, 1.0, -650, 450)
 slatv = bin_(unreal.MaterialExpressionMultiply, slat, slow, -450, 450)
 lerp = node(unreal.MaterialExpressionLinearInterpolate, -250, 250)
 MEL.connect_material_expressions(curtain, '', lerp, 'A'); MEL.connect_material_expressions(slatv, '', lerp, 'B')

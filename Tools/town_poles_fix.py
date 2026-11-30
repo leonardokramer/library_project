@@ -16,7 +16,7 @@ POLE_Z = globals().get('POLE_Z', 6.0)     # pivo do poste: calcada no topo Z 10,
 RECUO = globals().get('RECUO', 15.0)      # meio-fio oeste X 1348-1364, leste 2164-2180; postes em 1325 / 2200
 ARM_Z = globals().get('ARM_Z', 545.0)     # base do braco (topo dele no poste fica em ARM_Z + 65*AS)
 AS = globals().get('AS', 1.25)            # escala do braco (lente ~55 cm)
-R = 14.0                                  # raio do poste no alto
+R = 8.0                                   # raio do poste na altura do braco (medido: 8,5 cm); antes 14 deixava a chapa solta
 LENS_LOCAL = (0.0, 195.0, -14.0)          # logo abaixo da lente, no espaco local do braco (medido na foto de baixo)
 
 acts = eas.get_all_level_actors()

@@ -1,0 +1,127 @@
+# Plano das lojas da Main Street (etapas 1–3 do "Plano para passar de 6,5")
+
+Versão 3, 2026-11-30. **Status: v2 aprovada pelo crítico; montagem em andamento (ver "Execução").**
+
+## O problema
+Três críticas sem contexto pararam em 6,5/10 pelo mesmo motivo: a rua parece um **cenário vazio**.
+- As vitrines têm fundo preto: os prédios do Modular Building Set são ocos.
+- Não há nenhum letreiro.
+- A luz tem uma cor só, âmbar.
+
+## A ideia
+Uma Main Street de cidade pequena americana em julho de 1996, às 21h, em declínio.
+- **Uma** loja aberta tarde: o diner.
+- As outras lojas estão fechadas, com luz de vigia. Algumas ficaram vazias, porque o centro está morrendo.
+- O hotel está aceso: hotel não fecha.
+
+Isso é plausível e também serve ao terror: a única janela viva fica do outro lado da rua, bem em frente à livraria.
+
+## Onde (do que se vê da porta da livraria para fora)
+
+| Vitrine (prédio, Y) | Loja | Estado às 21h | Interior (pacote) | Luz (sempre com luminária visível) | Letreiro |
+|---|---|---|---|---|---|
+| E2, em frente à porta (vitrines Y −195 e porta Y −795) | **Rosie's Diner** | **aberto**, uma pessoa nenhuma (balcão vazio, café na chapa) | Double Triangle Diner (balcão, banquetas, mesas com sofá, vitrine de torta, jukebox) | pendentes quentes sobre o balcão + luz fria da cozinha ao fundo | letreiro de chapa pintada sobre a fachada + neon vermelho **"OPEN"** na vitrine (Signage VOL.3/4) |
+| E2, Y −1395 (vidro quebrado) e Y −1995 | **loja vazia** | fechada há anos | sala vazia: caixas de papelão (Scans VOL.5), um balcão velho, jornal no chão, vidro caiado pela metade | nenhuma luz dentro (só o poste de fora) | placa **"FOR LEASE"** colada no vidro (Signage/Decals VOL.1) |
+| W4, vizinho ao sul da livraria (vitrines Y −826 e −1426, porta Y −2026) | **Whitfield Drug** (farmácia) | fechada, luz de vigia | Pharmacy / Drugstore (prateleiras, balcão do farmacêutico) + Grocery VOL.3 (produtos sem marca) | **uma** fluorescente fria acesa ao fundo, a outra apagada | letreiro de chapa "WHITFIELD DRUG" (Signage VOL.5 Letters), a vitrine quebrada vira inteira |
+| E4, esquina da Church St | **Hollis Hardware** (ferragens) | fechada | Stores VOL.1 + racks e prateleiras do King Wash (instalado) | luz de vigia fria fraca | letreiro de chapa velho, com uma letra caída |
+| N1, hotel na esquina da Elm | **lobby do hotel** | aceso (24 h) | Hotel Lobby (recepção, poltronas, abajur) | abajur quente na recepção, arandela na entrada | o neon "HOTEL" que já existe (piscando de leve) |
+| W1 / W6 (longe, na névoa) | **oficina de bicicletas** e **estúdio de foto 1 hora** | fechadas, escuras | Bicycle Repair Shop, Photo Studio (só o primeiro metro, visto pelo vidro) | nenhuma | letreiro pequeno pintado |
+
+## Como montar cada loja
+- **Vitrine:** a vitrine vira a variante de `Store_fronts_interiors` do mesmo modelo (vidro sem fundo, mesmos materiais). A malha original fica guardada numa tag.
+- **Sala** de 5 m de fundo × largura das vitrines × 3,3 m de altura.
+  - Paredes e piso nas cores da loja.
+  - Teto de forro (`SM_Drop_Ceiling` do King Wash).
+- **Móveis:** do pacote da loja, encostados nas paredes. No diner, o balcão fica de frente para a rua.
+- **Luz:** ponto ou retângulo pequeno, **sem sombra** e sem translúcido.
+  - Diner: 2 a 3 luzes.
+  - Lojas fechadas: 1 luz.
+  - Loja vazia: 0.
+- **Script:** `Tools/town_shops.py`, idempotente, rótulos `SH_`, `REVERT` desfaz tudo. Depois rodar o validador.
+
+## Pacotes a instalar pela Fab
+Um por vez: vários de uma vez fazem o editor cancelar os outros.
+1. Double Triangle Diner
+2. Pharmacy / Drugstore
+3. Stores VOL.1
+4. Grocery VOL.3
+5. Signage VOL.3 e VOL.4 Small Town
+6. Signage VOL.5 Letters
+7. Hotel Lobby
+
+Bicycle Repair, Photo Studio e Scans VOL.5 ficam para a fase 2.
+
+Depois de montar, apagar o que não for usado com `Tools/pack_deps.py` + `Tools/pack_trim.ps1`. O disco e a VRAM estão no limite (7,6 de 8 GB).
+
+## Riscos
+- **Desempenho:** a cidade já custa ~15 ms. Teto para as lojas: +1,5 ms na vista do balcão, medido com o `BP_PerfDriver` depois do diner.
+- **Texto:** só nomes de comércio plausíveis, inventados (sem marca real), e "OPEN" / "FOR LEASE". O letreiro de marca de produto da Grocery VOL.3 fica de fora.
+- **Terror:** com o diner aceso a rua fica menos morta. Se isso tirar o clima, o diner pode estar **fechando** (cadeiras viradas sobre as mesas, só a luz do balcão).
+
+## Ordem
+1. Diner, em frente à porta.
+2. Farmácia, vizinha.
+3. Loja vazia.
+4. Hotel.
+5. Ferragens.
+
+Em cada passo: foto à noite (21:00, Simulate), validador e crítico. As de longe (W1/W6) ficam por último e só se ainda faltar.
+
+## Mudanças da versão 2 (pedidas pelo crítico na v1)
+- **Lavanderia no lado leste:** o King Wash (do outro lado da rua, à direita de quem sai da porta) já é uma lavanderia completa, com interior (pacote instalado). As fluorescentes dele acendem em **azul-branco pálido**, com uma lâmpada piscando. Da porta, ficam só **duas** lojas acesas no quadro: o diner e a lavanderia.
+- **Fora do plano:** a oficina de bicicletas e o estúdio de foto.
+- **Diner:** pendentes de sódio quentes sobre o balcão e uma fluorescente branco-esverdeada na cozinha, que **pisca** (emissivo do tubo + luz). O neon "OPEN" é vermelho, de tubo em letra cursiva antiga (não LED), e vaza um pouco de vermelho na calçada (luz pequena e fraca junto do neon). Fica aberto e vazio: a "luz segura" que atrai.
+- **Farmácia:** fluorescente branco-esverdeada fria e um "Rx" desbotado na vitrine.
+- **Cores dos letreiros:**
+  - diner: creme com letras vermelhas;
+  - farmácia: verde-escuro com letras brancas;
+  - ferragens: amarelo-mostarda desbotado com letras pretas e uma letra caída;
+  - o "HOTEL" é o neon que já existe, laranja, piscando de leve.
+- **Brilho na calçada:** o de cada loja é pequeno e macio (luz fraca de raio curto). Cada vitrine acesa ganha uma placa emissiva fraca **atrás do vidro**, para não criar ponto estourado.
+- **Andares de cima:** já há 28 janelas com cortina/persiana e luz fraca, em 3 tons (rodada 3). Entram mais 6 com a persiana baixada **escura**, nas fachadas mais vistas.
+- **Rua:**
+  - 2 jornaleiros (`Newspaper_Stand`, junto do diner e da farmácia);
+  - a caçamba do beco já existe;
+  - sacos de lixo na sarjeta em frente à loja vazia;
+  - papel na calçada.
+  - Sem barbearia (não há poste de barbeiro nos pacotes).
+- **Brilho do asfalto:** corrigido depois das fotos que o crítico viu (normal do asfalto mais suave e reflexo da lente mais macio).
+
+## Execução (2026-11-30)
+- **Mudança pedida pelo usuário:** **nenhuma loja com luz acesa dentro.** Loja acesa às 21h chama atenção demais; o que se vê dentro é só o que a luz da rua alcança pelo vidro. Saíram do plano: o diner aberto, o neon "OPEN", a lavanderia acesa e a fluorescente piscando.
+- **Diner (Double Triangle, fechado), nas vitrines Y −1395 e −795:**
+  - a primeira versão, montada "por caixa", foi reprovada pelo usuário por falta de verossimilhança: garrafa voando, armário pela metade, banco virado para a parede, buraco no teto, parede chapada, nenhum equipamento;
+  - agora é uma **cópia dos 15 m da frente do diner do mapa de demonstração do pacote**, montado pelo artista (691 malhas, 16 decalques e 45 luminárias sem as luzes), girada 90°;
+  - a porta do demo cai exatamente na porta da vitrine;
+  - as luminárias, o cardápio iluminado e o letreiro usam cópias com o emissivo zerado (`/Game/Library/Materials/Town/DinerOff`);
+  - a persiana da porta continua baixada;
+  - script: `Tools/town_shops.py` (carrega o demo como subnível temporário, copia e tira).
+- **Loja vazia "FOR LEASE":** na vitrine em frente à porta da livraria (Y −195), com caixas, balcão velho e entulho.
+- **Lavanderia do King Wash:** só as 3 luminárias de tubo, apagadas.
+- **Luminária queimada:** foi do poste em frente ao diner (leste, Y −1650) para o de Y −3000. Sem isso a vitrine do diner ficava preta.
+- **Desempenho:** sem impacto medido. Vista do balcão: 24–29 ms com as lojas e 23–29 ms sem elas, com o editor recém-aberto.
+- **Falta:**
+  - letreiros (Signage VOL.3 instalado);
+  - farmácia (instalar Pharmacy);
+  - hotel (instalar Hotel Lobby);
+  - ferragens.
+
+## Rodadas 4 e 5 (2026-11-30, críticas com o enquadramento de terror; a rodada 5 foi **APROVADA**)
+- **Pedidos do usuário:**
+  - postes a 55% (`town_critic_fixes.py`) e um deles "morrendo", a 35%;
+  - asfalto mais fosco (`MI_Town_Road` `Roughness Multi` 2,3);
+  - cortinas de contraste baixo (`town_wincurtain.py`: dobras de 38 cm, 0,86–1) e só 15% das janelas acesas, mais fracas;
+  - as persianas cinzas saíram;
+  - o teto da loja vazia foi até o topo da vitrine (Z 394), sem vão;
+  - menos carros: os 4 extras e a van da Main saíram. No lugar: jornais na porta do diner, uma bicicleta velha no poste, uma lixeira de reciclagem, lixo de calçada, uma lixeira tombada e manchas (decalques do DECALS VOL.5).
+- **Neon e letreiros:**
+  - o "RESTAURANT" do Signage VOL.3 na fachada do diner, a 35% e com uma peça apagada, com um brilho vermelho fraco;
+  - os neons do King Wash a 45% e o "OPEN" apagado (`Tools/town_neon_dim.py`, por instância no `L_Town_StripMall`).
+- **Luz da rua dentro das lojas:** uma `RectLight` fraca e fria logo atrás do vidro, inclinada 35° para baixo, como a luz do poste entrando: 80 no diner e 60 na loja vazia. Sem ela as lojas ficavam pretas chapadas (nota 1–3 da crítica).
+- **Nota da rodada 5:** 6 a 9 por vista. O crítico disse: "o clima se sustenta; uma cidade abandonada crível".
+- **Polimento que ficou:**
+  - o neon "RESTAURANT" enquadrado inteiro;
+  - os pendentes do diner um pouco mais escuros;
+  - um brilho no chão das lojas;
+  - a placa "FOR LEASE" e um balcão visível na loja vazia.
+- **Ordem dos scripts:** ... → `town_critic_fixes.py` → `town_poles_fix.py` → `town_shops.py` → `town_neon_dim.py` → `town_perf.py` → `town_validate.py` → `town_save.py`.
