@@ -8,6 +8,9 @@ town_night_fixes e town_alley (eles recriam NP_*/AL_*). Idempotente: apaga os CF
 5. Rua com pouca coisa: mais carros estacionados (modelos diferentes, nos dois meios-fios), lixeiras e banco.
 """
 import unreal, random
+# recria os NP_Fix_* (postes 99a e luzes) antes de converter: sem isso, rodar este script de novo apagava os CF_Pole
+# e nao os refazia (os 99a ja tinham saido na rodada anterior)
+exec(open(r'C:/Users/krame/OneDrive/Documentos/Unreal Projects/library_project/Tools/town_night_fixes.py', encoding='utf-8').read(), {})
 random.seed(1130)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 EAL = unreal.EditorAssetLibrary; MEL = unreal.MaterialEditingLibrary
@@ -122,3 +125,74 @@ for name, x, y, yaw in props:
     if cache[name]:
         put(cache[name][0], (x, y, 10), yaw, name.split('_')[1])
 print('meio-fio', nc, 'amarelo', ny, '| feitos', cnt)
+
+# ================================================================ 2a rodada (2026-11-30)
+# 6. barreiras e cones no fim das ruas (pareciam fim de fase): saem; a rua some na nevoa e o limite do jogador e o
+#    das caixas invisiveis do BP_OutsideFog (BlockEast/North/South).
+nb = 0
+for a in eas.get_all_level_actors():
+    if a.get_actor_label().startswith(('SX_Block_', 'SX_Cone_')):
+        eas.destroy_actor(a); nb += 1
+# 7. calcada da Main terminando "seca" nas ruas transversais: meio-fio de retorno na face do fim (mesma peca, girada)
+CURB = unreal.load_asset('/Game/BUILDINGS/VOL13_Sidewalks/Meshes/SM_GS_Sidewalk_400_05a') or \
+    [a for a in eas.get_all_level_actors() if a.get_actor_label().startswith('ST_CurbA_')][0].static_mesh_component.static_mesh
+ENDS = [(-6700, -1), (3300, 1), (4100, -1)]      # (Y da ponta da calcada, lado da rua: -1 = rua em -Y)
+for ye, sd in ENDS:
+    for x0, x1 in ((1047, 1364), (2164, 2481)):
+        a = put(CURB, ((x0 + x1) / 2.0, ye + sd * 8, 0), 90.0, 'CurbReturn')
+        o, e = a.get_actor_bounds(False)
+        sc = a.get_actor_scale3d(); k = (x1 - x0) / (2 * e.x)
+        a.set_actor_scale3d(unreal.Vector(sc.x, sc.y * k, sc.z))
+        a.static_mesh_component.set_material(0, g)
+        o, e = a.get_actor_bounds(False); p = a.get_actor_location()
+        # encosta na ponta da calcada (sem sobrepor) e alinha o topo com a calcada (Z 10)
+        a.set_actor_location(unreal.Vector(p.x + ((x0 + x1) / 2.0 - o.x), p.y + (ye + sd * e.y - o.y), p.z + (10 - (o.z + e.z))), False, False)
+# 8. fachadas em volta escuras: mais janelas de cima acesas, fracas e esparsas (o vidro e a luminaria)
+# o brilho chapado bege (0,6) virava "retangulo solto" na critica: mais fraco e mais quente, como abajur atras de cortina,
+# em 3 tons; o MI_MS_WinLit_Dim (usado tambem pelo town_night_fixes) entra como um deles
+def win_mi(name, col, inten):
+    path = '/Game/Library/Materials/Town/' + name
+    if not EAL.does_asset_exist(path):
+        EAL.duplicate_asset('/Game/Library/Materials/Town/MI_MS_WinLit_Dim', path)
+    m = unreal.load_asset(path)
+    MEL.set_material_instance_vector_parameter_value(m, 'Color', unreal.LinearColor(*col))
+    MEL.set_material_instance_scalar_parameter_value(m, 'Intensity', inten)
+    MEL.update_material_instance(m); EAL.save_asset(path, False)
+    return m
+
+
+TONES = [win_mi('MI_MS_WinLit_Warm', (1.0, 0.50, 0.20, 1), 0.30), win_mi('MI_MS_WinLit_Amber', (0.95, 0.66, 0.32, 1), 0.22)]
+lit = unreal.load_asset('/Game/Library/Materials/Town/MI_MS_WinLit_Dim')
+MEL.set_material_instance_vector_parameter_value(lit, 'Color', unreal.LinearColor(0.95, 0.58, 0.30, 1))
+MEL.set_material_instance_scalar_parameter_value(lit, 'Intensity', 0.26)
+MEL.update_material_instance(lit); EAL.save_asset('/Game/Library/Materials/Town/MI_MS_WinLit_Dim', False)
+TONES.append(lit)
+cand = []
+for a in eas.get_all_level_actors():
+    l = a.get_actor_label()
+    if not l.startswith('DB_') or not isinstance(a, unreal.StaticMeshActor):
+        continue
+    o, e = a.get_actor_bounds(False)
+    if o.z < 380 or abs(o.y) > 3200:
+        continue
+    c = a.static_mesh_component
+    idx = [i for i in range(c.get_num_materials()) if c.get_material(i) and c.get_material(i).get_name() in ('M_Town_WindowDark', 'MI_MS_WinLit_Dim', 'MI_MS_WinLit_Warm', 'MI_MS_WinLit_Amber')]
+    if idx:
+        cand.append((l, a, idx))
+cand.sort(key=lambda t: t[0])
+rnd = random.Random(1996)
+import re
+LITW_KEEP = re.findall(r"'(DB_[^']+)'", re.search(r"LITW = \(([^)]*)\)", open(r'C:/Users/krame/OneDrive/Documentos/Unreal Projects/library_project/Tools/town_night_fixes.py', encoding='utf-8').read()).group(1))
+DARK = unreal.load_asset('/Game/Library/Materials/Town/M_Town_WindowDark')
+nw = 0
+for l, a, idx in cand:
+    r1, r2 = rnd.random(), rnd.random()          # sempre os dois sorteios: a escolha nao depende de rodadas anteriores
+    if r1 < 0.4:
+        tone = TONES[int(r2 * len(TONES))]
+        for i in idx:
+            a.static_mesh_component.set_material(i, tone)
+        nw += 1
+    elif l not in LITW_KEEP:
+        for i in idx:
+            a.static_mesh_component.set_material(i, DARK)
+print('2a rodada: barreiras', nb, '| janelas acesas', nw, 'de', len(cand), '| feitos', cnt)
