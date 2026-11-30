@@ -196,3 +196,15 @@ for l, a, idx in cand:
         for i in idx:
             a.static_mesh_component.set_material(i, DARK)
 print('2a rodada: barreiras', nb, '| janelas acesas', nw, 'de', len(cand), '| feitos', cnt)
+# 9. (3a rodada) fachadas pretas: o cone das luzes de poste abre um pouco para a luz rasante pegar o tijolo das fachadas
+#    (a mesma luz da luminaria, sem luz de preenchimento). Antes 35/65 graus.
+nl = 0
+for a in eas.get_all_level_actors():
+    l = a.get_actor_label()
+    if (l.startswith('PR_StreetLight_') or (l.startswith('NP_Fix_') and l.endswith('PoleLight'))) and isinstance(a, unreal.SpotLight):
+        c = a.get_component_by_class(unreal.SpotLightComponent)
+        c.set_editor_property('inner_cone_angle', 42.0); c.set_editor_property('outer_cone_angle', 79.0)
+        # reflexo da lente no asfalto molhado virava uma estrela pontual (3a critica): fonte maior e especular mais fraco
+        c.set_editor_property('source_radius', 22.0); c.set_editor_property('specular_scale', 0.45)
+        nl += 1
+print('3a rodada: cones abertos', nl)
