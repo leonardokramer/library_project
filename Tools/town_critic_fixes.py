@@ -64,11 +64,12 @@ for a in acts:
     ny += near; nc += 1
 
 # ---------------------------------------------------------------- 2/3. postes 99a -> madeira + cobra
-def wood_pole(label_old, x, y, yaw, light_label):
+def wood_pole(label_old, x, y, yaw, light_label, make_pole=True):
     old = byl.get(label_old)
     if old:
         eas.destroy_actor(old)
-    p = put(POLE, (x, y, 6.0), yaw, 'Pole')
+    if make_pole:
+        p = put(POLE, (x, y, 6.0), yaw, 'Pole')
     import math
     dx, dy = -math.sin(math.radians(yaw)), math.cos(math.radians(yaw))     # +Y local do braco no mundo
     h = put(ARM, (x + dx * R, y + dy * R, ARM_Z), yaw, 'PoleArm', AS)
@@ -81,12 +82,18 @@ def wood_pole(label_old, x, y, yaw, light_label):
 
 
 # todos os NP_Fix_* de 99a (esquinas da Elm e da Church St, estacionamento); o do lote vai para a borda
-MOVE = {'NP_Fix_LotPole': (2430, -3350, -90)}       # borda do lote junto a calcada, braco para +X (dentro do lote)
+MOVE = {'NP_Fix_LotPole': (2430, -3350, -90)}
+SNAP = {'NP_Fix_ElmNEPole': 'TR_SpanPoleE'}       # borda do lote junto a calcada, braco para +X (dentro do lote)
 for l, a in list(byl.items()):
     if l.startswith('NP_Fix_') and isinstance(a, unreal.StaticMeshActor) and a.static_mesh_component.static_mesh             and a.static_mesh_component.static_mesh.get_name() == 'SM_Light_Set_99a':
         p = a.get_actor_location()
         x, y, yaw = MOVE.get(l, (p.x, p.y, a.get_actor_rotation().yaw))
-        wood_pole(l, x, y, yaw, l + 'Light')
+        # 2026-12-01 (usuario: 'juncao de dois postes na esquina do sinaleiro'): na esquina NE da Elm o braco vai no
+        # proprio poste do semaforo (TR_SpanPoleE, mesma malha), sem um segundo poste a 75 cm dele
+        sp = byl.get(SNAP.get(l, ''))
+        if sp:
+            x, y = sp.get_actor_location().x, sp.get_actor_location().y
+        wood_pole(l, x, y, yaw, l + 'Light', make_pole=not sp)
 
 # ---------------------------------------------------------------- 4. passagem: arandela perto da rua
 src, srcl = byl.get('NP_Fix_PassageLamp'), byl.get('NP_Fix_PassageLampLight')

@@ -386,3 +386,20 @@ Servidor `unreal-mcp` em `http://127.0.0.1:8000/mcp` (configurado em `.mcp.json`
 - Para chamar nós de outro BP (`Class|BPX|...`), o BP precisa de uma variável daquele tipo (criei `EndingRef` no `BP_LibrarySystem`, `BP_Customer` e `WBP_Row` só por isso).
 - **Testar no PIE pelo Python:** `UnrealEditorSubsystem.get_game_world()` + `GameplayStatics.get_all_actors_of_class`; `actor.call_method('Func', (args,))` chama funções de BP (as saídas voltam em tupla, com os parâmetros por referência no começo); widgets por `unreal.ObjectIterator(classe)` filtrando `get_world()`. Variáveis não editáveis na instância (ex.: `HeldBooks` do jogador) não aceitam `set_editor_property`. `slomo` pelo `execute_console_command(W, 'slomo 0.03')` deixa ver sequências rápidas.
 - `unreal.Rotator(a, b, c)` no Python é (roll, pitch, yaw): use nomes.
+
+## Aprendizados de 2026-12-01
+- **Ache o nome de um nó antes de escrever:** `BlueprintTools.find_node_types(graph, 'trecho')` lista os nomes válidos (ex.:
+  `Class|PrimitiveComponent|GetOwnerNoSee`; o read-back mostra `(|GetbOwnerNoSee ...)`, que não serve para escrever).
+- **Não existem para escrita:** `Math|Vector|VSize` (use `Math|Vector|Distance(Vector)`), `Math|Boolean|NotEqual(Boolean)`
+  (use `(not (== a b))`), `Rendering|GetOwnerNoSee`.
+- **`Collision|BreakHitResult` ao escrever:** a 1ª saída é `bBlockingHit`, a 4ª é `Distance`: `(bind (_hit _ini _t _dist) (Collision|BreakHitResult h))`.
+  (No read-back aparece como se a 1ª fosse a posição.)
+- **`Pawn|GetControlRotation` / `Pawn|SetControlRotation`** são do Controller: o DSL não liga o `self` do getter puro (erro
+  "self is not a Controller"). Ligue depois com `get_node_infos` + `connect_pins(saida.pin_id, entrada.pin_id)` e recompile.
+- **Função reescrita que falha fica vazia** (`EMPTY` no `dsl_run`): corrija na hora, o jogo roda com ela vazia.
+- **Print do PIE:** `execute_console_command(world, 'Shot')` grava em `Saved/Screenshots/WindowsEditor/ScreenShotNNNNN.png`
+  (o `HighResShot` saiu preto).
+- **Pegar um livro de verdade no PIE:** posicione o jogador, mire com `SetControlRotation` (a câmera só vira no quadro
+  seguinte: chame duas vezes), confira `TraceBook` e chame `OnInteractPressed`. O `HeldBooks` não aceita escrita pelo Python.
+- **Achar o objeto de um defeito visual na cidade:** cabos podem ser `SplineMeshComponent` dentro de BPs dos pacotes
+  (`BP_SplineTool_Deformation`), não `CableActor` nem `StaticMeshActor`: procure atores não-StaticMesh pela caixa.

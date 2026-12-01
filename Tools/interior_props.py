@@ -7,6 +7,7 @@ FBX = r'C:\Users\krame\OneDrive\Documentos\Unreal Projects\library_project\Saved
 MESH = '/Game/Library/Meshes/Town'
 MAT = '/Game/Library/Materials/Town'
 MEL = unreal.MaterialEditingLibrary
+DOORMAT = '/Game/MERIDIAN/VOL31_14WidowSt/Meshes/NN/SM_Doormats_NN_01b'
 
 def log(*a):
     with open(LOG, 'a') as f:
@@ -59,7 +60,11 @@ def run():
         a.static_mesh_component.set_editor_property('can_ever_affect_navigation', False)
         return a
     put('SM_ReturnCart', (955, -70, 10), 0, 'ReturnCart')
-    m = put('SM_DoorMat', (978, 207, 10.2), 0, 'DoorMat')
+    # capacho: fibra trancada gasta do Meridian (14 Widow St), sem texto; o SM_DoorMat liso ficou feio (2026-12-01)
+    m = eas.spawn_actor_from_object(unreal.load_asset(DOORMAT), unreal.Vector(978, 207, 11.0), unreal.Rotator(roll=0, pitch=0, yaw=90))
+    m.set_actor_scale3d(unreal.Vector(1.6, 1.6, 1.0))
+    m.set_actor_label('Prop_Entrance_DoorMat'); m.set_folder_path('Props/Entrance')
+    m.static_mesh_component.set_editor_property('can_ever_affect_navigation', False)
     m.static_mesh_component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
     unreal.EditorLoadingAndSavingUtils.save_packages([p for p in list(unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()) + list(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()) if p.get_name().startswith('/Game/Library')], True)  # so o que e nosso (nunca Stationer/pacotes)
     log('done')

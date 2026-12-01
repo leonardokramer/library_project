@@ -42,12 +42,47 @@ Status (2026-11-30): **montado e testado no PIE por partes; falta o teste do usu
 - **Livro "Door":** agora numa fileira do meio (100–165 cm do piso, térreo ou mezanino), **deitado**, capa para cima, com os ~26 cm da fileira liberados (os livros vizinhos somem para Z −6000), sem nada em cima.
 - **Erro ao parar o PIE** (`FixOneBook` com malha destruída): `BP_CustomerMH.FixBooks` agora só roda com a malha válida.
 
-## PRÓXIMA SESSÃO: ajustes pedidos pelo usuário (2026-11-30, não feitos, limite de uso)
-1. **Luzes não piscaram no susto da mesa:** o Diretor arma o A pelo `ScareManager.ArmIt` (fora do sorteio), e a zona escura do mezanino não ligou: o monstro ficou parado com a luz acesa. Descobrir quem liga a `DarkZone` nos outros sustos (o `Pick`/`ArmIt` do Manager, o `bUseZone` do B, o `OnSpawned`) e ligar o mesmo no A. Fluxo em que apareceu: o jogador atendeu o Mars antes de ver o livro; o pedido do mezanino seguinte já força a subida.
-2. **Empurrão na escada:** o `P6` dispara com o jogador a < 230 cm **2D** do Estranho, mesmo na escada acima dele; ele "corre" até o jogador (lerp `PushA`→`PushB`) e a queda na escada atravessou a parede. Exigir jogador no térreo (`|dz|` < 60), < ~150 cm e de frente; limitar o avanço do empurrão.
-3. **Pernas cruzando na caminhada de costas:** a animação é `MH_MF_*` num corpo masculino largo. Abrir as coxas pelos aditivos do `MH_ABP_Customer` (`R_thL`/`R_thR`, com `FloatAlpha` 1, como já é feito na cabeça no `LookStep`).
+## Ajustes de 2026-12-01 (pedidos no fim de 2026-11-30; feitos e conferidos no PIE; falta o teste do usuário)
+1. **Luzes no susto da mesa:** o `ScareA_MesaLeitura` estava com `bUseZone` falso e sem `DarkZone`. Agora usa
+   `bUseZone` + `DarkZone_Mezanino` (0,3, igual aos outros sustos do mezanino). Conferido no PIE: com o A nascido, a zona
+   fica com `Users=1`.
+2. **Empurrão na escada:** o `P6` agora exige o livro "Door" na mão, distância 2D < `ConfrontDist` (**150**, editável),
+   diferença de altura entre −60 e 60 cm (mesmo andar) e o jogador **de frente** para o Estranho (produto do forward
+   com a direção > 0,5 × distância, ~60°). Como a distância é menor, o avanço do empurrão (`PushA`→`PushB`) fica em no
+   máximo ~80 cm. Conferido no PIE com o livro pego pelo `OnInteractPressed`: de costas a 120 cm não dispara; de frente a
+   200 cm não dispara; de frente a 120 cm dispara e a sequência roda até a porta reabrir.
+3. **Pernas cruzando na caminhada de costas:** o `LookStep` (estágio 6) também põe `R_thL` = (0, `LegSpread`, 0) e
+   `R_thR` = (0, −`LegSpread`, 0) no `MH_ABP_Customer` (aditivo, `FloatAlpha` 1). `LegSpread` **5** (editável).
+   Medido no PIE (distância lateral entre `foot_l` e `foot_r`): 0 → 5–10 cm (quase cruzando); 5 → 17–20 cm.
+   Pitch positivo na coxa esquerda abre.
+4. **Capacho da entrada:** trocado pela `SM_Doormats_NN_01b` do Meridian (14 Widow St; fibra trançada gasta, com borda,
+   sem texto), yaw 90, escala (1,6; 1,6; 1), Z 11 (`Tools/interior_props.py`). A `01d` foi descartada (escrito
+   "WELCOME"). Foto antes/depois: `Saved/TownShots/capacho_antes_depois.jpg`.
 
-4. **Capacho da entrada** (`Props/Entrance`, feito por `Tools/interior_props.py`): textura de nuvem marrom borrada, fica feio. Trocar por um material de capacho de fibra/borracha com borda (pacote ou textura própria), com foto antes/depois.
+**Ainda pendente:** o corpo do Estranho continua o do Otávio (as medidas por `set_body_constraints` não pegaram).
+**Teste no PIE:** para pôr o livro "Door" na mão, posicione o jogador 60 cm à frente dele (lado do corredor), mire com
+`SetControlRotation` e chame `OnInteractPressed` (o `HeldBooks` não aceita escrita pelo Python). Segure a caminhada com
+`setwalk 30` (`Tools/pie_ending.py`), senão os 2 min acabam durante o teste e ele sai pela porta (estágio 9).
+
+## Segunda rodada de 2026-12-01 (depois do teste do usuário, "tá quase perfeito"; conferida no PIE; falta o teste do usuário)
+1. **Livro "Door" cortado pela coluna da estante:** o `MakeDoorBook` agora só aceita um candidato se a fileira estiver
+   cheia em volta da área do livro deitado. Deitado, o livro ocupa ~27 cm **ao longo da fileira** (o `forward` do livro
+   em pé aponta ao longo da fileira, não para fora). A checagem pede, na mesma altura (±6) e profundidade (±10):
+   ≥ 4 livros entre 3 e 28 cm (`GM`: sem coluna no meio), ≥ 1 entre 30 e 50 cm (`GL`) e ≥ 1 entre −20 e −4 cm (`GR`),
+   além dos ≥ 4 de mesmo título a 90 cm. São até 40 tentativas, procurando só na lista do gênero (`BList`).
+   Medido no PIE: em 20 sorteios, nenhum traço (complexo, ignorando livros) bateu em nada dentro da área do livro; antes,
+   1 em 10 batia. Custo: ~0,9 s de travada única no momento em que o Estranho pega o livro (igual a antes).
+2. **Empurrão perto da escada:** o empurrão continua sempre acontecendo (pedido do usuário: não fazer o jogador esperar).
+   O `StartConfront` testa a queda com a função nova `FallFree(S, D)`: dois `LineTraceByChannel` (Visibility, a 60 e a
+   20 cm abaixo do centro do jogador, de 45 a 200 cm na direção da queda) e devolve o espaço livre. Se a direção natural
+   (do Estranho para o jogador) tiver < 175 cm livres, o jogador é posto na linha do caminho do Estranho (Y dele) e cai
+   ao longo de ±X, para longe dele. Se ainda faltar espaço, recua para perto dele (no mínimo a 50 cm). Variáveis:
+   `FreeDist`, `FallS`, `FallD`. Conferido no PIE: entre o Estranho e a escada, o espaço livre era 45 cm e a queda foi
+   para a linha Y 185, deitado para leste. `FallFree` dá 200 em área aberta, 81 contra o balcão e 93 contra a escada.
+3. **Braço atravessando o corpo ao olhar para baixo segurando livro:** a pose de segurar é fixa e o corpo inclina com a
+   câmera, então perto de −80° o braço entrava no peito. Agora o `BP_LibraryCharacter.MHSync` limita a câmera a
+   **−62°** enquanto há livros na mão (aproxima 20 % por quadro, sem tranco). Sem livros, o limite de antes (−70°)
+   continua. Conferido por print do PIE.
 
 ## Valores (instância/CDO do `BP_DemoEnding`)
 `StartDay` 7, `NightMin` 1140 (19:00), `HoldAt` 1305 (21:45), `WalkDur` 120 s (caminhada de costas do balcão até

@@ -239,3 +239,13 @@ As três críticas concordam: o clima (névoa, poças de luz, asfalto molhado) f
 **Ordem sugerida:** 1 → 2 → 3 (as três juntas tiram a sensação de "rua morta" vista da porta), depois 4 e 5, e a 6 se ainda faltar vida.
 **Decisões do usuário antes de montar:** quais lojas cada prédio vira (nomes dos letreiros); se o neon "OPEN" pode (é texto, mas faz sentido); quantas vitrines acesas (uma cidade de terror pode ter poucas).
 **Desempenho:** interiores e letreiros são malhas leves; a luz de dentro de cada loja é 1 luz pequena (sem sombra). Medir com o `BP_PerfDriver` depois da etapa 1.
+
+## Ajustes de 2026-12-01 (pedido do usuário; conferidos por foto)
+- **Poste duplo na esquina NE da Elm:** o `CF_Pole_4` (poste de madeira com braço cobra) ficava a 75 cm do
+  `TR_SpanPoleE` (poste do semáforo). Ele saiu e o braço (`CF_PoleArm_4`) e a luz (`NP_Fix_ElmNEPoleLight`) foram para
+  o poste do semáforo (a mesma malha, `SM_Electric_Poles_Set_01a`). O `Tools/town_critic_fixes.py` faz isso sozinho
+  agora (`SNAP`).
+- **Fios voando:** dois cabos de spline do King Wash (`BP_SplineTool_Deformation` e `…2` no `L_Town_StripMall`, Z ~956)
+  iam até um poste que não veio com o King Wash quando ele mudou de lugar. Foram apagados. As 8 fiações casa–poste
+  (`SM_Telephone_Pole_01d` nos `L_Town_House_A..H`) também saíram: o telhado some na névoa e o fio fino continuava
+  visível, parecendo solto no céu. Fotos em `Saved/TownShots/poste_*_depois.png` e `fio_1.png`.
