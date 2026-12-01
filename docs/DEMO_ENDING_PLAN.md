@@ -123,6 +123,42 @@ Sequência de prints (câmera lenta 0,25): `Saved/TownShots/cena_final_sequencia
   (saturação 0,25, valor 0,78/0,70), pupila 0,5, córnea vítrea (0,02). Foto: `Saved/TownShots/rosto_antes_depois.jpg`.
 - Prints da pegada e da corrida: `Saved/TownShots/cena_final_pegada.jpg`.
 
+## Tela do PC dá a dica e noite mais clara (2026-12-01, pedido do usuário; conferido no PIE; falta o teste do usuário)
+- **Olho na tela do computador:** quando o diretor quer avisar, a tela do `Computer_Counter` pisca, mostra o olho vermelho
+  da capa do "Make a Wish" e volta ao sistema (~4 s: pisca 0,45 s, preto, olho 2,85 s pulsando, pisca entre olho e
+  sistema, preto, sistema). Dispara **uma vez** em cada momento, **só quando a tela está à vista** (`PCInView`: câmera
+  olhando para a tela com produto escalar > 0,8, a < 9 m, nada no meio e sistema fechado, cursor do mouse escondido):
+  1. "Make a Wish" entrou na lista (estágios 1–3). Se o jogador abriu o sistema antes, dispara quando ele fecha e olha a tela.
+  2. O Estranho pegou o livro no balcão (estágio 6).
+- **Depois do teste do usuário (mesmo dia; conferido no PIE):** o olho demorava a aparecer depois da pegada (o jogador
+  olhava o Estranho, e a tela ficava fora dos ~37° exigidos). Agora:
+  - a tela conta como à vista no canto do olho (produto escalar > 0,55);
+  - o Estranho pega o livro ~0,5 s depois do pedido aberto (`P5`: `TakeT` > 0,3, antes 2,5);
+  - se o sistema estiver aberto na pegada, `EyeClose` o fecha na cara do jogador (`BP_LibraryCharacter.CloseUI`), que vê o
+    Estranho saindo de ré e a tela piscar;
+  - o olho do "Make a Wish" espera 4 s desde que o livro entrou na lista (`EyeHold`/`EyeHoldStep`), senão rodava ainda
+    debaixo da tela "Dia N" no começo do teste.
+  - Medido: pedido → pegada → sistema fechado → olho em ~0,4 s; o primeiro olho a 4 s do início.
+  - `bQuickTest` **desligado** (pedido do usuário): o teste volta a começar à noite com o primeiro cliente pedindo o Mars.
+- **Funções novas:** `EyeTick` (no Tick, depois do `SeqStep`) chama `EyeInitMID` (MID no slot 1 do `PCActor`), `EyeHoldStep`,
+  `EyeClose`, `EyeArm` e `EyePlay`; `PCInView` decide se a tela está à vista. Variáveis: `PCActor` (instância = `Computer_Counter`), `ScreenPos`
+  (−506, 252, 162), `SysTex`/`EyeTex`, `EyeT` (−1 = parado), `EyeDt`, `EyeInit`, `EyeWishDone`, `EyeStrDone` (`EyeT` e os
+  dois `Done` são editáveis por instância só para teste). Troca pelos parâmetros `Emissive Mask` (textura, no MID) e
+  `Emissive Intensity` (`SetScalarParameterValueOnMaterials` no componente).
+- **Tela parada refeita:** `T_PCScreen_System` copia o `WBP_LibrarySystem` em 4:3 (barra azul "Sistema de Biblioteca -
+  Atendimento", coluna BIBLIOTECA com LIVROS/CLIENTES/EMPRÉSTIMO/DEVOLUÇÃO, lista de livros, painel de detalhes, barra
+  "Pronto"), com a fonte Roboto do motor. A antiga `T_ComputerScreen` (BIBLIOTECA.EXE) ficou sem uso. As duas texturas
+  saem de `Tools/pc_screen_png.ps1` (PNGs em `Tools/covers/`; o .ps1 precisa de BOM UTF-8 no PowerShell 5.1, por causa
+  das setas e dos acentos).
+- **Noite mais clara:** o `NightPP` do `LightRig` estava com exposição 0 na instância (o aprovado era 0,35, no BP). Agora
+  é 0,5 no BP e na instância (+0,5 EV, ~40 % mais claro do que o usuário testou).
+- **Armadilhas do DSL desta rodada:** chamada de função própria com argumento precisa do nome
+  (`(CallFunction|WalkStep :Dt DeltaSeconds)`); sem o nome, o valor vai para o `self`, o nó falha e o EventGraph inteiro
+  fica vazio. O read-back mostra `Class|BPMonsterStand|WalkStep` e `Math|Vector|vector-vector`, que não servem para
+  escrever: use `CallFunction|WalkStep`, `-` e `*`. Função recém-criada com parâmetro não aceitou nem o argumento com nome
+  na mesma sessão; passe o valor por variável (`EyeDt`). Em `SetTextureParameterValue` e
+  `SetScalarParameterValueOnMaterials`, use argumentos com nome (`:self`, `:ParameterName`, `:Value`/`:ParameterValue`).
+
 ## Valores (instância/CDO do `BP_DemoEnding`)
 `StartDay` 7, `NightMin` 1140 (19:00), `HoldAt` 1305 (21:45), `WalkDur` 120 s (caminhada de costas do balcão até
 X 1010), distância do confronto 230 cm, tempos do confronto em `SeqA`/`SeqB` (empurrão 0,35 s, estrondo 1,0 s, voo
