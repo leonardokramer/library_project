@@ -84,6 +84,45 @@ Status (2026-11-30): **montado e testado no PIE por partes; falta o teste do usu
    **−62°** enquanto há livros na mão (aproxima 20 % por quadro, sem tranco). Sem livros, o limite de antes (−70°)
    continua. Conferido por print do PIE.
 
+## Cena final cinematográfica (2026-12-01, pedido do usuário; substitui empurrão, queda e voo; testada no PIE)
+O usuário não gostou do puxão para fora, da porta aberta tempo demais e da câmera tremendo no chão. Agora, ao chegar
+perto do Estranho com o livro "Door" na mão (`P6`: mesmo andar, |dz| < 60, distância 2D < `ConfrontDist` **200**, sem
+exigir estar de frente), o estágio 7 vira uma cena sem controle:
+| `SeqT` | O que acontece | Função |
+|---|---|---|
+| 0 | `SetIgnoreMoveInput`/`SetIgnoreLookInput` ligados; Estranho para (yaw 180, montage de ré parada) | `StartConfront` |
+| 0–0,9 | jogador desliza até 125 cm a oeste dele (`PushA`→`PushB`, ease); a câmera mira a cabeça dele (`RInterpTo` 3,5) a cena toda | `CamStep` |
+| 0,9–2,6 | cabeça desce devagar para o livro (nod 28, turn −6) | `HeadStep` |
+| 2,6–4,2 | cabeça sobe para o rosto do jogador (nod −12) | `HeadStep` |
+| 4,2–6,0 | cabeça inclina de lado (tilt 24) e fica encarando | `HeadStep` |
+| 6,0–6,22 | puxa o livro: sai do `HeldBooks`, voa até cima do "Make a Wish" na mão dele e é preso a ele | `GrabBook`, `SnapBook` |
+| 6,5 | porta abre rápido (`OpenTo` 95, 8), barreira ligada, montage de ré a 2,5× | `RunStart` |
+| 6,8–8,2 | corre de costas aos trancos (12 fps, aceleração quadrática, tremida lateral) até X 1500 | `RunStep` |
+| X > 1230 | **a porta bate na hora** e ele some com os livros | `SlamNow` |
+| bater + 1,6 s | a porta reabre devagar (0,35) | `SeqB` |
+| bater + 4,5 s | controle de volta, barreira desligada, `bDoorBusy`, livros e Estranho removidos, estágio 8 | `EndScene` |
+
+Eixos aditivos da cabeça (`R_neck` 40 %, `R_head` 60 %, espaço do componente do MetaHuman), medidos no PIE:
+**roll + = baixa a cabeça**, **pitch = inclina de lado**, **yaw + = vira para a direita dele**. Variáveis novas:
+`HNod`, `HTilt`, `HTurn`, `SlamT`. `FlyInit`/`FlyStep`/`FlyEnd`/`FallFree` ficaram sem uso (versão antiga).
+Sequência de prints (câmera lenta 0,25): `Saved/TownShots/cena_final_sequencia.jpg`.
+
+## Ajustes da cena final (2026-12-01, depois do teste do usuário; conferidos no PIE)
+- **Pegada brusca:** o livro voa da mão do jogador para a dele em 0,08 s (era 0,22).
+- **Empilhado certo:** o eixo da espessura do livro é o X local (centrado, ±3,27 cm), e na mão o `forward` aponta para
+  baixo. O "Door" vai para `posição do Wish − forward × 6,6` com a mesma rotação e preso a ele. Medido: 6,60 cm acima,
+  0,00 de desvio lateral, rotações iguais (antes usava o `up`, e o segundo livro ficava torto).
+- **Corrida mais rápida:** porta abre em 6,1 s (velocidade 14), ele corre de 6,3 s em 0,75 s até X 1500 (montage de ré a
+  4×, `GlobalAnimRateScale` 2,5). A porta bate sozinha (`Slam`) assim que ele passa de X 1230.
+- **Atalho de teste `bQuickTest`** (instância do `DemoEnding`, **ligado e salvo: ESTADO DE TESTE**): no primeiro `Poll`,
+  `QuickStart` põe o "Make a Wish" no balcão (`PlaceAt` na `CounterZone`), zera os clientes (`SetMaxCustomers 0`) e vai
+  direto para o estágio 4; o Estranho entra em segundos. O livro "Door" ainda é sorteado numa estante quando ele sai.
+- **Estranho mais uncanny (aparência):** `Tools/stranger_uncanny.py` edita os MIs do `MH_Stranger` (fora do git; rode
+  de novo depois de cada rebuild do MetaHuman; `off` volta ao bake). Pele pálida, dessaturada (−0,45), valor 1,12, tom
+  (0,93; 0,96; 0,90), rugosidade ×0,72, especular ×1,25, espalhamento ×1,5 (cera). Olhos: íris 1,16× e desbotadas
+  (saturação 0,25, valor 0,78/0,70), pupila 0,5, córnea vítrea (0,02). Foto: `Saved/TownShots/rosto_antes_depois.jpg`.
+- Prints da pegada e da corrida: `Saved/TownShots/cena_final_pegada.jpg`.
+
 ## Valores (instância/CDO do `BP_DemoEnding`)
 `StartDay` 7, `NightMin` 1140 (19:00), `HoldAt` 1305 (21:45), `WalkDur` 120 s (caminhada de costas do balcão até
 X 1010), distância do confronto 230 cm, tempos do confronto em `SeqA`/`SeqB` (empurrão 0,35 s, estrondo 1,0 s, voo
