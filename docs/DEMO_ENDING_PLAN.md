@@ -123,6 +123,14 @@ Sequência de prints (câmera lenta 0,25): `Saved/TownShots/cena_final_sequencia
   (saturação 0,25, valor 0,78/0,70), pupila 0,5, córnea vítrea (0,02). Foto: `Saved/TownShots/rosto_antes_depois.jpg`.
 - Prints da pegada e da corrida: `Saved/TownShots/cena_final_pegada.jpg`.
 
+## Luzes piscando na cena final (2026-12-02, depois do teste do usuário, "tá beeeem legal"; conferido no PIE)
+- Do momento em que o Estranho inclina a cabeça (`SeqT` 4,2) até a porta bater, **todas as luzes da loja piscam**
+  (`FlickA` → `BP_LightRig.FlickerZone` centro (0, 0, 400), meia-caixa (1600, 1000, 700), chance 0,5, duração 999).
+- Quando a porta bate (`bFlyGone`), `FlickB` chama `RestoreAll`: tudo aceso normal enquanto a porta reabre e o jogador sai.
+- Ambas são chamadas no fim do `SeqStep` (flags `FlickOn`/`FlickOff`). Medido: ~30 % das 142 luzes apagadas a cada
+  instante do piscar; depois da batida, 0 apagadas e estágio 8.
+- DSL: getter de variável própria com `b` é `Variables|Default|GetFlyGone` (sem o `b`); `(|GetbFlyGone)` só serve entre classes.
+
 ## Tela do PC dá a dica e noite mais clara (2026-12-01, pedido do usuário; conferido no PIE; falta o teste do usuário)
 - **Olho na tela do computador:** quando o diretor quer avisar, a tela do `Computer_Counter` pisca, mostra o olho vermelho
   da capa do "Make a Wish" e volta ao sistema (~4 s: pisca 0,45 s, preto, olho 2,85 s pulsando, pisca entre olho e
