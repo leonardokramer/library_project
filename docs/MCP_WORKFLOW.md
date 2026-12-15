@@ -403,3 +403,15 @@ Servidor `unreal-mcp` em `http://127.0.0.1:8000/mcp` (configurado em `.mcp.json`
   seguinte: chame duas vezes), confira `TraceBook` e chame `OnInteractPressed`. O `HeldBooks` não aceita escrita pelo Python.
 - **Achar o objeto de um defeito visual na cidade:** cabos podem ser `SplineMeshComponent` dentro de BPs dos pacotes
   (`BP_SplineTool_Deformation`), não `CableActor` nem `StaticMeshActor`: procure atores não-StaticMesh pela caixa.
+
+## Aprendizados de 2026-12-02 (caçadora)
+- ⚠️ `unreal.AutomationLibrary.take_high_res_screenshot` chamado pelo vigia trava o editor para sempre (thread do jogo parada).
+  Para fotos, use `Tools/town_shot.py` (`run([...], w, h, delay)`), que enfileira `HighResShot` no tick do Slate.
+- Material de MetaHuman trocado na instância ou no asset do rosto volta ao original em jogo: troque o **pai** do MI da montagem.
+- Detalhes da API de corpo/roupa do MetaHuman por Python no [HUNTER.md](HUNTER.md).
+- **`SetLeaderPoseComponent` feito pelo Python do editor não é salvo no mapa:** no Play a peça volta à pose de montagem. Use um ator que faça a ligação no BeginPlay (`/Game/Library/Characters/HunterProps/BP_LeaderFollower`: pai `SkeletalMeshActor`, `GetAttachParent` → cast `SkinnedMeshComponent` → `SetLeaderPoseComponent`). No DSL, o componente do `SkeletalMeshActor` é `(Variables|SkeletalMeshActor|GetSkeletalMeshComponent)` **sem** `:self`; um BP novo já vem com 3 eventos no EventGraph (apague antes de escrever).
+- **Foto do Play real:** com o PIE rodando, o vigia ainda executa scripts. `get_editor_subsystem(UnrealEditorSubsystem).get_game_world()` dá o mundo do jogo; mova o pawn e use `PlayerController.set_control_rotation`, depois `EditorAppToolset.CaptureEditorImage` (base64 grande: decodifique de arquivo).
+
+### Peça presa ao pescoço de um MetaHuman (2026-12-13)
+- O pescoço do jogo não coincide com a malha do rosto exportada (a idle inclina, os ossos `FACIAL_*Neck*` e corretivos deformam além de `neck_01/02`). Uma peça que precisa encostar no pescoço deve usar o **esqueleto do rosto** (`Face_Archetype_Skeleton`), copiar os pesos da pele mais próxima e seguir o componente `Face` com `SetLeaderPoseComponent`. Confira por sobreposição de fotos no Simulate (só o rosto × só a peça, mesma câmera).
+- Recarregar o mapa sem salvar desfaz o que um script de cena acabou de montar: salve logo depois.
