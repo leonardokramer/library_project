@@ -67,6 +67,14 @@ CODE = ("float3 p = P;" + fbm('dn', 'p * 0.06', 4) + fbm('gn', 'p * 0.6', 3)
     float drip = col * saturate((dr - 0.58 + t * 0.6) * 4.0);
     float spl = saturate((sp - 0.70) * 8.0) * 0.8;
     float blood = saturate(max(drip, spl)) * BloodAmt;
+    // neck stump (head carried in her hand): the collar top is soaked, with a ragged lower edge and heavy runs below it.
+    // Only on the top (BloodTop > 180): soaked from ~26 cm below BloodTop up, runs reach ~60 cm below it.
+    if (BloodTop > 180) {
+        float edge = BloodTop - 26.0 + (dl - 0.5) * 10.0 + (gn - 0.5) * 3.0;
+        float soak = saturate((p.z - edge) / 3.0);
+        float run = col * saturate((dr - 0.45) * 3.0) * saturate((p.z - (BloodTop - 60.0)) / 25.0);
+        blood = max(blood, max(soak, run) * BloodAmt);
+    }
     float3 c = BC;
     c = lerp(c, c * float3(0.55, 0.47, 0.38), dirt);
     float wet = saturate((dr - 0.75) * 5.0);
