@@ -46,7 +46,17 @@ fn('TestStep', [], '''(fn TestStep ()
     (Variables|Default|SetArmed true)
     (Development|PrintString "FINALE teste: armado, saia pela porta")))''')
 
+# 2026-12-16: arma sozinho quando o BP_DemoEnding chega ao estagio 8 (Estranho saiu, porta aberta)
+fn('ArmCheck', [], '''(fn ArmCheck ()
+  (if (not $Armed)
+    (bind de (Utilities|Casting|CastToBP_DemoEnding :Object (Actor|GetActorOfClass "/Game/Library/Blueprints/Story/BP_DemoEnding.BP_DemoEnding_C"))
+      (:then (if (>= (Class|BPDemoEnding|GetStage de) 8)
+        (Variables|Default|SetArmed true)
+        (Development|PrintString "FINALE armado pelo fim da demo")))
+      (:CastFailed))))''')
+
 fn('TrigStep', ['Dt'], '''(fn TrigStep (Dt)
+  (CallFunction|ArmCheck)
   (if (and $Armed (== $Phase 0))
     (bind loc (Transformation|GetActorLocation $Player))
     (if (> (.x loc) 1090.0)
@@ -604,7 +614,7 @@ F.append(['EventGraph', [], [], X('''(event EventTick (DeltaSeconds)
     (:CastFailed)))'''), 'event'])
 
 # ordem: funcoes chamadas antes de quem chama
-order = ['HairReset', 'Refs', 'OutVis', 'OutRand', 'StartFlicker', 'FlkStep', 'HStart', 'ScanStep', 'ZigMove', 'LineMove', 'GlitchMove', 'DoStep', 'GlitchStep', 'HLock', 'HRun', 'HVanish', 'EndBlack', 'BehindStart', 'FollowAnim', 'LungePlace', 'LungeStart', 'LungeStep', 'PeekPlace', 'ShoulderStart', 'ShoulderStep', 'FollowStep', 'BehindStep', 'WaitStep', 'PauseStep', 'HunterStep', 'StartLook', 'LookStep', 'WalkStep', 'KeyStep', 'SceneStep', 'Begin', 'BehindTestStep', 'TestStep', 'TrigStep', 'EventGraph']
+order = ['HairReset', 'Refs', 'OutVis', 'OutRand', 'StartFlicker', 'FlkStep', 'HStart', 'ScanStep', 'ZigMove', 'LineMove', 'GlitchMove', 'DoStep', 'GlitchStep', 'HLock', 'HRun', 'HVanish', 'EndBlack', 'BehindStart', 'FollowAnim', 'LungePlace', 'LungeStart', 'LungeStep', 'PeekPlace', 'ShoulderStart', 'ShoulderStep', 'FollowStep', 'BehindStep', 'WaitStep', 'PauseStep', 'HunterStep', 'StartLook', 'LookStep', 'WalkStep', 'KeyStep', 'SceneStep', 'Begin', 'BehindTestStep', 'TestStep', 'ArmCheck', 'TrigStep', 'EventGraph']
 F.sort(key=lambda it: order.index(it[0]))
 if ONLY: F = [it for it in F if it[0] in ONLY]
 spec = os.path.join(ROOT, 'Saved', 'finale_spec.json')

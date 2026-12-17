@@ -426,3 +426,10 @@ devia vir com tudo e a mão dela ir ao pescoço; a cabeça pendurada pelo ombro 
   controle; com o jogo lento a virada automática acabava antes e o avanço saía para o lado. Agora, no fim pela
   espiada (`PeekSide` 1), ele usa o ângulo final da virada (`PeekY0 + PeekTurnAng`). `Pawn|GetControlRotation`
   devolveu 0 no DSL (há dois nós com esse nome).
+
+## Volta ao fluxo normal (2026-12-16)
+A pedido do usuário: `bBehindTest` e `bFinaleTest` desligados e `WalkOutTest_TEMP` fora da cena; `BP_GameClock.DebugStartMinutes` 0. A `TEMP_Cacadora` ficou (é a caçadora que a cena usa, escondida no começo do jogo). **Ligada ao fim real da demo (mesmo dia):** função nova `ArmCheck` (chamada no começo do `TrigStep`): enquanto
+`bArmed` é falso, lê o `Stage` do `BP_DemoEnding` e arma quando chega a 8 (o Estranho saiu e a porta ficou aberta).
+Gerada também pelo `Tools/finale/finale_dsl.py`. Testado no Play: jogador na calçada, `Stage` 8 posto só no mundo do Play
+→ armou, 6 s fora → `Begin`, e a cena correu até ela ficar atrás dele (fase 5/6). Falta o teste do usuário jogando
+os 7 dias inteiros (~80 min reais sem SaveGame).

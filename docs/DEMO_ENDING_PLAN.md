@@ -219,6 +219,8 @@ Agora a UV do título vem da `PreSkinnedPosition` (posição do vértice, sem ne
    abre com estrondo, o Estranho e os livros saem voando aos trancos pela porta, a porta bate, abre devagar e fica aberta;
    o jogador levanta.
 8. Fim: relógio travado, porta aberta, o susto da porta desligado (`bDoorBusy`), o jogador pode sair.
+   Desde 2026-12-16 o `BP_StreetFinale` arma sozinho ao ver o estágio 8 (`ArmCheck`) e a cena da rua com a caçadora
+   começa quando o jogador pisa no asfalto ou passa 6 s lá fora ([STREET_FINALE_PLAN.md](STREET_FINALE_PLAN.md)).
 
 ## Ganchos nos Blueprints existentes
 - `BP_LibrarySystem.BuildCatalog`: pula títulos que o Diretor esconde (`IsHidden`).
