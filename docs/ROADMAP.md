@@ -172,3 +172,15 @@ Vamos avançar devagar, em etapas pequenas e jogáveis. Marque com [x] o que est
 - [ ] **Clientes novos (2026-11-25, em andamento):** trocar os 9 presets `MH_*` por MetaHumans próprios (misturas de presets), com idade, corpo e roupa da época. Plano aprovado, tabela das personas, roupas da Fab e cuidados em [CUSTOMERS_METAHUMAN.md](CUSTOMERS_METAHUMAN.md). Primeiro só o traje principal; 2–3 trajes por persona depois (variar por dia; susto futuro: alguém voltar com a roupa de um dia que já passou).
 - [ ] **Elenco de 13 (aprovado em 2026-11-25): 9 regulares + 4 de história** (13 é simbólico: o sistema registra 12 pessoas e a décima terceira não deveria existir). Os 9 regulares aparecem bastante para o jogador decorar os rostos; os 4 de história aparecem raramente e com regra própria. A `DT_People` vai a 13 linhas e o `ChooseVisual`/`ListCandidates` passa a separar regular de história (hoje é por índice, com `idx != 4`).
 - [ ] **Os 4 de história (ideias, não criar ainda):** a Lúcia (P05);  alguém que pega livros e nunca devolve; um entregador (caixas de livros novos, reposição); o 13º, um "cliente" que não está no cadastro, que o sistema não reconhece.
+
+## Fechar a demo (lista de 2026-12-17)
+Levantamento feito com o usuário para a demo parecer completa. Siga nesta ordem e marque o que for feito.
+- [x] **Medir desempenho** (2026-12-17): `Tools/perf_tour.py` + `perf_tour_report.py`, resultados em [PERFORMANCE.md](PERFORMANCE.md).
+- [x] **Otimizar** (2026-12-17): miudezas e livros sem sombra (~31 → ~22 ms dentro da loja). MegaLights fica para o futuro menu de gráficos (decisão do usuário).
+- [x] **Vazamento de luz da fachada** e **susto da porta no escuro** (2026-12-17).
+- [ ] **Limpar assets sem uso** (próximo): levantar o que `/Game/Library` e os pacotes de terceiros têm sem referência, mostrar a lista ao usuário e **só apagar pelo sistema de arquivos com o editor fechado e simulação antes** (nunca em lote pelo MCP; ver MCP_WORKFLOW). Medir o tamanho antes e depois.
+- [ ] **Som:** passos do jogador e dos clientes (por piso: azulejo, madeira, escada, calçada), ambiente da loja (zumbido de lâmpada, relógio), sons de detalhe que faltam (livro pego/posto, teclado do PC, carimbo, papel), ambiente de rua e da noite, e revisar os sustos que ainda não têm som.
+- [ ] **Névoa e luzes:** uma passada de dia e de noite, dentro e fora, julgada da vista do jogador, com fotos antes/depois.
+- [ ] **O que falta para parecer jogo:** menu principal, pausa (Esc) e opções (incluindo qualidade gráfica e, no futuro, MegaLights), SaveGame (cadastro e histórico), dicas de começo (onboarding), tirar o relógio de debug do canto e criar uma tela de fim da demo.
+- [ ] **Build empacotada:** gerar, medir o desempenho real (o PIE soma o custo do editor na game thread) e testar.
+- [ ] **Crítico e teste do usuário:** o crítico sem contexto avalia por fotos ou vídeo de um passeio roteirizado (ele não ouve o som nem sente a fluidez); depois o usuário joga a demo inteira.
