@@ -280,6 +280,7 @@ Servidor `unreal-mcp` em `http://127.0.0.1:8000/mcp` (configurado em `.mcp.json`
 - **Peça ao usuário para deixar o Unreal em primeiro plano** durante a medição: em segundo plano, todas as etapas ficam 2–3× mais lentas de forma irregular.
 - `ExecuteConsoleCommand` **não** aceita vários comandos separados por `|`: só o primeiro roda. Um cvar mudado no PIE (ex.: `r.Lumen.HardwareRayTracing 0`) **continua valendo no editor** depois do PIE: desfaça na rodada seguinte.
 - `stat unit`/`stat gpu` não aparecem no `CaptureEditorImage`; o `profilegpu` com `ShowUI` ligado abre uma janela "GPU Visualizer" a cada chamada.
+- **Desde 2026-12-17 use a volta automática `Tools/perf_tour.py` + `Tools/perf_tour_report.py`** (vários pontos, `csvprofile` com tempo por thread). Veja [PERFORMANCE.md](PERFORMANCE.md). O CSV do `csvprofile` tem a 1ª coluna `EVENTS` (vazia na maioria das linhas) e repete o cabeçalho no fim. Só o `profilegpu` esconde o gargalo da render thread.
 
 ### Fechar o editor sem "não foi fechado corretamente" (2026-11-22)
 - O MCP não tem comando de sair. Pare o PIE (`StopPIE`), salve (`save_assets` só com o que é nosso; nada de `/Game/Stationer`) e feche a janela principal pelo PowerShell: `(Get-Process UnrealEditor).CloseMainWindow()` e depois `WaitForExit(90000)`. É o mesmo que clicar no X.
