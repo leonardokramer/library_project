@@ -1,0 +1,11 @@
+(event EventBlueprintUpdateAnimation (DeltaTimeX)
+  (Variables|Default|SetHeadRot (Math|Rotator|MakeRotator (+ 6.0 (* (select (> (* (Math|Trig|Sin(Degrees) (* (Utilities|Time|GetGameTimeInSeconds) 71.0)) (Math|Trig|Sin(Degrees) (* (Utilities|Time|GetGameTimeInSeconds) 17.0))) 0.0) (Math|Float|Power (* (Math|Trig|Sin(Degrees) (* (Utilities|Time|GetGameTimeInSeconds) 71.0)) (Math|Trig|Sin(Degrees) (* (Utilities|Time|GetGameTimeInSeconds) 17.0))) 10.0) 0.0) 16.0)) (+ 5.0 (+ (* (Math|Trig|Sin(Degrees) (* (Utilities|Time|GetGameTimeInSeconds) 27.0)) 3.0) (* (select (> (* (Math|Trig|Sin(Degrees) (* (Utilities|Time|GetGameTimeInSeconds) 71.0)) (Math|Trig|Sin(Degrees) (* (Utilities|Time|GetGameTimeInSeconds) 17.0))) 0.0) (Math|Float|Power (* (Math|Trig|Sin(Degrees) (* (Utilities|Time|GetGameTimeInSeconds) 71.0)) (Math|Trig|Sin(Degrees) (* (Utilities|Time|GetGameTimeInSeconds) 17.0))) 10.0) 0.0) 7.0))) (* (Math|Trig|Sin(Degrees) (* (Utilities|Time|GetGameTimeInSeconds) 11.0)) 4.0)))
+  (bind own (Utilities|Casting|CastToBP_MH_Hunter :Object (Animation|GetOwningActor))
+    (:then
+      (bind a (Math|Float|Clamp(Float) (Class|BPMHHunter|GetHeadRaise :self own) 0.0 1.0))
+      (bind e (* (* a a) (- 3.0 (* 2.0 a))))
+      (Variables|Default|SetRaiseE e)
+      (Variables|Default|SetEffW (Math|Vector|Lerp(Vector) (Variables|Default|GetW0) (Class|BPMHHunter|GetRaiseW :self own) e))
+      (Variables|Default|SetEffP (Math|Vector|Lerp(Vector) (Variables|Default|GetP0) (Class|BPMHHunter|GetRaisePole :self own) e))
+      (Variables|Default|SetWristR (Math|Rotator|Lerp(Rotator) (Variables|Default|GetR0) (Class|BPMHHunter|GetRaiseRot :self own) e true)))
+    (:CastFailed)))
