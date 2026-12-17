@@ -150,7 +150,7 @@ Não há clientes colocados na cena: todos nascem pelo `BP_CustomerSpawner`.
     - Os títulos e autores vêm da `DT_Books`, sem repetir título, então todos os 19 títulos aparecem, mesmo com 0 cópias.
     - `Counts` = livros com `State == 0` que **não** estão no balcão (na estante, ou parados em outro lugar).
   - `FindUsers(Query) → (Names, Docs)`: com `Query` vazia, lista todos. Senão, `Contains` (sem diferenciar maiúsculas) no nome **ou** no documento normalizado.
-  - `RegisterUser(NewName, NewDoc) → (Ok, Msg)`: recusa vazio ou documento repetido.
+  - `RegisterUser(NewName, NewDoc) → (Ok, Msg)`: recusa vazio ou documento repetido. Se o cliente da frente **não** tem cadastro, também recusa documento diferente do dele ("O documento não confere com o do cliente no balcão.") e nome diferente (sem diferenciar maiúsculas, mas **com** acentos: "O nome não confere…"). Sem cliente no balcão, ou se o cliente já tem cadastro, aceita qualquer nome e documento.
   - `CounterTitles()` e `TitlesMatch(A, B)` (multiconjunto, mesma lógica do antigo `CheckDelivery`).
   - **`ConfirmLoan(Doc, Titles) → (Ok, Msg)`**, nesta ordem:
     1. Sem itens: "Nenhum livro lançado."
@@ -363,9 +363,15 @@ Não há clientes colocados na cena: todos nascem pelo `BP_CustomerSpawner`.
     - Se o papel está aberto, ele é re-adicionado com ZOrder 10, por cima da tela.
     - O estado não se perde ao recriar o widget, porque fica no rascunho do sistema.
   - Se não achou nada: chama o `Interact()` dos livros, descrito abaixo e sem mudanças.
-- **Papelzinho `WBP_RequestList`** (`/Game/Library/UI/`):
-  - Estrutura: CanvasPanel → Border bege (`Paper`), ancorado à esquerda (x 40, 40% da altura) → VerticalBox com `Header` "Pedido:", `ListText` e `StatusText` (vermelho).
-  - Funções `SetList(NewText)` e `SetStatus(NewText)`.
+- **Pedido = bilhete + carteirinha, `WBP_RequestList`** (`/Game/Library/UI/`, refeito em 2026-12-17; árvore montada por `Tools/ui_request_paper_mcp.py`, um script do `execute_tool_script`):
+  - `Desk` (VerticalBox ancorado à esquerda, x 36, 45% da altura) com dois papéis tortos de leve e com sombra:
+    - **Bilhete** (`Note`, post-it amarelo a −2°, fita adesiva `Tape`): escrito à mão em **Caveat**. Mostra `NoteHead` ("Quero levar:" ou "Vim devolver:"), `NoteText` (um título por linha, com o autor recuado embaixo) e `StatusText`.
+    - **Documento** (`Card`, a +1,6°): datilografado em **Courier Prime**, com `CardName` (em maiúsculas), `CardDoc` e `CardExtra`. Quem está no cadastro (`BP_LibrarySystem.FindDocIndex` ≥ 0) mostra a **carteira de leitor** (`StyleLib`: creme, faixa verde "LANTERN & LETTERS · CARTEIRA DE LEITOR", "LEITOR DESDE" e carimbo roxo "L & L ACERVO"). Quem não está mostra o **RG** (`StyleRG`: verde-claro, "CARTEIRA DE IDENTIDADE", "REGISTRO GERAL", "DATA DE EXPEDIÇÃO", sem carimbo). A data sai dos dígitos do documento (`SinceText`: mês = dígitos 7–8 mod 12, ano = 1984 + 2º dígito).
+  - **`SetList(NewText)`** continua recebendo o texto do `BP_Customer.BuildListText` (`MODO` / `Nome: X` / `Documento: Y` / linha vazia / `- Título  (Autor)`). Ele guarda o texto em `ListText`, que fica **oculto** mas é lido pelo sistema (`WBP_LibrarySystem.Open`), quebra o texto em `Lines` e chama `FillNote` e `FillCard`. Se mudar o formato do `BuildListText`, ajuste os dois.
+  - `SetStatus(NewText)` não mudou.
+  - Fontes em `/Game/Library/UI/Fonts` (`F_Caveat`, `F_CourierPrime`; OFL, arquivos em `Tools/fonts/`, importadas por `Tools/ui_fonts_import.py`).
+  - O cadastro só passa se nome e documento baterem com os do cliente do balcão (`RegisterUser`), então o jogador precisa copiar do documento.
+  - **Teste:** `/Game/Library/Debug/BP_RequestPaperTest`. Ponha um ator na cena, rode o Play e tire o ator no fim. 1 s depois do Play ele mostra o pedido da Helena (carteirinha); a cada `SwapSeconds` (8 s) troca para a devolução do Marcos (RG) e volta (`Swap`). Um cliente de verdade substitui o papel quando você fala com ele.
   - O personagem guarda o widget em `RequestWidget`. `ShowRequest` cria o widget na primeira vez (Sequence + IsValid), chama SetList e limpa o status. `HideRequest` faz RemoveFromParent e zera a variável.
 - **`Interact()` (livros):**
   - Mirando num livro e com menos de 3 na mão: **pega**. Soma a espessura dos livros já na mão (variável local `StackSum`), chama `PickUp(n, StackSum)` e adiciona o livro ao array.

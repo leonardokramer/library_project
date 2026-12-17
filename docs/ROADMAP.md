@@ -82,6 +82,7 @@ Vamos avançar devagar, em etapas pequenas e jogáveis. Marque com [x] o que est
   - **Clientes:** busca, A→Z / Z→A, detalhe com **histórico de empréstimos**, cadastro novo, "USAR NO EMPRÉSTIMO".
   - **Empréstimo:** cliente, resumo do pedido, livros lançados, lançar/confirmar/limpar (mesmas regras de conferência de antes).
   - **Pedido:** o papel saiu da coluna. Virou um modal por cima do sistema (botão PEDIDO, P / Y). O papel do jogo fica escondido enquanto o sistema está aberto e volta ao sair sem concluir.
+  - **Atualização (2026-12-17):** o modal saiu. **F2** (ou Y no controle, ou o botão "PEDIDO  [F2]") mostra e esconde no canto os mesmos papéis do jogo: o bilhete escrito à mão e a carteirinha de leitor (ou o RG, para quem ainda não tem cadastro). O F2 funciona até com o cursor num campo de texto; a tecla P foi abandonada porque roubava a digitação. Esc também esconde. O `RequestOverlay` antigo ficou no shell, sem uso.
   - `BP_LibrarySystem` ganhou `StrLess` e `SortOrder` (ordenação alfabética sem tool de sort).
   - Verificado no PIE por roteiro (`BP_TestDriver`): as 3 telas, ordenação, detalhe, histórico, modal do pedido e saída.
 - [x] Ajustes pós-teste do usuário (2026-10-26):

@@ -415,3 +415,15 @@ Servidor `unreal-mcp` em `http://127.0.0.1:8000/mcp` (configurado em `.mcp.json`
 ### Peça presa ao pescoço de um MetaHuman (2026-12-13)
 - O pescoço do jogo não coincide com a malha do rosto exportada (a idle inclina, os ossos `FACIAL_*Neck*` e corretivos deformam além de `neck_01/02`). Uma peça que precisa encostar no pescoço deve usar o **esqueleto do rosto** (`Face_Archetype_Skeleton`), copiar os pesos da pele mais próxima e seguir o componente `Face` com `SetLeaderPoseComponent`. Confira por sobreposição de fotos no Simulate (só o rosto × só a peça, mesma câmera).
 - Recarregar o mapa sem salvar desfaz o que um script de cena acabou de montar: salve logo depois.
+
+### Aprendizados do bilhete + carteirinha (UMG, 2026-12-17)
+- **`\n` no DSL não vira quebra de linha:** `"a\nb"` grava os dois caracteres `\` e `n`. Para delimitar ou juntar por linha (`ParseIntoArray`, `JoinStringArray`), ponha uma quebra de linha **de verdade** dentro das aspas. Confira no read-back: o certo aparece como `\n` no JSON; o errado, como `\\n`.
+- **`(CallFunction|MinhaFuncao x)` posicional pode ligar `x` ao `self`** ("Could not connect pin ReturnValue to self"). Passe por nome: `(CallFunction|SinceText :Doc dc)`.
+- **Parâmetro de saída com o mesmo nome de uma variável do BP** dá conflito. Use outro nome (`Result`).
+- **Módulo:** `(% a b)` está na documentação do DSL, mas o nó `Utilities|Operators|Modulo` não existe. Use `(- x (* n (/ x n)))` com inteiros.
+- **`Class|Border|SetBrushColor` é um *setter* de propriedade.** Para mudar a cor de um Border em tempo de execução, use a função `Appearance|SetBrushColor`.
+- **Fontes:** importe o `.ttf` com `AssetImportTask` (cria um `FontFace`) e crie o `Font` com `FontFactory` + `font_cache_type` RUNTIME (`Tools/ui_fonts_import.py`). `unreal.FontData` não existe no Python; preencha o `CompositeFont` pelo MCP: `ObjectTools.set_properties` com `{"CompositeFont":{"DefaultTypeface":{"Fonts":[{"Name":"Regular","Font":{"FontFaceAsset":"/Game/.../FF_X.FF_X"}}]}}}`. No `TextBlock`, use `Font: {FontObject, TypefaceFontName, Size, LetterSpacing}`.
+- **Widget girado fica serrilhado:** o Slate não suaviza a borda de um Border comum (`DrawAs` Box/Image) quando ele está girado. Use `Background.DrawAs = RoundedBox` com raio pequeno (2–8), `OutlineSettings.Width` 0 e tinta branca: o RoundedBox é desenhado por distância e sai suavizado mesmo girado. Cada canto tem seu raio (`CornerRadii` X/Y/Z/W = sup. esq., sup. dir., inf. dir., inf. esq.).
+- **Papel torto com sombra em UMG:** `SizeBox` (largura fixa) com `RenderTransform.Angle` → `Overlay` → Border de sombra (preto, alfa 0,35, padding do slot `7, 9, −7, −9`) + o Border do papel. Carimbo redondo: Border com `Background.DrawAs = RoundedBox`, tinta alfa 0 e `OutlineSettings` (raio, cor, largura).
+- **Iniciar o `ed_watch` sem digitar no console:** ponha um `BP_PyRunner` com `Cmd = py "<projeto>/Tools/ed_watch.py"`, rode o Simulate por 2 s, pare e tire o ator. O vigia continua rodando no editor depois disso.
+- **Ler JSON grande dentro do `execute_tool_script`:** grave em `Saved/` e leia com `AssetTools.read_file` (o sandbox não abre arquivos).
