@@ -63,3 +63,8 @@ Mantida só como histórico: o usuário achou o resultado ruim em jogo e os asse
   - `PlayRate` **0,926** (150/162) no `BlendSpacePlayer` do estado "Walk / Run" (o grafo do estado não aceita criar nós pelo MCP; por isso é fixo, e os clientes andam sempre a 150).
 - **Depois:** mediana de 10,4 cm (p90 26) e o pé de apoio parado (−2…+2 cm/s).
 - O corpo também subiu 4 cm (`BP_CustomerMH.CharacterMesh0` Z −85; ver SCENE_MAP).
+
+## Andar agachado no ritmo do chão (2026-12-17)
+- **Problema (teste do usuário):** andando agachado, os pés "corriam" como em desenho animado. Medido: os clipes `MM_Unarmed_Crouch_Walk_Fwd/Bwd/Left/Right` do Lyra andam **300 cm/s** (o `root` percorre 540 cm em 1,8 s), mas o jogador agachado anda a `MaxWalkSpeedCrouched` **110**. Tocados a 1,0, os pés andavam 2,7× mais rápido que o corpo.
+- **Correção:** `play_rate` dos 4 Sequence Players de andar agachado no `ABP_Body_Library` = **0,367** (110/300), pelo `Tools/anim_crouch_rate.py`, que lê a velocidade do CDO do `BP_LibraryCharacter`: se mudar `MaxWalkSpeedCrouched`, rode o script de novo.
+- **Conferido no Play por script** (andando agachado em −Y a 110 cm/s, `foot_l` no mundo a cada quadro): o pé de apoio fica parado no chão (p10 5 cm/s) e o pé no ar vai a ~244 cm/s, o esperado de uma passada sem escorregar. Falta o teste do usuário.

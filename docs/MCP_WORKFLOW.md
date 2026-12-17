@@ -428,3 +428,14 @@ Servidor `unreal-mcp` em `http://127.0.0.1:8000/mcp` (configurado em `.mcp.json`
 - **Papel torto com sombra em UMG:** `SizeBox` (largura fixa) com `RenderTransform.Angle` → `Overlay` → Border de sombra (preto, alfa 0,35, padding do slot `7, 9, −7, −9`) + o Border do papel. Carimbo redondo: Border com `Background.DrawAs = RoundedBox`, tinta alfa 0 e `OutlineSettings` (raio, cor, largura).
 - **Iniciar o `ed_watch` sem digitar no console:** ponha um `BP_PyRunner` com `Cmd = py "<projeto>/Tools/ed_watch.py"`, rode o Simulate por 2 s, pare e tire o ator. O vigia continua rodando no editor depois disso.
 - **Ler JSON grande dentro do `execute_tool_script`:** grave em `Saved/` e leia com `AssetTools.read_file` (o sandbox não abre arquivos).
+
+## Aprendizados do som (2026-12-17, passos)
+- **Criar Blueprint de componente pelo Python:** `BlueprintTools.create(pasta, nome, unreal.ActorComponent.static_class())`. Passar a classe Python (`unreal.ActorComponent`) dá "Cannot nativize". O mesmo vale para `add_object_variable(bp, n, unreal.SoundBase.static_class())`.
+- **Pôr um componente num BP pelo Python:** `SubobjectDataSubsystem.k2_gather_subobject_data_for_blueprint(bp)`, depois `add_new_subobject(AddNewSubobjectParams(parent_handle=hs[0], new_class=cls, blueprint_context=bp))` e `rename_subobject(h, unreal.Text('Nome'))`. O template sai por `SubobjectDataBlueprintFunctionLibrary.get_object(get_data(h))`. Veja `Tools/sound_steps_attach.py`.
+- **Tick de componente no DSL:** `(event EventTick (DeltaSeconds) ...)`. `ReceiveTick` não existe como nome de evento.
+- **`switch int` no DSL só tem os casos `:0`, `:1`, `:2` e `:Default`.** Um `:3` falha ("Unknown exec output"). Use o `:Default` para o quarto caso.
+- **`CallFunction|X` do próprio BP:** o 1º argumento posicional vira `self`. Passe as entradas por nome (`:P pt`).
+- Variável `b2D` vira `Variables|Default|GetB2D`.
+- **Chamar uma função impura do próprio BP como valor** (`(* v (CallFunction|CrouchMul))`) deixa um nó sem execução: chame antes com `(bind m (CallFunction|CrouchMul))` e use `m`.
+- **Nós puros, de novo:** a distância `loc − LastLoc` calculada antes de `SetLastLoc` é recalculada **depois** dele (e dá zero). Guarde num `Set` (`Dist`) antes de atualizar a posição.
+- **Testar no Play sem tecla:** `unreal.register_slate_post_tick_callback` move o pawn quadro a quadro (`set_actor_location`, sem `sweep` para não parar no balcão) e lê as variáveis do componente (`get_editor_property('Accum')`).

@@ -50,6 +50,9 @@ Fora do git, como os outros: `Content/MERIDIAN` (Meridian 1988: King Wash Stripm
 ## Limpeza de 2026-11-29
 Apagadas (pelo sistema de arquivos, com o editor fechado, depois de simulação) as partes dos pacotes de terceiros que nada em `/Game/Library` usa: `Tools/pack_deps.py` (no editor) grava `Saved/pack_keep.txt`; `Tools/pack_trim.ps1` (sem `-Apply` = simulação). Pacotes cobertos: MERIDIAN, BUILDINGS, LIGHTING, REALISTIC_MATERIALS, Vehicles, CitySampleBuildings, Signage, IndustrialPark_Meshingun, DoubleTriangle, FENCES, DECALS, Foliage_Sets. O Modular Building Set ficou **inteiro** (os prédios prontos de `Saved/DemoBuildings` precisam do kit todo). Para usar de novo algo apagado, reinstale o pacote pela Fab. O cache compartilhado do Unreal (`%LOCALAPPDATA%\UnrealEngine\Common`, ~68 GB) não foi apagado: se refaz sozinho, mas a primeira abertura depois de apagá-lo recompila tudo.
 
+## Pacotes de som (2026-12-17)
+Fora do git, instalados pela Fab (licença Personal grátis): *Essential Footsteps SFX* e *Essential Ambience SFX* (Sound Kajiya) e *Sounds of Horror* (LazerSounds). Pastas `Content/Essential_Foosteps_SK` (com o erro de grafia do vendedor), `Content/Essential_Ambience_SK` e `Content/SoundsOfHorror`. Para restaurar, reinstale pela Fab (links no [SOUND_PLAN.md](SOUND_PLAN.md)).
+
 ## Limpeza de 2026-12-17 (quarentena)
 Signage e REALISTIC_MATERIALS tinham voltado inteiros (reinstalados para as lojas), então a limpeza foi refeita com um levantamento mais completo.
 - **Levantar (editor aberto):** `Tools/audit_all_unused.py` parte de todo `/Game/Library` (mapas, subníveis, BPs) e do `L_Stationer`, segue as dependências duras e leves e grava `Saved/audit_reach.txt` (o que fica), `Saved/audit_unreached.txt` e `Saved/audit_library_orphans.txt` (assets nossos que nada referencia, para revisão manual). Antes de mover, confira os caminhos citados nos `Tools/*.py`: os scripts da cidade escolhem peças por pasta.

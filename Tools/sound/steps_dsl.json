@@ -1,0 +1,65 @@
+[
+ [
+  "Surface",
+  [
+   [
+    "P",
+    "Vector"
+   ]
+  ],
+  [
+   [
+    "S",
+    "int"
+   ]
+  ],
+  "(fn Surface (P)\n (bind x (.x P))\n (bind y (.y P))\n (bind z (.z P))\n (if (> x 1040.0)\n  (return 2)\n  (elif (and (and (and (> x 944.0) (< x 1027.0)) (and (> y 143.0) (< y 269.0))) (< z 40.0))\n   (return 3)\n   (elif (and (and (and (> x -485.0) (< x -130.0)) (and (> y 255.0) (< y 480.0))) (and (> z 15.0) (< z 322.0)))\n    (return 1)\n    (else (return 0))))))"
+ ],
+ [
+  "CrouchMul",
+  [],
+  [
+   [
+    "M",
+    "float"
+   ]
+  ],
+  "(fn CrouchMul ()\n (bind o (Components|GetOwner :self self))\n (bind ch (Utilities|Casting|CastToCharacter :Object o)\n  (:then (return (select (Class|Character|GetIsCrouched :self ch) 0.45 1.0)))\n  (:CastFailed (return 1.0))))"
+ ],
+ [
+  "Play",
+  [
+   [
+    "Snd",
+    "/Script/Engine.SoundBase"
+   ],
+   [
+    "V",
+    "float"
+   ],
+   [
+    "Pt",
+    "float"
+   ],
+   [
+    "Loc",
+    "Vector"
+   ]
+  ],
+  [],
+  "(fn Play (Snd V Pt Loc)\n (bind m (CallFunction|CrouchMul))\n (Variables|Default|SetCurVol (* (* V (Variables|Default|GetVol)) m))\n (Variables|Default|SetCurPitch (* (* Pt (Variables|Default|GetPitchMul)) (Math|Random|RandomFloatinRange 0.93 1.06)))\n (if (Variables|Default|GetB2D)\n  (Audio|PlaySound2D :Sound Snd :VolumeMultiplier (Variables|Default|GetCurVol) :PitchMultiplier (Variables|Default|GetCurPitch))\n  (else (Audio|PlaySoundatLocation :Sound Snd :Location Loc :VolumeMultiplier (Variables|Default|GetCurVol) :PitchMultiplier (Variables|Default|GetCurPitch) :AttenuationSettings (Variables|Default|GetAtt)))))"
+ ],
+ [
+  "Step",
+  [],
+  [],
+  "(fn Step ()\n (bind o (Components|GetOwner :self self))\n (bind loc (Transformation|GetActorLocation :self o))\n (bind endp (- loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z (Variables|Default|GetTraceDown))))\n (bind (hitres ok) (Collision|LineTraceByChannel :Start loc :End endp :bIgnoreSelf true))\n (if ok\n  (bind (b1 b2 b3 b4 b5 pt) (Collision|BreakHitResult hitres))\n  (bind s (CallFunction|Surface :P pt))\n  (switch int s\n   (:1 (CallFunction|Play :Snd (Variables|Default|GetSndWood) :V 0.8 :Pt 0.95 :Loc pt))\n   (:2 (CallFunction|Play :Snd (Variables|Default|GetSndOut) :V 0.6 :Pt 0.92 :Loc pt))\n   (:0 (CallFunction|Play :Snd (Variables|Default|GetSndTile) :V 0.55 :Pt 1.12 :Loc pt))\n   (:Default (CallFunction|Play :Snd (Variables|Default|GetSndMat) :V 0.5 :Pt 0.9 :Loc pt)))))"
+ ],
+ [
+  "EventGraph",
+  [],
+  [],
+  "(event EventTick (DeltaSeconds)\n (if (Variables|Default|GetEnabled)\n  (bind o (Components|GetOwner :self self))\n  (bind loc (Transformation|GetActorLocation :self o))\n  (bind half (* (Variables|Default|GetStrideLen) 0.6))\n  (if (not (Variables|Default|GetInit))\n   (Variables|Default|SetLastLoc loc)\n   (Variables|Default|SetInit true)\n   (Variables|Default|SetAccum half)\n   (else\n    (Variables|Default|SetDist (Math|Vector|VectorLengthXY (- loc (Variables|Default|GetLastLoc))))\n    (Variables|Default|SetLastLoc loc)\n    (if (or (> (Variables|Default|GetDist) 150.0) (< (Variables|Default|GetDist) 0.02))\n     (Variables|Default|SetAccum half)\n     (else\n      (Variables|Default|SetAccum (+ (Variables|Default|GetAccum) (Variables|Default|GetDist)))\n      (if (>= (Variables|Default|GetAccum) (Variables|Default|GetStrideLen))\n       (Variables|Default|SetAccum (- (Variables|Default|GetAccum) (Variables|Default|GetStrideLen)))\n       (CallFunction|Step))))))))",
+  "event"
+ ]
+]

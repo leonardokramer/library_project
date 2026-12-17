@@ -66,7 +66,7 @@ def run():
 
     WX = 1050
     # lanternas de carruagem dos dois lados da porta (porta: Y 164..251)
-    for y in (128, 290):
+    for y in ():  # 2026-12-17: arandelas da porta removidas a pedido (Tools/facade_declutter.py)
         put('SM_Lights_Outdoor_NN_18a', WX, y, 0, z=205, label='DoorLantern', folder='Town/Facade')
         light('point', (WX + 14, y, 222), (0, 0), 30, 700, label='DoorLanternLight')
     # holofotes do letreiro (pequenos, presos na capa da faixa)

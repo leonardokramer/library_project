@@ -112,3 +112,8 @@ RawAudio/**/src/
 /Content/DoubleTriangle/
 /Content/Signage/
 /Content/Trash/
+
+# Pacotes de som da Fab (2026-12-17), fora do git: reinstalar pela Fab (docs/SETUP.md)
+/Content/Essential_Foosteps_SK/
+/Content/Essential_Ambience_SK/
+/Content/SoundsOfHorror/

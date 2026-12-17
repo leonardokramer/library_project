@@ -160,8 +160,8 @@ def door_details():
     """Ideia 6: placa esmaltada com o numero no pilar norte, ao lado da porta, e o cartao de horario colado no
     vidro ao lado da porta (nada preso na folha da porta, que abre)."""
     face_x('Number', 'T_Lib_Number', (1063.6, 450, 205), 36, 18)
-    face_x('Hours', 'T_Lib_Hours', (1048.6, 335, 150), 24, 30)
-    return 2
+    # 2026-12-17: o cartao de horario saiu (ficava atras do caixilho; Tools/facade_declutter.py)
+    return 1
 
 
 def downspouts():
@@ -277,7 +277,7 @@ def bargain_crates():
             put('CrateBook_%d_%d' % (k, n), b.get_path_name(), (1109 + 8.5, y + t / 2, 53), (tilt, 0, 90))
             y += t + 0.4
             n += 1
-    face_x('Price', 'T_Lib_Price', (1125.2, -338, 66), 20, 12.5)
+    # 2026-12-17: o adesivo de preco saiu (flutuava sem os caixotes; Tools/facade_declutter.py)
     return n
 
 
@@ -305,8 +305,8 @@ def run():
             eas.destroy_actor(a)
             n += 1
     les.set_current_level_by_name('L_Library_Street')
-    log = ['apagados %d' % n, 'parede %d' % wall(), 'letreiro %d' % glass_letters(), 'toldo %d' % awning(),
-           'porta %d' % door_details(), 'calhas %d' % downspouts(), 'desgaste %d' % weathering(), 'placa %d' % blade_sign(), 'caixotes %d' % bargain_crates(), 'lanternas %d' % door_lanterns()]
+    log = ['apagados %d' % n, 'parede %d' % wall(), 'toldo %d' % awning(),
+           'porta %d' % door_details(), 'calhas %d' % downspouts(), 'desgaste %d' % weathering(), 'placa %d' % blade_sign(), 'caixotes %d' % bargain_crates()]  # 2026-12-17: sem letreiro no vidro e sem arandelas (facade_declutter.py)
     les.set_current_level_by_name('L_Library')
     print('; '.join(log))
 
