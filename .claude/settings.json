@@ -5,6 +5,28 @@
       "mcp__unreal-mcp__list_toolsets",
       "Bash(python:*)",
       "Bash(python -I:*)"
+    ],
+    "ask": [
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(git checkout -- :*)",
+      "Bash(git restore:*)",
+      "Bash(git branch -D:*)",
+      "Bash(git rebase:*)",
+      "PowerShell(git commit:*)",
+      "PowerShell(git push:*)",
+      "PowerShell(git reset --hard:*)",
+      "PowerShell(git clean:*)",
+      "PowerShell(Remove-Item:*)",
+      "Bash(rm -rf:*)"
+    ],
+    "deny": [
+      "Edit(Content/Stationer/**)",
+      "Write(Content/Stationer/**)",
+      "Edit(Content/FirstPerson/**)",
+      "Write(Content/FirstPerson/**)"
     ]
   }
 }

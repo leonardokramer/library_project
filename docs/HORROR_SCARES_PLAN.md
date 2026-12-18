@@ -9,7 +9,7 @@ Escrito em 2026-11-06 a partir da análise quadro a quadro de 6 trechos do víde
 - [MCP_WORKFLOW.md](MCP_WORKFLOW.md): armadilhas do `write_graph_dsl`.
 - [SCENE_MAP.md](SCENE_MAP.md): coordenadas.
 - [ANIMATION_NOTES.md](ANIMATION_NOTES.md): MetaHumans, retarget, Child Actor.
-- A seção "Onde paramos" do `CLAUDE.md`.
+- A seção "Estado atual" do `CLAUDE.md` (o registro antigo está em `docs/HISTORY.md`).
 
 Status das fases: ☐ a fazer · ◐ em andamento · ☑ feito. **Atualize aqui ao terminar cada fase.**
 

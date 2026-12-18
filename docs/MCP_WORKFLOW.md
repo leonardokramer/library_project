@@ -2,6 +2,25 @@
 
 Servidor `unreal-mcp` em `http://127.0.0.1:8000/mcp` (configurado em `.mcp.json`). O editor precisa estar aberto.
 
+## Índice por assunto (leia isto, depois só as seções do seu tema)
+Este arquivo é grande (~25 mil tokens). **Não leia inteiro:** leia sempre "Fluxo básico", "Tools mais usadas" e "Pegadinhas já descobertas" (curtas), e depois só as seções do assunto da tarefa. Ache cada uma com `Grep` pelo título (ex.: `Grep "^## Python do editor" docs/MCP_WORKFLOW.md -n`) e leia a partir da linha com `Read offset/limit`. Na dúvida sobre um nó ou tool específico, procure o nome dele no arquivo todo.
+
+| Assunto | Seções (títulos) |
+|---|---|
+| **Escrever Blueprint (`write_graph_dsl`, nomes de nós, `if`, nós puros, órfãos)** | "Escrevendo lógica de Blueprint", "Aprendizados da Etapa 2a", "Aprendizados de 2026-11-07", "Aprendizados da migração para structs", "Aprendizados de 2026-11-30 (fim da demo", "Aprendizados de 2026-12-01", "Aprendizados do som (2026-12-17, passos)", "Aprendizados do som (2026-12-17, ambiente)" |
+| **Atores na cena (transform, grupos, overrides de material, `find_actors`)** | "Pegadinhas já descobertas", "Aprendizados da Etapa 2f", "Aprendizados de 2026-11-30 (lojas" |
+| **UI / UMG / telas do sistema** | "Aprendizados da Etapa 2c", "Aprendizados da Etapa 2d", "Aprendizados do visual Win95", "Aprendizados do bilhete + carteirinha" |
+| **Input e testes no PIE/Play** | "Enhanced Input pelo MCP", "Testes de input", "Aprendizados de 2026-11-22", "Aprendizados de 2026-11-30 (fim da demo" (testar pelo Python), "Aprendizados de 2026-12-01" (pegar livro, print), "Aprendizados de 2026-12-02" (foto do Play) |
+| **Animação / AnimGraph / MetaHuman** | "Aprendizados do agachar", "Aprendizados de 2026-12-02 (caçadora)", "Peça presa ao pescoço de um MetaHuman" |
+| **Materiais, texturas, decalques, áudio importado** | "Armadilhas de material e áudio", "Aprendizados de 2026-11-30 (lojas" (decalque, grayscale, `If`), "Aprendizados da Etapa 2f" (textura nova, PNG) |
+| **Python do editor, vigia de scripts, fotos sem MCP** | "Python do editor pelo console", "Vigia de scripts e fotos sem MCP", "Aprendizados de 2026-11-30 (fim da demo" (`dsl_run.py`), "Aprendizados de 2026-12-02" (foto que trava) |
+| **Subníveis, cidade e salvar pacotes** | "Subníveis duplicados e medição de desempenho", "Aprendizados de 2026-11-30 (lojas" |
+| **Desempenho** | "Medir desempenho", "Subníveis duplicados e medição de desempenho" |
+| **Som (componentes, volume, reverb, Freesound)** | "Aprendizados do som (2026-12-17, passos)", "Aprendizados do som (2026-12-17, ambiente)", "Armadilhas de material e áudio" |
+| **Apagar/limpar assets, fechar o editor, coisas só pela interface** | "Armadilha: limpar pacotes pelo MCP", "Fechar o editor sem", "O que só dá para fazer pela interface do editor" |
+
+Ao registrar um aprendizado novo, ponha numa seção com título claro e **acrescente-a a esta tabela**.
+
 ## Fluxo básico
 1. `list_toolsets` e `describe_toolset` para ver os parâmetros de cada tool.
 2. `call_tool` com `toolset_name` + `tool_name` + `arguments`.
