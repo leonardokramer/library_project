@@ -1,0 +1,84 @@
+[
+ [
+  "FindRefs",
+  [],
+  [],
+  "(fn FindRefs ()\n (bind r (Actor|GetAllActorsOfClass \"/Game/Library/Blueprints/Horror/BP_LightRig.BP_LightRig_C\"))\n (Variables|Default|SetRig (Utilities|Array|Get(acopy) r 0))\n (bind c (Actor|GetAllActorsOfClass \"/Game/Library/Blueprints/BP_GameClock.BP_GameClock_C\"))\n (Variables|Default|SetClock (Utilities|Array|Get(acopy) c 0))\n (bind d (Actor|GetAllActorsOfClass \"/Game/Library/Blueprints/BP_ShopDoor.BP_ShopDoor_C\"))\n (Variables|Default|SetDoor (Utilities|Array|Get(acopy) d 0))\n (Variables|Default|SetPrevL 1.0)\n (Variables|Default|SetPopT 1.0)\n (Variables|Default|SetAct 0.0))"
+ ],
+ [
+  "NearLight",
+  [
+   [
+    "P",
+    "vector"
+   ]
+  ],
+  [
+   [
+    "Lv",
+    "float"
+   ]
+  ],
+  "(fn NearLight (P)\n (Variables|Default|SetLSum 0.0)\n (Variables|Default|SetLW 0.0)\n (for i (range (Utilities|Array|Length (Class|BPLightRig|GetLightComps (Variables|Default|GetRig))))\n  (bind d (Math|Vector|VectorLength (- P (Transformation|GetWorldLocation (Utilities|Array|Get(acopy) (Class|BPLightRig|GetLightComps (Variables|Default|GetRig)) i)))))\n  (if (< d (Variables|Default|GetLightRadius))\n   (Variables|Default|SetLSum (+ (Variables|Default|GetLSum) (* (- 1.0 (/ d (Variables|Default|GetLightRadius))) (select (> (Utilities|Array|Get(acopy) (Class|BPLightRig|GetLightCur (Variables|Default|GetRig)) i) 1.0) 1.0 (Utilities|Array|Get(acopy) (Class|BPLightRig|GetLightCur (Variables|Default|GetRig)) i)))))\n   (Variables|Default|SetLW (+ (Variables|Default|GetLW) (- 1.0 (/ d (Variables|Default|GetLightRadius)))))))\n (return (select (> (Variables|Default|GetLW) 0.01) (/ (Variables|Default|GetLSum) (Variables|Default|GetLW)) 0.0)))"
+ ],
+ [
+  "ApplyReverb",
+  [],
+  [],
+  "(fn ApplyReverb ()\n (if (and (> (Variables|Default|GetInA) 0.5) (not (Variables|Default|GetReverbOn)))\n  (Audio|ActivateReverbEffect :ReverbEffect (Variables|Default|GetReverb) :TagName \"Library\" :Priority 1.0 :Volume (Variables|Default|GetReverbVol) :FadeTime 0.5)\n  (Variables|Default|SetReverbOn true)\n  (elif (and (< (Variables|Default|GetInA) 0.5) (Variables|Default|GetReverbOn))\n   (Audio|DeactivateReverbEffect :TagName \"Library\")\n   (Variables|Default|SetReverbOn false))))"
+ ],
+ [
+  "Mix",
+  [],
+  [],
+  "(fn Mix ()\n (Variables|Default|SetStreetMix (+ (- 1.0 (Variables|Default|GetInA)) (* (Variables|Default|GetInA) (+ (Variables|Default|GetInVol) (* (Variables|Default|GetDoorA) (Variables|Default|GetDoorBoost))))))\n (CallFunction|AudioVol :C (Variables|Default|GetRoom) :V (* (Variables|Default|GetRoomVol) (Variables|Default|GetInA)))\n (CallFunction|AudioVol :C (Variables|Default|GetHum) :V (* (* (Variables|Default|GetHumVol) (Variables|Default|GetInA)) (Variables|Default|GetLightA)))\n (CallFunction|AudioVol :C (Variables|Default|GetStreetDay) :V (* (* (Variables|Default|GetStreetVol) (Variables|Default|GetStreetMix)) (- 1.0 (Variables|Default|GetNightA))))\n (CallFunction|AudioVol :C (Variables|Default|GetStreetNight) :V (* (* (* (Variables|Default|GetStreetVol) (Variables|Default|GetStreetMix)) (Variables|Default|GetNightA)) (Variables|Default|GetNightMul)))\n (Variables|Default|SetLPF (+ 20000.0 (* (- (+ (Variables|Default|GetInLPF) (* (- (Variables|Default|GetDoorLPF) (Variables|Default|GetInLPF)) (Variables|Default|GetDoorA))) 20000.0) (Variables|Default|GetInA))))\n (CallFunction|AudioLPF :C (Variables|Default|GetStreetDay) :F (Variables|Default|GetLPF))\n (CallFunction|AudioLPF :C (Variables|Default|GetStreetNight) :F (Variables|Default|GetLPF)))"
+ ],
+ [
+  "PopCheck",
+  [],
+  [],
+  "(fn PopCheck ()\n (if (and (< (Variables|Default|GetDL) -0.5) (> (Variables|Default|GetPopT) 0.5))\n  (Audio|PlaySound2D :Sound (Variables|Default|GetSndPop) :VolumeMultiplier (* (Variables|Default|GetPopVol) (Variables|Default|GetInA)) :PitchMultiplier (Math|Random|RandomFloatinRange 0.9 1.05))\n  (Variables|Default|SetPopT 0.0)\n  (elif (and (> (select (< (Variables|Default|GetDL) 0.0) (- 0.0 (Variables|Default|GetDL)) (Variables|Default|GetDL)) 0.05) (<= (Variables|Default|GetQuietT) 0.0))\n   (Variables|Default|SetAct (+ (Variables|Default|GetAct) (select (< (Variables|Default|GetDL) 0.0) (- 0.0 (Variables|Default|GetDL)) (Variables|Default|GetDL)))))))"
+ ],
+ [
+  "BurstCheck",
+  [],
+  [],
+  "(fn BurstCheck ()\n (if (and (and (and (> (Variables|Default|GetAct) (Variables|Default|GetActThr)) (> (Variables|Default|GetBurstT) (Variables|Default|GetNextBurst))) (> (Variables|Default|GetInA) 0.5)) (not (Variables|Default|GetTail)))\n  (Variables|Default|SetPitchV (Math|Random|RandomFloatinRange 0.92 1.08))\n  (Audio|PlaySound2D :Sound (Variables|Default|GetSndFlicker) :VolumeMultiplier (* (Variables|Default|GetFlickVol) (Math|Random|RandomFloatinRange 0.8 1.0)) :PitchMultiplier (Variables|Default|GetPitchV))\n  (Variables|Default|SetSndLeft (/ (Variables|Default|GetSndLen) (Variables|Default|GetPitchV)))\n  (Variables|Default|SetBurstT 0.0)\n  (Variables|Default|SetNextBurst (Math|Random|RandomFloatinRange 0.05 0.3))))",
+  "replace"
+ ],
+ [
+  "TailCheck",
+  [],
+  [],
+  "(fn TailCheck ()\n (if (> (Variables|Default|GetSndLeft) 0.06)\n  (Class|BPLightRig|ExtendFlicker :self (Variables|Default|GetRig) :Center (Variables|Default|GetPPos) :Extent (Math|Vector|MakeVector :X (Variables|Default|GetLightRadius) :Y (Variables|Default|GetLightRadius) :Z 400.0) :Duration (Variables|Default|GetSndLeft) :Chance 0.6)\n  (Variables|Default|SetTail true)\n  (elif (Variables|Default|GetTail)\n   (Variables|Default|SetTail false)\n   (Variables|Default|SetAct 0.0)\n   (Variables|Default|SetQuietT 0.3))))",
+  "replace"
+ ],
+ [
+  "FlickSfx",
+  [
+   [
+    "Dt",
+    "float"
+   ]
+  ],
+  [],
+  "(fn FlickSfx (Dt)\n (Variables|Default|SetDL (- (Variables|Default|GetLightA) (Variables|Default|GetPrevL)))\n (Variables|Default|SetPrevL (Variables|Default|GetLightA))\n (Variables|Default|SetBurstT (+ (Variables|Default|GetBurstT) Dt))\n (Variables|Default|SetPopT (+ (Variables|Default|GetPopT) Dt))\n (Variables|Default|SetSndLeft (select (> (Variables|Default|GetSndLeft) Dt) (- (Variables|Default|GetSndLeft) Dt) 0.0))\n (Variables|Default|SetQuietT (- (Variables|Default|GetQuietT) Dt))\n (Variables|Default|SetAct (* (Variables|Default|GetAct) (select (> (* Dt 6.0) 1.0) 0.0 (- 1.0 (* Dt 6.0)))))\n (CallFunction|PopCheck)\n (CallFunction|BurstCheck)\n (CallFunction|TailCheck))"
+ ],
+ [
+  "Update",
+  [
+   [
+    "Dt",
+    "float"
+   ]
+  ],
+  [],
+  "(fn Update (Dt)\n (bind pw (Game|GetPlayerPawn 0))\n (Utilities|IsValid pw\n  (:\"Is Valid\"\n   (bind p (Transformation|GetActorLocation :self pw))\n   (Variables|Default|SetPPos p)\n   (Variables|Default|SetInA (Math|Interpolation|FInterptoConstant :Current (Variables|Default|GetInA) :Target (select (and (and (< (.x p) 1040.0) (> (.x p) -900.0)) (and (and (> (.y p) -460.0) (< (.y p) 460.0)) (< (.z p) 1000.0))) 1.0 0.0) :DeltaTime Dt :InterpSpeed (Variables|Default|GetInSpeed)))\n   (Variables|Default|SetNightA (Math|Float|MapRangeClamped :Value (Class|BPGameClock|GetGameMinutes (Variables|Default|GetClock)) :InRangeA 1050.0 :InRangeB 1140.0 :OutRangeA 0.0 :OutRangeB 1.0))\n   (Variables|Default|SetDoorA (Math|Interpolation|FInterpTo :Current (Variables|Default|GetDoorA) :Target (* (Math|Float|MapRangeClamped :Value (Class|BPShopDoor|GetAngle (Variables|Default|GetDoor)) :InRangeA 0.0 :InRangeB 60.0 :OutRangeA 0.0 :OutRangeB 1.0) (Math|Float|MapRangeClamped :Value (Math|Vector|VectorLength (- p (Variables|Default|GetDoorPos))) :InRangeA 300.0 :InRangeB (Variables|Default|GetDoorRadius) :OutRangeA 1.0 :OutRangeB 0.0)) :DeltaTime Dt :InterpSpeed 3.0))\n   (bind lv (CallFunction|NearLight :P p))\n   (Variables|Default|SetLightA lv)\n   (CallFunction|Mix)\n   (CallFunction|ApplyReverb)\n   (CallFunction|FlickSfx :Dt Dt))))"
+ ],
+ [
+  "EventGraph",
+  [],
+  [],
+  "(event EventBeginPlay\n (CallFunction|FindRefs))\n(event EventTick (DeltaSeconds)\n (if (Variables|Default|GetEnabled)\n  (CallFunction|Update :Dt DeltaSeconds)))"
+ ]
+]

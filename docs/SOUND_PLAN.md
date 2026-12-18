@@ -1,4 +1,4 @@
-# Plano de som da demo (2026-12-17, aprovado; fase 1 feita)
+# Plano de som da demo (2026-12-17, aprovado; fases 1 e 2 feitas)
 
 Item "Som" da lista "Fechar a demo" do [ROADMAP.md](ROADMAP.md).
 
@@ -57,3 +57,34 @@ Item "Som" da lista "Fechar a demo" do [ROADMAP.md](ROADMAP.md).
 - **Testado no Play por script:** o jogador andou 600 cm e deu 8 passos (esperado 7,5); um cliente andou 1.202 cm e deu 17 (esperado 17,2), com o raio acertando o chão (Z 10) e não o corpo do MetaHuman. A `Surface` acertou os 6 pontos de controle. Não ouvi o som: volume e timbre dependem do teste do usuário.
 - **Falta nesta fase:** monstro (`BP_MonsterStand`) e caçadora (passos pesados e irregulares, ponha o componente e ajuste `StrideLen`/`PitchMul`), som de parar (`Walk_Stop`) e corrida.
 - Scripts em `Tools/sound/` (README com a ordem).
+
+### Fase 2: ambiente (feita e testada no Play em 2026-12-17; falta o teste do usuário com fone)
+- **`BP_Ambience`** (`/Game/Library/Blueprints`, ator `Ambience` em `Gameplay/`) com 4 `AudioComponent` 2D sempre tocando; o volume de cada um é ajustado **todo quadro** (`Update` → `Mix`):
+  - `Room` = `Ambience_RomeTone_1_Cue` (tom de sala), `RoomVol` **0,2** (era 0,35; "meio alto demais" no teste do usuário), só dentro;
+  - `Hum` = **`S_LightHum2`** (gravação do Freesound, ftpalad 119910, laço de 20 s; créditos em `RawAudio/Lights/CREDITS.md`). O sintético `S_LightHum` (`Tools/sound/hum_synth.py`) ficou sem uso; `HumVol` 0,2 (era 0,12; "um pouco fraco" no teste do usuário) × `LightA`. `LightA` (`NearLight`) é a média de `BP_LightRig.LightCur` das luzes a menos de `LightRadius` (9 m) do jogador, com peso pela distância e limitada a 1. Assim o zumbido zera no apagão, engasga no lampejo e cai nas `DarkZone` sem mexer no `LightRig`;
+  - `StreetDay` = `Ambience_Suburbs_1_Cue` e `StreetNight` = `Ambience_Snow_Wind_Cue` (× `NightMul` 0,8), trocados por `NightA` (17:30→19:00 pelo `BP_GameClock.GameMinutes`), `StreetVol` 0,6.
+- **Dentro e fora:** `InA` vai a 1 dentro da caixa X −900…1040, |Y| < 460, Z < 1000 (`InSpeed` 2/s, cruza em 0,5 s). Dentro, a rua toca em `InVol` 0,12 com passa-baixa de `InLPF` 500 Hz; com a porta aberta e o jogador perto dela (`DoorA`: ângulo 0–60° × distância de `DoorPos` (1040, 207), cheio até 3 m e zero em `DoorRadius` 9 m) sobe até +`DoorBoost` 0,45 e o filtro abre até `DoorLPF` 3,5 kHz.
+- **Reverb:** `RE_Library` (decaimento 1,3 s, agudos absorvidos), ligado por `ActivateReverbEffect` (tag `Library`, `ReverbVol` 0,6) quando `InA` > 0,5 e desligado fora, sem Audio Volume (`ApplyReverb`).
+- **Testado no Play por script** (`Tools/sound/ambience_test.py`, roda pelo vigia com o PIE ligado e grava `Saved/amb_test.log`):
+
+| Situação | Sala | Zumbido | Rua (dia/noite) | Filtro | Reverb |
+|---|---|---|---|---|---|
+| Balcão | 0,35 (hoje 0,2) | 0,12 | 0,07 / 0 | 500 Hz | ligado |
+| Apagão (`LightRig.Blackout`) | 0,35 | **0** | 0,07 / 0 | 500 Hz | ligado |
+| Perto da porta, aberta a 80° (cliente) | 0,35 | 0,12 | 0,27 / 0 | 2,7 kHz | ligado |
+| Na calçada | 0 | 0 | 0,6 / 0 | sem filtro | desligado |
+| Na calçada às 21:00 | 0 | 0 | 0 / 0,48 | sem filtro | desligado |
+
+  Os 4 componentes seguem tocando com volume 0 (não param nem reiniciam). Não ouvi nada: o timbre dos cues e os volumes dependem do teste do usuário com fone.
+- **Para ajustar:** todas as variáveis acima são instance-editable no ator `Ambience`; os padrões ficam em `Tools/sound/ambience_defaults.py`. Para trocar um som, troque o `Sound` do componente no BP.
+- **Montagem (só para refazer do zero):** `ambience_assets.py` → `ambience_build.py` → `ambience_setters.py` → `ambience_run.py` → `ambience_place.py` (README de `Tools/sound`).
+- **Cena para ouvir (2026-12-17):** `Tools/sound/listen_test.py` (pelo vigia, com `MODE='setup'` ou `'clean'`) põe `WalkOutTest_TEMP` (porta aberta, sem clientes, relógio normal travado em 21:50) e `FlickerTest_TEMP` (`/Game/Library/Debug/BP_FlickerTest`: `LightRig.FlickerZone` no térreo a cada `Every` 5 s, por 1,2–2,8 s, `Chance` 0,7) e põe `BP_GameClock.DebugStartMinutes` em 1260. Com `Chance` 0,4 o zumbido só caía para ~60 % (é a média de várias luzes); com 0,7 cai para 20–40 %. **O mapa não é salvo com esses atores:** rode `clean` (ou apague os dois e volte o `DebugStartMinutes` a 0) antes de salvar.
+- **Luz falhando (2026-12-17, testado no Play; falta o teste do usuário):** `S_LightFlicker` (os estalos de 1,55–2,45 s do "Lights Flicker On" do mmaruska, escolhido pelo usuário) e `S_LightPop` (um estalo seco do mesmo arquivo), tocados em 2D pelo `BP_Ambience` (`FlickSfx` → `PopCheck`/`BurstCheck`, todo quadro):
+  - `DL` = variação de `LightA` no quadro. Queda de mais de 0,5 (apagão ou rajada forte), com 0,5 s de intervalo, toca o `S_LightPop` (`PopVol` 0,6).
+  - Saltos acima de 0,05 por quadro somam em `Act`, que decai a 6/s; as transições suaves das `DarkZone` (~0,01 por quadro) não contam. Com `Act` > `ActThr` (0,15) e o jogador dentro, toca o `S_LightFlicker` a cada 0,55–0,85 s (`FlickVol` 0,5 × 0,8–1,0, tom 0,92–1,08), então ele se repete enquanto as luzes perto piscam.
+  - No Play com o `FlickerTest_TEMP`: cada rajada abre com o estalo e segue com 2 a 3 falhas; no apagão, um estalo, e quando a luz volta, uma falha (a lâmpada "religando"). Com o decaimento a 3/s sobrava uma falha depois que a luz estabilizava; com `ActThr` 0,25 ficava espaçado demais.
+  - Montagem: `python Tools/sound/lights_cut.py` → `Tools/sound/lights_build.py` (vigia). Como sempre, variável nova chega zerada no ator já posto: aplique os valores na instância.
+- **Segundo teste do usuário (2026-12-17):** zumbido mais baixo (`HumVol` 0,2 → **0,12**), vento da noite mais baixo (`NightMul` 0,8 → **0,45**; o `StreetVol` do dia ficou em 0,6). Para que a falha não continue tocando com as luzes já firmes, **a luz pisca até o som acabar**:
+  - `BP_LightRig.ExtendFlicker(Center, Extent, Duration, Chance)` (novo): se já está piscando, estica o `FlickEnd` até `Duration`; se não (e não há apagão), começa um `FlickerZone`.
+  - `BP_Ambience.TailCheck`: enquanto o som da falha toca (`SndLeft` = `SndLen` 0,9 / tom), chama `ExtendFlicker` em volta do jogador (caixa `LightRadius`×`LightRadius`×400, chance 0,6) e segura novas falhas (`bTail`). Quando o som acaba, zera `Act` e ignora saltos de luz por 0,3 s (`QuietT`), senão a volta da luz ao normal dispararia outra falha, num laço sem fim.
+  - No Play: a luz fica firme **no mesmo quadro** em que o som termina, em todas as falhas; entre uma falha e outra, 0,2–0,4 s de silêncio com a luz ainda piscando; na volta do apagão, uma falha com a luz piscando junto. Montagem: `Tools/sound/lights_tail_build.py` (vigia), com `lights_tail_dsl.json` + `ambience_dsl.json`.

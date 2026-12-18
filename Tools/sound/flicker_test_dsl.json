@@ -1,0 +1,15 @@
+[
+ [
+  "Burst",
+  [],
+  [],
+  "(fn Burst ()\n (Class|BPLightRig|FlickerZone :self (Variables|Default|GetRig) :Center (Math|Vector|MakeVector :X 100.0 :Y 0.0 :Z 300.0) :Extent (Math|Vector|MakeVector :X 1100.0 :Y 600.0 :Z 700.0) :Duration (Math|Random|RandomFloatinRange 1.2 2.8) :Chance (Variables|Default|GetChance)))"
+ ],
+ [
+  "EventGraph",
+  [],
+  [],
+  "(event EventBeginPlay\n (bind r (Actor|GetAllActorsOfClass \"/Game/Library/Blueprints/Horror/BP_LightRig.BP_LightRig_C\"))\n (Variables|Default|SetRig (Utilities|Array|Get(acopy) r 0))\n (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName \"Burst\" :Time (Variables|Default|GetEvery) :bLooping true)\n (Development|PrintString \"FLICKER_TEST on\"))",
+  "event"
+ ]
+]

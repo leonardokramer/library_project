@@ -1,0 +1,26 @@
+[
+ [
+  "ExtendFlicker",
+  [
+   [
+    "Center",
+    "vector"
+   ],
+   [
+    "Extent",
+    "vector"
+   ],
+   [
+    "Duration",
+    "float"
+   ],
+   [
+    "Chance",
+    "float"
+   ]
+  ],
+  [],
+  "(fn ExtendFlicker (Center Extent Duration Chance)\n (if (Variables|Default|GetFlicker)\n  (Variables|Default|SetFlickEnd (select (> (Variables|Default|GetFlickEnd) Duration) (Variables|Default|GetFlickEnd) Duration))\n  (elif (not (Variables|Default|GetBlackout))\n   (CallFunction|FlickerZone :Center Center :Extent Extent :Duration Duration :Chance Chance))))",
+  "replace"
+ ]
+]
