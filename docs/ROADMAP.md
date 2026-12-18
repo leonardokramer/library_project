@@ -179,7 +179,12 @@ Levantamento feito com o usuário para a demo parecer completa. Siga nesta ordem
 - [x] **Otimizar** (2026-12-17): miudezas e livros sem sombra (~31 → ~22 ms dentro da loja). MegaLights fica para o futuro menu de gráficos (decisão do usuário).
 - [x] **Vazamento de luz da fachada** e **susto da porta no escuro** (2026-12-17).
 - [x] **Limpar assets sem uso** (2026-12-17): 22,8 GB sem uso de Signage, REALISTIC_MATERIALS, DECALS, Vehicles e IndustrialPark foram **movidos para uma quarentena** fora do projeto (`C:\Users\krame\LibraryQuarantine_2026-12-17`); mapa e Play conferidos sem erro. Apagar a quarentena depois do teste do usuário. Os 401 assets nossos sem referência (2,4 GB, quase tudo sobra de MetaHuman) ficaram. Detalhes no [SETUP.md](SETUP.md) ("Limpeza de 2026-12-17").
-- [ ] **Som** (em andamento; plano e estado em [SOUND_PLAN.md](SOUND_PLAN.md); fase 1, passos do jogador e dos clientes, e fase 2, ambiente da loja e da rua, feitas em 2026-12-17): passos do jogador e dos clientes (por piso: azulejo, madeira, escada, calçada), ambiente da loja (zumbido de lâmpada, relógio), sons de detalhe que faltam (livro pego/posto, teclado do PC, carimbo, papel), ambiente de rua e da noite, e revisar os sustos que ainda não têm som.
+- [ ] **Som** (em andamento; plano e estado em [SOUND_PLAN.md](SOUND_PLAN.md)). Em 5 fases:
+  - [x] **1. Passos** (2026-12-17): jogador e clientes conforme o piso (`BPC_Footsteps`); andar agachado sem os pés correrem.
+  - [x] **2. Ambiente** (2026-12-17, aprovado pelo usuário): `BP_Ambience` com tom de sala, zumbido gravado das luminárias que segue o `BP_LightRig` (some no apagão), som de luz falhando (estalo e falhas repetidas, com a luz piscando até o som acabar), rua de dia e de noite abafada dentro e aberta com a porta, e reverb na loja.
+  - [ ] **3. Detalhes:** livro pego e posto, leque (Q), teclado e cliques do PC, bip do sistema, papel do pedido (F2), carimbo, cadeira.
+  - [ ] **4. Sustos:** revisar um por um (hoje só a porta, a queda e o arrasto têm som), com silêncio antes e um som seco na hora; inclui as duas cenas finais.
+  - [ ] **5. Mixagem:** Sound Classes, atenuação por distância, volumes e teste com fone.
 - [ ] **Névoa e luzes:** uma passada de dia e de noite, dentro e fora, julgada da vista do jogador, com fotos antes/depois.
 - [ ] **O que falta para parecer jogo:** menu principal, pausa (Esc) e opções (incluindo qualidade gráfica e, no futuro, MegaLights), SaveGame (cadastro e histórico), dicas de começo (onboarding), tirar o relógio de debug do canto e criar uma tela de fim da demo.
 - [ ] **Build empacotada:** gerar, medir o desempenho real (o PIE soma o custo do editor na game thread) e testar.
